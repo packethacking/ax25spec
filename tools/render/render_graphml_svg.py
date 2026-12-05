@@ -531,6 +531,131 @@ def rects_intersect(a, b):
     return ax < bx + bw and bx < ax + aw and ay < by + bh and by < ay + ah
 
 
+def draw_edges(out, nodes, edges, resources, crop=False, view_rect=None,
+               polyline=None):
+    """Append every edge (polyline, arrowhead and labels) to `out`.
+
+    With `crop`, only edges with at least one endpoint inside `view_rect`
+    are drawn. `polyline` replaces edge_polyline for routing. Returns the
+    font sizes used."""
+    polyline = polyline or edge_polyline
+    sizes = []
+    for e in edges:
+        if e.src not in nodes or e.tgt not in nodes:
+            continue
+        if crop:
+            # A cropped render only keeps edges with at least one endpoint
+            # in view — otherwise unrelated columns' edges slash across it.
+            s, t = nodes[e.src], nodes[e.tgt]
+            if not (
+                rects_intersect((s.x, s.y, s.w, s.h), view_rect)
+                or rects_intersect((t.x, t.y, t.w, t.h), view_rect)
+            ):
+                continue
+        pts = polyline(e, nodes, resources)
+        d = "M " + " L ".join(f"{fnum(x)} {fnum(y)}" for x, y in pts)
+        out.append(
+            f'<path d="{d}" fill="none" stroke="#000000" stroke-width="1" '
+            'marker-end="url(#arrow)"/>'
+        )
+        s_rect = (nodes[e.src].x, nodes[e.src].y, nodes[e.src].w, nodes[e.src].h)
+        t_rect = (nodes[e.tgt].x, nodes[e.tgt].y, nodes[e.tgt].w, nodes[e.tgt].h)
+        for lab in e.labels:
+            if not lab["text"]:
+                continue
+            lx = pts[0][0] + lab["x"] + lab["w"] / 2
+            ly = pts[0][1] + lab["y"] + lab["h"] / 2
+            lab_rect = (lx - lab["w"] / 2, ly - lab["h"] / 2, lab["w"], lab["h"])
+            if rects_intersect(lab_rect, s_rect) or rects_intersect(lab_rect, t_rect):
+                # The cached yEd offset lands on a node — fall back to the
+                # first segment's midpoint, offset perpendicular to the line.
+                (x0, y0), (x1, y1) = pts[0], pts[1]
+                seg = math.hypot(x1 - x0, y1 - y0) or 1.0
+                px, py = -(y1 - y0) / seg, (x1 - x0) / seg
+                for side in (1.0, -1.0):
+                    lx = (x0 + x1) / 2 + px * 14 * side
+                    ly = (y0 + y1) / 2 + py * 14 * side
+                    lab_rect = (
+                        lx - lab["w"] / 2, ly - lab["h"] / 2, lab["w"], lab["h"]
+                    )
+                    if not (
+                        rects_intersect(lab_rect, s_rect)
+                        or rects_intersect(lab_rect, t_rect)
+                    ):
+                        break
+            # White halo keeps Yes/No branch labels legible where they
+            # land on top of an edge line.
+            sizes.append(lab["size"])
+            out.append(
+                f'<text x="{fnum(lx)}" y="{fnum(ly + lab["size"] * 0.35)}" '
+                f'font-size="{fnum(lab["size"])}" '
+                'text-anchor="middle" stroke="#FFFFFF" stroke-width="3" '
+                f'paint-order="stroke">{esc(lab["text"])}</text>'
+            )
+
+    return sizes
+
+
+def draw_nodes(out, nodes, resources):
+    """Append every node (shape and labels) to `out`. Returns the font
+    sizes actually drawn, after any shrink-to-fit."""
+    sizes = []
+    for n in nodes.values():
+        res = resources.get(n.refid)
+        if res:
+            group, (bx, by, bw, bh) = resource_group(res)
+            sx = n.w / bw if bw else 1.0
+            sy = n.h / bh if bh else 1.0
+            g = ET.Element("g")
+            g.set(
+                "transform",
+                f"translate({fnum(n.x)} {fnum(n.y)}) scale({fnum(sx)} {fnum(sy)}) "
+                f"translate({fnum(-bx)} {fnum(-by)})",
+            )
+            # keep stroke width visually ~1px despite scaling
+            g.set("style", f"stroke-width:{fnum(1.0 / max(sx, sy))}")
+            for child in group:
+                g.append(child)
+            out.append(ET.tostring(g, encoding="unicode"))
+        elif shape_ring(n):
+            pts = " ".join(f"{fnum(px)},{fnum(py)}" for px, py in shape_ring(n))
+            out.append(f'<polygon points="{pts}" fill="#FFFFFF" stroke="#000000"/>')
+        else:
+            out.append(
+                f'<rect x="{fnum(n.x)}" y="{fnum(n.y)}" width="{fnum(n.w)}" '
+                f'height="{fnum(n.h)}" fill="#FFFFFF" stroke="#000000"/>'
+            )
+        for lab in n.labels:
+            size = lab["size"]
+            max_w = lab["w"] - 4
+            lines = []
+            for raw in lab["text"].split("\n"):
+                lines.extend(wrap_line(raw, size, max_w))
+            longest = max((est_width(ln, size) for ln in lines), default=0.0)
+            if longest > max_w + 2:
+                size = max(8.0, size * (max_w + 2) / longest)
+            pitch = size * LINE_PITCH
+            sizes.append(size)
+            cx = n.x + lab["x"] + lab["w"] / 2
+            for i, line in enumerate(lines):
+                if not line.strip():
+                    continue
+                ly = n.y + lab["y"] + size + i * pitch
+                out.append(
+                    f'<text x="{fnum(cx)}" y="{fnum(ly)}" font-size="{fnum(size)}" '
+                    f'text-anchor="middle">{esc(line)}</text>'
+                )
+
+    return sizes
+
+
+ARROW_DEFS = (
+    '<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" '
+    'markerWidth="8" markerHeight="8" orient="auto-start-reverse">'
+    '<path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/></marker></defs>'
+)
+
+
 def render(nodes, edges, resources, crop=None, pad=0.0, restrict=None):
     if restrict:
         nodes = {i: n for i, n in nodes.items() if i in restrict}
@@ -571,11 +696,7 @@ def render(nodes, edges, resources, crop=None, pad=0.0, restrict=None):
         f'viewBox="{fnum(min_x)} {fnum(min_y)} {fnum(w)} {fnum(h)}" '
         f'font-family="{FONT_FAMILY}">'
     )
-    out.append(
-        '<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" '
-        'markerWidth="8" markerHeight="8" orient="auto-start-reverse">'
-        '<path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/></marker></defs>'
-    )
+    out.append(ARROW_DEFS)
     out.append(
         f'<rect x="{fnum(min_x)}" y="{fnum(min_y)}" width="{fnum(w)}" '
         f'height="{fnum(h)}" fill="#FFFFFF"/>'
@@ -584,102 +705,8 @@ def render(nodes, edges, resources, crop=None, pad=0.0, restrict=None):
     view_rect = (min_x, min_y, max_x - min_x, max_y - min_y)
 
     # edges under nodes
-    for e in edges:
-        if e.src not in nodes or e.tgt not in nodes:
-            continue
-        if crop:
-            # A cropped render only keeps edges with at least one endpoint
-            # in view — otherwise unrelated columns' edges slash across it.
-            s, t = nodes[e.src], nodes[e.tgt]
-            if not (
-                rects_intersect((s.x, s.y, s.w, s.h), view_rect)
-                or rects_intersect((t.x, t.y, t.w, t.h), view_rect)
-            ):
-                continue
-        pts = edge_polyline(e, nodes, resources)
-        d = "M " + " L ".join(f"{fnum(x)} {fnum(y)}" for x, y in pts)
-        out.append(
-            f'<path d="{d}" fill="none" stroke="#000000" stroke-width="1" '
-            'marker-end="url(#arrow)"/>'
-        )
-        s_rect = (nodes[e.src].x, nodes[e.src].y, nodes[e.src].w, nodes[e.src].h)
-        t_rect = (nodes[e.tgt].x, nodes[e.tgt].y, nodes[e.tgt].w, nodes[e.tgt].h)
-        for lab in e.labels:
-            if not lab["text"]:
-                continue
-            lx = pts[0][0] + lab["x"] + lab["w"] / 2
-            ly = pts[0][1] + lab["y"] + lab["h"] / 2
-            lab_rect = (lx - lab["w"] / 2, ly - lab["h"] / 2, lab["w"], lab["h"])
-            if rects_intersect(lab_rect, s_rect) or rects_intersect(lab_rect, t_rect):
-                # The cached yEd offset lands on a node — fall back to the
-                # first segment's midpoint, offset perpendicular to the line.
-                (x0, y0), (x1, y1) = pts[0], pts[1]
-                seg = math.hypot(x1 - x0, y1 - y0) or 1.0
-                px, py = -(y1 - y0) / seg, (x1 - x0) / seg
-                for side in (1.0, -1.0):
-                    lx = (x0 + x1) / 2 + px * 14 * side
-                    ly = (y0 + y1) / 2 + py * 14 * side
-                    lab_rect = (
-                        lx - lab["w"] / 2, ly - lab["h"] / 2, lab["w"], lab["h"]
-                    )
-                    if not (
-                        rects_intersect(lab_rect, s_rect)
-                        or rects_intersect(lab_rect, t_rect)
-                    ):
-                        break
-            # White halo keeps Yes/No branch labels legible where they
-            # land on top of an edge line.
-            out.append(
-                f'<text x="{fnum(lx)}" y="{fnum(ly + lab["size"] * 0.35)}" '
-                f'font-size="{fnum(lab["size"])}" '
-                'text-anchor="middle" stroke="#FFFFFF" stroke-width="3" '
-                f'paint-order="stroke">{esc(lab["text"])}</text>'
-            )
-
-    for n in nodes.values():
-        res = resources.get(n.refid)
-        if res:
-            group, (bx, by, bw, bh) = resource_group(res)
-            sx = n.w / bw if bw else 1.0
-            sy = n.h / bh if bh else 1.0
-            g = ET.Element("g")
-            g.set(
-                "transform",
-                f"translate({fnum(n.x)} {fnum(n.y)}) scale({fnum(sx)} {fnum(sy)}) "
-                f"translate({fnum(-bx)} {fnum(-by)})",
-            )
-            # keep stroke width visually ~1px despite scaling
-            g.set("style", f"stroke-width:{fnum(1.0 / max(sx, sy))}")
-            for child in group:
-                g.append(child)
-            out.append(ET.tostring(g, encoding="unicode"))
-        elif shape_ring(n):
-            pts = " ".join(f"{fnum(px)},{fnum(py)}" for px, py in shape_ring(n))
-            out.append(f'<polygon points="{pts}" fill="#FFFFFF" stroke="#000000"/>')
-        else:
-            out.append(
-                f'<rect x="{fnum(n.x)}" y="{fnum(n.y)}" width="{fnum(n.w)}" '
-                f'height="{fnum(n.h)}" fill="#FFFFFF" stroke="#000000"/>'
-            )
-        for lab in n.labels:
-            size = lab["size"]
-            max_w = lab["w"] - 4
-            lines = []
-            for raw in lab["text"].split("\n"):
-                lines.extend(wrap_line(raw, size, max_w))
-            longest = max((est_width(ln, size) for ln in lines), default=0.0)
-            if longest > max_w + 2:
-                size = max(8.0, size * (max_w + 2) / longest)
-            pitch = size * LINE_PITCH
-            cx = n.x + lab["x"] + lab["w"] / 2
-            for i, line in enumerate(lines):
-                if not line.strip():
-                    continue
-                ly = n.y + lab["y"] + size + i * pitch
-                out.append(
-                    f'<text x="{fnum(cx)}" y="{fnum(ly)}" font-size="{fnum(size)}" '
-                    f'text-anchor="middle">{esc(line)}</text>'
-                )
+    draw_edges(out, nodes, edges, resources, crop=bool(crop), view_rect=view_rect)
+    draw_nodes(out, nodes, resources)
 
     out.append("</svg>")
     return "\n".join(out) + "\n"
