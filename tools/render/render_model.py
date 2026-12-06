@@ -1368,12 +1368,45 @@ def check(model, events, pieces, roots, pages, results):
 # ── driver ───────────────────────────────────────────────────────────────
 
 
-def render_state(yaml_path, out_dir, pal):
+def layout_dump(model, pages, roots):
+    """Everything the layout decided, as plain data: a porting oracle (the
+    C# backend must reproduce it exactly) and a debugging aid."""
+    r = lambda v: round(v + 0.0, 2)  # noqa: E731
+    out = {"figure_title": figure_title(model), "pages": []}
+    for i, page in enumerate(pages, 1):
+        pcs = []
+        for pc in page:
+            index = {n.uid: k for k, n in enumerate(pc.nodes)}
+            pcs.append({
+                "heads": [" ".join(h.lines) for h in pc.heads],
+                "cont": pc.cont, "letter": pc.letter,
+                "x": r(pc.px), "y": r(pc.py), "width": r(pc.width), "height": r(pc.height),
+                "nodes": [{
+                    "kind": n.kind, "shape": n.shape, "lines": wrapped(n) if n.kind != "conn_out" else [],
+                    "x": r(n.x), "y": r(n.y), "w": r(n.w), "h": r(n.h),
+                    "to": (None if n.kind != "conn_out" else
+                           {"page": roots[n.ref.uid].page, "letter": roots[n.ref.uid].letter}),
+                } for n in pc.nodes],
+                "edges": [{
+                    "from": index[a.uid], "to": index.get(b.uid), "label": lb,
+                    "points": [[r(x), r(y)] for x, y in pts],
+                } for a, b, lb, pts in pc.edges],
+            })
+        out["pages"].append({"page": i, "pieces": pcs})
+    return out
+
+
+def render_state(yaml_path, out_dir, pal, dump_dir=None):
     model = read_sdl_yaml(yaml_path)
     events, pieces, roots = build_state(model)
     pages = paginate(events, pieces, roots)
     results = [render_page(pal, model, pages, i, roots) for i in range(1, len(pages) + 1)]
     errors, notes = check(model, events, pieces, roots, pages, results)
+    if dump_dir is not None:
+        import json
+        dump_dir.mkdir(parents=True, exist_ok=True)
+        (dump_dir / f"{yaml_path.name[:-9]}.layout.json").write_text(
+            json.dumps(layout_dump(model, pages, roots), indent=1, sort_keys=True) + "\n")
     fig = re.search(r"figure:\s*(\S+)", yaml_path.read_text())
     fig = fig.group(1) if fig else yaml_path.stem
     written = []
@@ -1421,6 +1454,7 @@ def main():
     ap.add_argument("states", nargs="*", help="yaml stems, e.g. timer_recovery")
     ap.add_argument("-o", "--out", type=Path, help="output directory")
     ap.add_argument("--doc", type=Path, help="markdown document whose figure entries to rewrite")
+    ap.add_argument("--layout-json", type=Path, help="also write each figure's layout as JSON here")
     args = ap.parse_args()
     ydir = REPO / "spec-sdl" / "v2.2-errata" / "data-link" / "yaml"
     out_dir = args.out or REPO / "spec-sdl" / "v2.2-errata" / "data-link" / "svg" / "pages"
@@ -1428,7 +1462,8 @@ def main():
     pal = Palette()
     rc = 0
     for stem in stems:
-        fig, model, written, errors, notes = render_state(ydir / f"{stem}.sdl.yaml", out_dir, pal)
+        fig, model, written, errors, notes = render_state(ydir / f"{stem}.sdl.yaml", out_dir, pal,
+                                                          args.layout_json)
         if args.doc:
             update_doc(args.doc, fig, model, written, out_dir)
         print(f"{stem}: {len(written)} pages ({written[0]}..{written[-1]})")
