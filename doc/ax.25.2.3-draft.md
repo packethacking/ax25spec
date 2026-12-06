@@ -30,6 +30,7 @@ Copyright (c) 1997 by Tucson Amateur Packet Radio Corporation. Portions Copyrigh
 | Title page, revision history | Renumbered from "Version 2.3 Revision 1" (v2.3.1) to "Version 2.3 Revision 0" (v2.3.0): the working group's first v2.3 release will be v2.3.0, and iterations of this draft are tagged `ax25-v2.3.0.N`. | Tom Fanning, M0LTE | 16 July 2026 | PR [#75](https://github.com/packethacking/ax25spec/pull/75) |
 | §4.4.2, §6.4.4.1, §6.4.4.2, Figures C4.4 and C4.5 | Out-of-window duplicate-discard guard added to the I-frame receive path. Figures C4.4 (Connected) and C4.5 (Timer Recovery) gain a "V(r) < N(s) < V(r) + k?" decision on the out-of-sequence arm: an N(S) outside the receive window is a duplicate of an already-acknowledged I frame and is discarded without raising a REJ/SREJ exception, with a response (RR F=1) only to a poll — the bound is the window size k granted by the receiver, never a constant. §4.4.2 now states this disposal explicitly and §6.4.4.1/§6.4.4.2 carry the matching window qualifier (previously §6.4.4.2 read literally ordered an SREJ for *any* N(S) ≠ V(R), letting a stale duplicate raise an unsatisfiable SREJ exception that §4.4.4 then re-sends on every poll — observed on air, 2026-09-09). Matches X.25 §2.4.6.4(a). | Tom Fanning, M0LTE | 9 September 2026 | issue [#40](https://github.com/packethacking/ax25spec/issues/40) |
 | Appendix C1.2, all SDL figures (C1.1, C2a, C2b, C3, C4, C5, C6) | Every SDL figure (Appendices C2a to C6) is redrawn from the machine-readable transcription of each state that the working group's code generators use, with automatic layout, so the printed figures and the reference implementations follow one model. Each state is paginated afresh on A4 at the v2.2 figures' text size, so some figures run to more pages than in v2.2 and long sequences continue through connectors, now defined in Appendix C1.2. Primitives in the figures use SDL dot notation, as in the text. Figure C1.1 is redrawn by the same tool, so its symbols match the figures exactly; it adds timer expiry and the two connectors, and corrects its examples for signal generation to the upper and lower layers, which were swapped. The redrawn figures carry two label corrections made in the figure sources: figures C3.2 and C3.3 now read "2 Seized" where the 2017 redraw had "1 Sieze Pending", "1 Siezed" and "2 Sized" (July 1998 draws "2 seized"), and figures C4.2, C4.4 and C4.5 read "5 Awaiting V2.2 Connection" throughout. | Tom Fanning, M0LTE | 6 December 2026 | spec-sdl/v2.2-errata/*/yaml; packet-net/ax25sdl PR [#142](https://github.com/packet-net/ax25sdl/pull/142); issues [#121](https://github.com/packethacking/ax25spec/issues/121), [#191](https://github.com/packethacking/ax25spec/issues/191) |
+| Title page | Tom Fanning added to the v2.3 editors, and a Contributors line added crediting John Langner, WB2OSZ (raised the T2 timer gap) and Thomas Habets (the SREJ wording fix in PR #153, and reports against the text and figures). | Tom Fanning, M0LTE | 6 December 2026 | issue [#23](https://github.com/packethacking/ax25spec/issues/23); PR [#153](https://github.com/packethacking/ax25spec/pull/153) |
 
 Original: 1993 Version 1
 
@@ -60,7 +61,9 @@ Please note that this Markdown edition is a conversion (and subsequent manual/AI
 
 Revision: 2026 Version 2.3.0
 
-Editors: William A. Beech, NJ7P, nj7p@nj7p.org, [others]  
+Editors: William A. Beech, NJ7P, nj7p@nj7p.org, Tom Fanning, M0LTE, tom@m0lte.uk  
+
+Contributors: John Langner, WB2OSZ; Thomas Habets  
 
 Code Implementation:
 
