@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the v2.3 draft's sequence diagrams (Figures 2.4 and D.3) as SVG.
+"""Draw the v2.3 draft's sequence diagrams (Figures 2.5 and D.3) as SVG.
 
 Each diagram is a small text file in doc/figure-src/*.seq, drawn to
 doc/media/ax.25.2.3-draft/<same name>.svg in the plain black-on-white style
