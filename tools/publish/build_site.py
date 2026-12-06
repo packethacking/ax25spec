@@ -357,7 +357,7 @@ FIGURE = re.compile(
 
 
 def figure_id(caption: str) -> str:
-    m = re.match(r"Figure ([A-Z]?\d[\w.]*)", caption)
+    m = re.match(r"Figure ([A-Z]?\.?\d[\w.]*)", caption)
     return "figure-" + re.sub(r"[^0-9a-z]+", "-", m.group(1).lower()).strip("-") if m else ""
 
 

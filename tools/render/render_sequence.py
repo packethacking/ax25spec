@@ -9,7 +9,7 @@ Usage, from the repo root:
   python3 tools/render/render_sequence.py            # every doc/figure-src/*.seq
   python3 tools/render/render_sequence.py a.seq ...  # just these
 
-The format, one statement per line ('#' starts a comment):
+The format, one statement per line (a line starting with '#' is a comment):
 
   lifelines: Station A | DLSAP | DLSAP | Station B
   arrow 0 -> 1: DL-CONNECT / .Request     a solid arrow, label above it
@@ -61,12 +61,16 @@ def parse(path: Path):
             cur = []
 
     for n, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        line = raw.split("#", 1)[0].strip()
-        if not line:
+        line = raw.strip()
+        if not line or line.startswith("#"):
             continue
         where = f"{path.name}:{n}"
         if line.startswith("lifelines:"):
+            if lifelines:
+                sys.exit(f"{where}: a second 'lifelines:' line")
             lifelines = [p.strip() for p in line.split(":", 1)[1].split("|")]
+            if not all(lifelines):
+                sys.exit(f"{where}: a lifeline has no name")
             continue
         if line in ("row", "separator", "space"):
             end_row()
@@ -75,6 +79,8 @@ def parse(path: Path):
             continue
         m = re.fullmatch(r"arrow\s+(\d+)\s*->\s*(\d+)(\s+dotted)?\s*:\s*(.+)", line)
         if m:
+            if m[1] == m[2]:
+                sys.exit(f"{where}: an arrow needs two different lifelines")
             cur.append({"kind": "arrow", "from": int(m[1]), "to": int(m[2]),
                         "dotted": bool(m[3]), "label": m[4].split(" / ")})
             continue
@@ -179,6 +185,8 @@ def main(argv: list[str]) -> None:
     if not files:
         sys.exit(f"no .seq files in {SRC}")
     for f in files:
+        if not f.is_file():
+            sys.exit(f"{f}: no such file")
         dst = OUT / (f.stem + ".svg")
         dst.write_text(render(f), encoding="utf-8", newline="\n")
         print(dst.relative_to(REPO))
