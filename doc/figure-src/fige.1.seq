@@ -1,0 +1,47 @@
+# Figure E.1 A Connection from Start to Finish.
+# Drawn by tools/render/render_sequence.py into doc/media/ax.25.2.3-draft/fige.1.svg.
+# Traced against the Data Link SDL (Figures C4.1 to C4.7); see Appendix E.1.2.
+lifelines: Layer 3 | M0LTE | M0PYL | Layer 3
+
+note 0: DL-CONNECT.Request / 1 Awaiting Connection
+arrow 1 -> 2: SABM P=1
+row
+arrow 2 -> 1: UA F=1
+note 2: DL-CONNECT.Indication / 3 Connected
+row
+note 0: DL-CONNECT.Confirm / 3 Connected
+row
+arrow 1 -> 2: I N(S)=0 N(R)=0 P=0
+note 2: DL-DATA.Indication
+row
+arrow 1 -> 2: I N(S)=1 N(R)=0 P=0
+note 2: DL-DATA.Indication
+row
+arrow 1 -> 2 dotted: I N(S)=2 N(R)=0 P=0 (lost)
+row
+arrow 2 -> 1: RR response N(R)=2 F=0
+row
+note 0: T1 expires / 4 Timer Recovery
+arrow 1 -> 2: RR command N(R)=0 P=1
+row
+arrow 2 -> 1: RR response N(R)=2 F=1
+row
+arrow 1 -> 2: I N(S)=2 N(R)=0 P=0 (again)
+note 2: DL-DATA.Indication
+row
+arrow 2 -> 1: RR response N(R)=3 F=0
+row
+note 0: T1 expires
+arrow 1 -> 2: RR command N(R)=0 P=1
+row
+arrow 2 -> 1: RR response N(R)=3 F=1
+row
+note 0: 3 Connected
+row
+note 0: DL-DISCONNECT.Request / 2 Awaiting Release
+arrow 1 -> 2: DISC P=1
+row
+arrow 2 -> 1: UA F=1
+note 2: DL-DISCONNECT.Indication / 0 Disconnected
+row
+note 0: DL-DISCONNECT.Confirm / 0 Disconnected
