@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="122.18mm" viewBox="-564.24 -70.87 2104.72 865.88" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/></marker></defs>
+<rect x="-564.24" y="-70.87" width="2104.72" height="865.88" fill="#FFFFFF"/>
+<g transform="translate(10 4) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="77" y="30.06" font-size="12" text-anchor="middle">0 Disconnected</text>
+<text x="174" y="32.2" font-size="12">State</text>
+<polygon points="549.5,0 660,0 640.5,56 530,56" fill="#FFFFFF" stroke="#000000"/>
+<text x="694" y="32.2" font-size="12">Save a Signal Until a New State Is Reached</text>
+<g transform="translate(10 82) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
+  </g>
+</g>
+<text x="77" y="104.53" font-size="12" text-anchor="middle">DL-CONNECT.</text>
+<text x="77" y="119.6" font-size="12" text-anchor="middle">Request</text>
+<text x="174" y="114.2" font-size="12">Signal Reception from Upper Layer</text>
+<g transform="translate(530 82) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="597" y="104.53" font-size="12" text-anchor="middle">Stop T3</text>
+<text x="597" y="119.6" font-size="12" text-anchor="middle">Start T1</text>
+<text x="694" y="114.2" font-size="12">Processing Description</text>
+<g transform="translate(10 178) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
+  </g>
+</g>
+<text x="77" y="208.06" font-size="12" text-anchor="middle">SABM</text>
+<text x="174" y="210.2" font-size="12">Signal Reception from Lower Layer</text>
+<g transform="translate(525 164) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
+  </g>
+</g>
+<text x="597" y="192.99" font-size="12" text-anchor="middle">Peer</text>
+<text x="597" y="208.06" font-size="12" text-anchor="middle">Receiver</text>
+<text x="597" y="223.14" font-size="12" text-anchor="middle">Busy?</text>
+<text x="694" y="210.2" font-size="12">Test or Decision</text>
+<g transform="translate(10 274) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
+  </g>
+</g>
+<text x="77" y="296.53" font-size="12" text-anchor="middle">DL-UNIT-DATA.</text>
+<text x="77" y="311.6" font-size="12" text-anchor="middle">Indication</text>
+<text x="174" y="306.2" font-size="12">Signal Generation to Upper Layer</text>
+<g transform="translate(530 274) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+    <line x1="10" y1="1.0" x2="10" y2="59.0" />
+    <line x1="110" y1="1.0" x2="110" y2="59.0" />
+  </g>
+</g>
+<text x="597" y="296.53" font-size="12" text-anchor="middle">Establish Data</text>
+<text x="597" y="311.6" font-size="12" text-anchor="middle">Link</text>
+<text x="694" y="306.2" font-size="12">Subroutine Call</text>
+<g transform="translate(10 356) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
+  </g>
+</g>
+<text x="77" y="386.06" font-size="12" text-anchor="middle">DISC (P = 1)</text>
+<text x="174" y="388.2" font-size="12">Signal Generation to Lower Layer</text>
+<g transform="translate(530 356) scale(5.21 5.52) translate(-6.16 -6.64)" style="stroke-width:0.18"><g>
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 9.2383895,6.6360261 V 16.785243 H 28.040465 l 0,-10.1492169 z" />
+    <path style="fill:none;stroke:#000000;stroke-width:0.260906;stroke-opacity:1" d="m 28.297226,6.8882035 c 2.832168,3.5304925 2.382971,6.6180825 1e-6,9.6450405 z" />
+    <path style="fill:none;stroke:#000000;stroke-width:0.260911;stroke-opacity:1" d="m 8.9876443,6.8912318 c -2.8322152,3.5305292 -2.3830107,6.6181522 -10e-7,9.6451442 z" />
+  </g>
+</g>
+<text x="597" y="378.53" font-size="12" text-anchor="middle">Establish</text>
+<text x="597" y="393.6" font-size="12" text-anchor="middle">Data Link</text>
+<text x="694" y="388.2" font-size="12">Subroutine Start</text>
+<g transform="translate(10 438) scale(3.59 2.78) translate(-29.09 -2.47)" style="stroke-width:0.28"><g>
+    <g transform="matrix(-1,0,0,1,73.847429,-6.7661445)">
+      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l 2.992717,10.2142755 -3.122834,9.954039 H 8.5877986 Z" />
+    </g>
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 60.640436,2.5373039 V 22.575502" />
+  </g>
+</g>
+<text x="77" y="460.53" font-size="12" text-anchor="middle">Push on I</text>
+<text x="77" y="475.6" font-size="12" text-anchor="middle">Frame Queue</text>
+<text x="174" y="470.2" font-size="12">Internal Signal Generation</text>
+<g transform="translate(569 440) scale(5.72 5.72) translate(-14.01 -6.65)" style="stroke-width:0.17"><g>
+    <circle style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" cx="18.550999" cy="11.190404" r="4.5428672" />
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="m 15.319238,8.0506505 6.44052,6.2795065 z" />
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 15.319238,14.445167 21.828764,8.0736524 Z" />
+  </g>
+</g>
+<text x="694" y="470.2" font-size="12">Return from Subroutine</text>
+<g transform="translate(10 520) scale(3.92 2.78) translate(-3.32 -2.47)" style="stroke-width:0.26"><g>
+    <g transform="translate(-5.2697856,-6.7661445)">
+      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l -3.252955,10.4094525 3.122838,9.758862 H 8.5877986 Z" />
+    </g>
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 7.9372074,2.5373039 V 22.575502" />
+  </g>
+</g>
+<text x="77" y="534.99" font-size="12" text-anchor="middle">I Frame Pops</text>
+<text x="77" y="550.06" font-size="12" text-anchor="middle">Off I Frame</text>
+<text x="77" y="565.14" font-size="12" text-anchor="middle">Queue</text>
+<text x="174" y="552.2" font-size="12">Internal Signal Reception</text>
+<circle cx="595" cy="548" r="16" fill="#FFFFFF" stroke="#000000"/>
+<text x="595" y="552.2" font-size="12" text-anchor="middle">A</text>
+<text x="694" y="552.2" font-size="12">Connector Within a Page</text>
+<g transform="translate(10 602) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
+  </g>
+</g>
+<text x="77" y="624.53" font-size="12" text-anchor="middle">Timer T1</text>
+<text x="77" y="639.6" font-size="12" text-anchor="middle">Expiry</text>
+<text x="174" y="634.2" font-size="12">Timer Expiry</text>
+<polygon points="560,602 630,602 630,636.72 595,658 560,636.72" fill="#FFFFFF" stroke="#000000"/>
+<text x="595" y="618" font-size="12" text-anchor="middle">Page 2</text>
+<text x="595" y="633.07" font-size="12" text-anchor="middle">A</text>
+<text x="694" y="634.2" font-size="12">Connector to Another Page</text>
+<text x="0" y="706" font-size="12">Upper layer on the left, lower layer on the right.</text>
+<text x="0" y="721.07" font-size="12">A signal generated points outwards; a signal received points inwards.</text>
+</svg>
