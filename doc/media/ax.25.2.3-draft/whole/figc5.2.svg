@@ -2,6 +2,7 @@
 <defs><marker id="figc5.2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/></marker></defs>
 <rect x="-24" y="-2" width="1404" height="1139.01" fill="#FFFFFF"/>
 <path d="M 78 191.22 L 78 221.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc5.2-arrow)"/>
+<path d="M 78 277.22 L 78 307.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc5.2-arrow)"/>
 <g id="figc5.2-ev-save_MDL_NEGOTIATE_request">
 <g transform="translate(13 130) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
@@ -12,6 +13,14 @@
 <text x="80" y="177.74" font-size="12" text-anchor="middle">Request</text>
 </g>
 <polygon points="32.5,221.22 143,221.22 123.5,277.22 13,277.22" fill="#FFFFFF" stroke="#000000"/>
+<text x="80" y="251.28" font-size="12" text-anchor="middle">Requeue</text>
+<a href="#sdl-figc5.2"><title>Management Data Link Negotiating State</title>
+<g transform="translate(22 307.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="80" y="333.28" font-size="12" text-anchor="middle">1 Negotiating</text>
+</a>
 <path d="M 263 186 L 263 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc5.2-arrow)"/>
 <path d="M 263 272 L 263 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc5.2-arrow)"/>
 <path d="M 263 386 L 263 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc5.2-arrow)"/>
@@ -71,6 +80,7 @@
 <text x="265" y="614.06" font-size="12" text-anchor="middle">0 Ready</text>
 </a>
 <path d="M 604 186 L 604 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc5.2-arrow)"/>
+<path d="M 604 272 L 604 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc5.2-arrow)"/>
 <g id="figc5.2-ev-save_XID_command_received">
 <g transform="translate(539 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
@@ -79,6 +89,14 @@
 <text x="606" y="160.06" font-size="12" text-anchor="middle">XID Command</text>
 </g>
 <polygon points="558.5,216 669,216 649.5,272 539,272" fill="#FFFFFF" stroke="#000000"/>
+<text x="606" y="246.06" font-size="12" text-anchor="middle">Requeue</text>
+<a href="#sdl-figc5.2"><title>Management Data Link Negotiating State</title>
+<g transform="translate(548 302) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="606" y="328.06" font-size="12" text-anchor="middle">1 Negotiating</text>
+</a>
 <path d="M 789 186 L 789 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc5.2-arrow)"/>
 <path d="M 789 300 L 789 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc5.2-arrow)"/>
 <text x="794" y="313" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>

@@ -13,8 +13,8 @@ save:
   - XID_command_received
 
 save_columns:
-  - { column: 1, on: MDL_NEGOTIATE_request, on_label: MDL-NEGOTIATE Request, on_kind: signal_upper }
-  - { column: 3, on: XID_command_received, on_label: XID Command, on_kind: signal_lower }
+  - { column: 1, on: MDL_NEGOTIATE_request, on_label: MDL-NEGOTIATE Request, on_kind: signal_upper, label: Requeue, next: Negotiating, next_label: 1 Negotiating }
+  - { column: 3, on: XID_command_received, on_label: XID Command, on_kind: signal_lower, label: Requeue, next: Negotiating, next_label: 1 Negotiating }
 
 decisions:
   - id: tm201_expiry_ac_gt_nm201
