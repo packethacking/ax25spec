@@ -113,6 +113,7 @@ section.sdl-set[data-mode="pages"] .sdl-hint { display: none; }
   h1:first-of-type { break-before: auto; }
   h2, h3, h4 { break-after: avoid; }
   table { font-size: 7.5pt; }
+  tr { break-inside: avoid; }  /* a state-table row stays on one page */
   main pre { overflow: visible; font-size: 7pt; background: none; border: 0; padding: 0; }
   .scroll { overflow: visible; }
   a { color: inherit; text-decoration: none; }
