@@ -22,12 +22,15 @@
 <text x="60.4" y="172.0">3 Connected</text>
 <text x="348.5" y="201.0" text-anchor="middle">I N(S)=0 N(R)=0 P=0</text>
 <path d="M 232.7 209.0 L 462.3 209.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="60.4" y="201.0">DL-DATA.Request</text>
 <text x="478.3" y="201.0">DL-DATA.Indication</text>
 <text x="348.5" y="247.0" text-anchor="middle">I N(S)=1 N(R)=0 P=0</text>
 <path d="M 232.7 255.0 L 462.3 255.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="60.4" y="247.0">DL-DATA.Request</text>
 <text x="478.3" y="247.0">DL-DATA.Indication</text>
 <text x="348.5" y="293.0" text-anchor="middle">I N(S)=2 N(R)=0 P=0 (lost)</text>
 <path d="M 232.7 301.0 L 462.3 301.0" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="2 4" marker-end="url(#arrow)"/>
+<text x="60.4" y="293.0">DL-DATA.Request</text>
 <text x="348.5" y="339.0" text-anchor="middle">RR response N(R)=2 F=0</text>
 <path d="M 464.3 347.0 L 234.7 347.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
 <text x="348.5" y="385.0" text-anchor="middle">RR command N(R)=0 P=1</text>

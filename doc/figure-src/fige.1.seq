@@ -11,12 +11,15 @@ note 2: DL-CONNECT.Indication / 3 Connected
 row
 note 0: DL-CONNECT.Confirm / 3 Connected
 row
+note 0: DL-DATA.Request
 arrow 1 -> 2: I N(S)=0 N(R)=0 P=0
 note 2: DL-DATA.Indication
 row
+note 0: DL-DATA.Request
 arrow 1 -> 2: I N(S)=1 N(R)=0 P=0
 note 2: DL-DATA.Indication
 row
+note 0: DL-DATA.Request
 arrow 1 -> 2 dotted: I N(S)=2 N(R)=0 P=0 (lost)
 row
 arrow 2 -> 1: RR response N(R)=2 F=0

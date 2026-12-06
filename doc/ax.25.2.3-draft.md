@@ -38,8 +38,8 @@ Copyright (c) 1997 by Tucson Amateur Packet Radio Corporation. Portions Copyrigh
 | §2.2, Figures 2.2 to 2.4 | Figures 2.2 and 2.3 are redrawn to show each Service Access Point as the line between the two machines that use it (DL, MDL, LM, HDLC, PH, MODEM and RADIO SAPs), with the segmenter/reassembler and management data-link machines side by side above the data-link machine. A new Figure 2.4 shows multiple streams over more than one radio port, so the example of primitive types becomes Figure 2.5. | Bill Beech, NJ7P | 6 December 2026 | PR [#209](https://github.com/packethacking/ax25spec/pull/209) |
 | Title page | The TAPR logo is redrawn as a vector drawing, replacing the low-resolution scan, so it stays sharp on screen and in print. | Tom Fanning, M0LTE | 6 December 2026 | |
 | §2.2, §2.3 | Each SAP drawn in Figures 2.2 to 2.4 is explained in a sentence, with the primitives that cross it, and §2.2 notes that Figure 2.4's single link multiplexer over several ports goes beyond the single-channel link multiplexer of Appendix C3. §2.3 now refers to Figures 2.2 to 2.4. | Tom Fanning, M0LTE | 6 December 2026 | PR [#215](https://github.com/packethacking/ax25spec/pull/215) |
-| Appendix E | New informative appendix, an implementer's guide. E.2 gives a state table for each Data Link state figure and for its subroutines, one row per path through the figure. The tables are generated from the same transcriptions as the figures, by the same step, so they cannot drift from them; where a table and its figure differ, the figure governs. | Tom Fanning, M0LTE | 6 December 2026 | ax25sdl PR [#150](https://github.com/packet-net/ax25sdl/pull/150) |
-| Appendix E | New informative overview, E.1, ahead of the state tables, which become E.2: a UI frame and an I frame worked octet by octet with their FCS, one connection traced through the Data Link states in a new Figure E.1, the timers and parameters of §6.7 with their defaults, and where the normative answer to common questions lives. Each statement links to its source; where the draft is unclear it links the issue rather than choosing. | Tom Fanning, M0LTE | 6 December 2026 | PR [#216](https://github.com/packethacking/ax25spec/pull/216) |
+| Appendix E | New informative appendix, an implementer's guide. E.1 gives a state table for each Data Link state figure and for its subroutines, one row per path through the figure. The tables are generated from the same transcriptions as the figures, by the same step, so they cannot drift from them; where a table and its figure differ, the figure governs. | Tom Fanning, M0LTE | 6 December 2026 | ax25sdl PR [#150](https://github.com/packet-net/ax25sdl/pull/150) |
+| Appendix E | New informative overview, E.1, ahead of the state tables, which become E.2: a UI frame and an I frame worked octet by octet with their FCS, one connection traced through the Data Link states in a new Figure E.1, the timers and parameters of §6.7 with their defaults, and where the normative answer to common questions lives. | Tom Fanning, M0LTE | 6 December 2026 | PR [#216](https://github.com/packethacking/ax25spec/pull/216) |
 
 Original: 1993 Version 1
 
@@ -2513,20 +2513,20 @@ Here is a UI frame from M0LTE to M0PYL through the repeater GB7RDG-1, carrying t
 
 | Octets | Field | Notes |
 |--------|-------|-------|
-| `7E` | Flag | `01111110` ([§3.1](#31-flag-field)) |
-| `9A 60 A0 B2 98 40` | Destination call sign | "M0PYL" padded with a space to six characters, each character shifted left one bit: M is `4D`, sent as `9A`; the space is `20`, sent as `40` ([§3.12](#312-address-field-encoding)) |
-| `E0` | Destination SSID octet | `1 11 0000 0`: C bit 1, reserved bits 11, SSID 0, extension bit 0 ([§3.12.2](#3122-destination-subfield-encoding)) |
+| `7E` | Flag | `01111110` ([Section 3.1](#31-flag-field)) |
+| `9A 60 A0 B2 98 40` | Destination call sign | "M0PYL" padded with a space to six characters, each character shifted left one bit: M is `4D`, sent as `9A`; the space is `20`, sent as `40` ([Section 3.12](#312-address-field-encoding)) |
+| `E0` | Destination SSID octet | `1 11 0000 0`: C bit 1, reserved bits 11, SSID 0, extension bit 0 ([Section 3.12.2](#3122-destination-subfield-encoding)) |
 | `9A 60 98 A8 8A 40` | Source call sign | "M0LTE" |
 | `60` | Source SSID octet | `0 11 0000 0`: C bit 0; extension bit 0, because a repeater address follows |
 | `8E 84 6E A4 88 8E` | Repeater call sign | "GB7RDG" |
-| `63` | Repeater SSID octet | `0 11 0001 1`: H bit 0 (not yet repeated), SSID 1, extension bit 1 marking the last address octet ([§3.12.4](#3124-layer-2-repeater-address-encoding)) |
+| `63` | Repeater SSID octet | `0 11 0001 1`: H bit 0 (not yet repeated), SSID 1, extension bit 1 marking the last address octet ([Section 3.12.4](#3124-layer-2-repeater-address-encoding)) |
 | `03` | Control | UI, P = 0 ([Figure 4.4](#433-unnumbered-frame-control-fields)) |
 | `F0` | PID | No layer 3 protocol ([Figure 3.2](#34-pid-field)) |
 | `48 65 6C 6C 6F` | Information | "Hello" in ASCII |
 | `8C 22` | FCS | Frame-check sequence, see below |
 | `7E` | Flag | |
 
-The two C bits make this a command: destination C = 1, source C = 0 ([§6.1.2](#612-commandresponse-procedure)). A response has them the other way round, so in M0PYL's UA to M0LTE in Figure E.1 the SSID octets are `60` and `E1`. GB7RDG-1 repeats the frame with its H bit set, so `63` becomes `E3` (as in Figure 3.7), and recalculates the FCS, which becomes `6E E9` ([§3.12.5](#3125-multiple-repeater-operation)).
+The two C bits make this a command: destination C = 1, source C = 0 ([Section 6.1.2](#612-commandresponse-procedure)). A response has them the other way round, so in M0PYL's UA to M0LTE in Figure E.1 the SSID octets are `60` and `E1`. GB7RDG-1 repeats the frame with its H bit set, so `63` becomes `E3` (as in Figure 3.7), and recalculates the FCS, which becomes `6E E9` ([Section 3.12.5](#3125-multiple-repeater-operation)).
 
 The first I frame of Figure E.1 goes direct from M0LTE to M0PYL and carries "Hi":
 
@@ -2541,34 +2541,36 @@ The first I frame of Figure E.1 goes direct from M0LTE to M0PYL and carries "Hi"
 | `2E 65` | FCS | |
 | `7E` | Flag | |
 
-**FCS.** The FCS is the 16-bit CRC of ISO 13239 Annex A ([§3.7](#37-frame-check-sequence)) over every octet between the flags: generator x<sup>16</sup> + x<sup>12</sup> + x<sup>5</sup> + 1, register preset to all ones, result complemented. [§3.8](#38-order-of-octet-and-bit-transmission) says it is sent from bit 15 down; ISO 13239 sends the coefficient of x<sup>15</sup> first. The usual software routine shifts each octet in least-significant bit first and holds that coefficient in bit 0 of its result's low octet, so the result goes on air low octet first, each octet bit 0 first: the routine returns `652E` for the I frame above, sent as `2E 65`. Computed this way, the v2.2 edition's Figure 3.8 frame gives `DA D3`, the value recorded in issue [#61](https://github.com/packethacking/ax25spec/issues/61).
+**FCS.** The FCS is the 16-bit CRC of ISO 13239 Annex A ([Section 3.7](#37-frame-check-sequence)) over every octet between the flags: generator x<sup>16</sup> + x<sup>12</sup> + x<sup>5</sup> + 1, register preset to all ones, result complemented. The usual software routine shifts each octet in least-significant bit first, and returns `652E` for the I frame above.
 
-**Bit order and bit stuffing.** All other fields go on air bit 0 first ([§3.8](#38-order-of-octet-and-bit-transmission)). After any five 1 bits in a row the sender inserts a 0 and the receiver removes it ([§3.6](#36-bit-stuffing)), so the flag pattern never appears inside a frame. Runs cross octet boundaries: in the repeated UI frame, `E3 03` goes on air as 11000111 11000000, and the five 1s that straddle the boundary gain a 0, giving 11000111 11**0**000000. The FCS covers the octets before stuffing (ISO 13239). Two frames may share a flag, and flags fill the time between frames while the transmitter is on ([§3.1](#31-flag-field), [§3.11](#311-inter-frame-time-fill)).
+**FCS order.** [Section 3.8](#38-order-of-octet-and-bit-transmission)'s "bit 15" is the coefficient of x<sup>15</sup>, which the usual routine holds in bit 0 of its low octet, so the low octet goes first, each octet bit 0 first: `652E` goes on air as `2E 65` (issue [#217](https://github.com/packethacking/ax25spec/issues/217); [RFC 1662, Section 3.1](https://www.rfc-editor.org/rfc/rfc1662#section-3.1) states the same order). Computed this way, the v2.2 edition's Figure 3.8 frame gives `DA D3`, the value recorded in issue [#61](https://github.com/packethacking/ax25spec/issues/61).
+
+**Bit order and bit stuffing.** All other fields go on air bit 0 first ([Section 3.8](#38-order-of-octet-and-bit-transmission)). After any five 1 bits in a row the sender inserts a 0 and the receiver removes it ([Section 3.6](#36-bit-stuffing)), so the flag pattern never appears inside a frame. Runs cross octet boundaries: in the repeated UI frame, `E3 03` goes on air as 11000111 11000000, and the five 1s that straddle the boundary gain a 0, giving 11000111 11**0**000000. The FCS covers the octets before stuffing ([RFC 1662, Section 3.1](https://www.rfc-editor.org/rfc/rfc1662#section-3.1)). Two frames may share a flag, and flags fill the time between frames while the transmitter is on ([Section 3.1](#31-flag-field), [Section 3.11](#311-inter-frame-time-fill)).
 
 ### E.1.2 A Connection from Start to Finish
 
-Figure E.1 follows one modulo 8 connection through the Data Link machine of [Appendix C4](#appendix-c4---data-link-state-machine): M0LTE connects, sends three I frames, loses the third and recovers it by polling, then disconnects. The middle column shows frames on air; the outer columns show the primitives exchanged with layer 3 and M0LTE's state. M0PYL is in state 3 Connected from its UA to the DISC. The dotted frame is lost.
+Figure E.1 follows one modulo 8 connection through the Data Link machine of [Appendix C4](#appendix-c4---data-link-state-machine): M0LTE connects, sends three I frames, loses the third and recovers it by polling, then disconnects. The middle column shows frames on air; the outer columns show each station's primitives and state. M0PYL is in state 3 Connected from its UA to the DISC.
 
 ![Figure E.1 A Connection from Start to Finish](media/ax.25.2.3-draft/fige.1.svg)
 
 **Figure E.1 A Connection from Start to Finish.**
 
-1. **Connect.** In [0 Disconnected](#state-0-disconnected-figure-c41), DL-CONNECT.Request runs Establish Data Link, which sends SABM with P = 1, sets RC to 1 and starts T1; M0LTE enters [1 Awaiting Connection](#state-1-awaiting-connection-figure-c42). M0PYL answers UA with F copied from P, sets V(S), V(A) and V(R) to 0 and starts T3. The UA with F = 1 stops M0LTE's T1 and starts T3, and both stations are in [3 Connected](#state-3-connected-figure-c44). With modulo 128 selected, Establish Data Link sends SABME instead; issue [#44](https://github.com/packethacking/ax25spec/issues/44) records that the initiator still waits in state 1, not 5.
+1. **Connect.** In [0 Disconnected](#state-0-disconnected-figure-c41), DL-CONNECT.Request runs Establish Data Link, which sends SABM with P = 1, sets RC to 1 and starts T1; M0LTE enters [1 Awaiting Connection](#state-1-awaiting-connection-figure-c42). M0PYL answers UA with F copied from P, sets V(S), V(A) and V(R) to 0 and starts T3. The UA with F = 1 stops M0LTE's T1 and starts T3, and both stations are in [3 Connected](#state-3-connected-figure-c44).
 2. **Send.** Each I frame carries N(S) = V(S) and N(R) = V(R), and V(S) then increases by one. The first one stops T3 and starts T1. N(R) stays 0 because M0PYL sends M0LTE no I frames.
 3. **Acknowledge.** M0PYL does not answer each I frame. The first sets Acknowledge Pending and asks for the channel (LM-SEIZE.Request); when the channel is granted (LM-SEIZE.Confirm), here after both frames, one RR response acknowledges everything received so far: N(R) = 2 covers N(S) 0 and 1. In M0LTE, Check I Frame Acknowledged sets V(A) to 2 and restarts T1, since frame 2 is still outstanding ([subroutines](#data-link-subroutines-figure-c47)).
-4. **Poll.** T1 expires. M0LTE sets RC to 1 and runs Transmit Enquiry: an RR command with P = 1, and T1 restarted. It is now in [4 Timer Recovery](#state-4-timer-recovery-figure-c45). M0PYL answers the poll with F = 1 ([§6.2](#62-pollfinal-pf-bit-procedures)): Check Need For Response runs Enquiry Response, which sends an RR response with N(R) = 2.
-5. **Retransmit.** Its N(R) of 2 tells M0LTE that frame 2 was not received. It sets V(A) to 2, runs Invoke Retransmission and restarts T1. The frame goes again as N(S) = 2, as [§6.4.11](#6411-waiting-acknowledgement) and [§4.2.2.3](#4223-send-sequence-number-ns) require; Figure C4.7a as drawn re-sends it under a new N(S), issue [#181](https://github.com/packethacking/ax25spec/issues/181).
+4. **Poll.** T1 expires. M0LTE sets RC to 1 and runs Transmit Enquiry: an RR command with P = 1, and T1 restarted. It is now in [4 Timer Recovery](#state-4-timer-recovery-figure-c45). M0PYL answers the poll with F = 1 ([Section 6.2](#62-pollfinal-pf-bit-procedures)): Check Need For Response runs Enquiry Response, which sends an RR response with N(R) = 2.
+5. **Retransmit.** Its N(R) of 2 tells M0LTE that frame 2 was not received. It sets V(A) to 2, runs Invoke Retransmission and restarts T1. The frame goes again as N(S) = 2, as [Section 6.4.11](#6411-waiting-acknowledgement) and [Section 4.2.2.3](#4223-send-sequence-number-ns) require; Figures C4.7a and C4.5 as drawn re-send it as N(S) = 3 ([#181](https://github.com/packethacking/ax25spec/issues/181)).
 6. **Leave Timer Recovery.** M0PYL acknowledges with N(R) = 3. That sets V(A) to 3, but in Timer Recovery an RR response with F = 0 does not end recovery, so T1 runs out again and M0LTE polls a second time, adding 1 to RC. The answer, F = 1 with N(R) = V(S), returns it to 3 Connected, stops T1, starts T3 and clears RC. Had RC reached N2, M0LTE would have dropped the link with DL-ERROR.Indication I, T or U and a DM ([C4.3](#c43-internal-operation-of-the-machine)).
 7. **Disconnect.** DL-DISCONNECT.Request sends DISC with P = 1 and starts T1: [2 Awaiting Release](#state-2-awaiting-release-figure-c43). M0PYL answers UA with F = 1 and goes to 0 Disconnected; that UA stops M0LTE's T1 and it follows.
 
 ### E.1.3 Timers and Parameters
 
-The defaults come from the XID negotiation text ([§4.3.3.7](#4337-exchange-identification-xid-frame), [§6.3.2](#632-parameter-negotiation-phase)) and from the Set Version 2.0 and Set Version 2.2 subroutines of Figure C4.7. [§6.7](#67-list-of-system-defined-parameters) itself gives few values.
+The defaults come from the XID negotiation text ([Section 4.3.3.7](#4337-exchange-identification-xid-frame), [Section 6.3.2](#632-parameter-negotiation-phase)) and from the Set Version 2.0 and Set Version 2.2 subroutines of Figure C4.7. [Section 6.7](#67-list-of-system-defined-parameters) itself gives few values.
 
 | Name | What it does | Default |
 |------|--------------|---------|
 | [T1](#6711-acknowledgment-timer-t1) | Waits for an acknowledgement, or for the answer to a poll | 3000 ms. The Data Link machine then sets it from the smoothed round trip time (Select T1 Value, Figure C4.7) |
-| [T2](#6712-response-delay-timer-t2) | Optional delay before acknowledging, so that one acknowledgement can cover several I frames | Not given in §6.7.1.2. Figure C4.7 sets T2 := 3000 where the matching list in §6.3.2 sets T1 to 3000 ms. No Data Link figure starts T2, and C4.3 marks it "[need to fix this]": issues [#25](https://github.com/packethacking/ax25spec/issues/25), [#16](https://github.com/packethacking/ax25spec/issues/16) |
+| [T2](#6712-response-delay-timer-t2) | Optional delay before acknowledging, so that one acknowledgement can cover several I frames | Not given. Figure C4.7 sets 3000; no Data Link figure starts it, and C4.3 marks it "[need to fix this]" ([#25](https://github.com/packethacking/ax25spec/issues/25), [#16](https://github.com/packethacking/ax25spec/issues/16)) |
 | [T3](#6713-inactive-link-timer-t3) | Polls the peer when the link is idle | Not given; should be longer than T1 |
 | [T100](#6714-repeater-hang-timer-t100-axhang) (AXHANG) | How long an audio repeater stays keyed after a frame | Not given |
 | [T101](#6715-priority-window-timer-t101-priack) (PRIACK) | Keeps the first slot after a frame for acknowledgements and repeated frames | Not given |
@@ -2581,23 +2583,23 @@ The defaults come from the XID negotiation text ([§4.3.3.7](#4337-exchange-iden
 | [T108](#67112-receiver-startup-timer-t108) | Time after unkeying before the receiver can sense the channel again | Not given |
 | [TR210](#67113-next-segment-timer-tr210) | How long the reassembler waits for the next segment | Not given |
 | [N1](#6721-maximum-number-of-octets-in-an-i-field-n1) | Largest information field, in octets | 256. Figure C4.7 sets N1 := 2048, the same size in bits, the unit XID uses ([#54](https://github.com/packethacking/ax25spec/issues/54)) |
-| [N2](#6722-maximum-number-of-retries-n2) | Retries before giving up | 10. §4.3.3.7 and §6.3.2 label this parameter "(N1)", and Figure 4.5 has no row for it ([#155](https://github.com/packethacking/ax25spec/issues/155)) |
-| [k](#6723-maximum-number-of-i-frames-outstanding-k) | Most I frames outstanding | At most 7 (modulo 8) or 127 (modulo 128). The default for modulo 128 is 32; for modulo 8 the draft gives 4 (§4.3.3.7), 7 (§6.3.2) and 8 (Figure C4.7, [#54](https://github.com/packethacking/ax25spec/issues/54)) |
+| [N2](#6722-maximum-number-of-retries-n2) | Retries before giving up | 10. Figure 4.6 labels it "Retries (N2)", but the PI=10 paragraphs of Section 4.3.3.7 and Section 6.3.2 call it "(N1)", and Figure 4.5 has no row for it ([#155](https://github.com/packethacking/ax25spec/issues/155)) |
+| [k](#6723-maximum-number-of-i-frames-outstanding-k) | Most I frames outstanding | At most 7 (modulo 8) or 127 (modulo 128). The default for modulo 128 is 32; for modulo 8 the draft gives 4 (Section 4.3.3.7), 7 (Section 6.3.2) and 8 (Figure C4.7, [#54](https://github.com/packethacking/ax25spec/issues/54)) |
 
-T100 to T108 belong to the physical layer machines ([Appendix C2a](#appendix-c2a---simplex-physical-layer-state-machines), [Appendix C2b](#appendix-c2b---duplex-physical-layer-state-machines)), whose figures use some of them inconsistently: issues [#139](https://github.com/packethacking/ax25spec/issues/139), [#145](https://github.com/packethacking/ax25spec/issues/145) and [#146](https://github.com/packethacking/ax25spec/issues/146). The management data link machine also has TM201, its retry timer ([C5.3](#c53-internal-operation-of-the-machine)), which §6.7 does not list.
+T100 to T108 belong to the physical layer machines ([Appendix C2a](#appendix-c2a---simplex-physical-layer-state-machines), [Appendix C2b](#appendix-c2b---duplex-physical-layer-state-machines)), whose figures use some of them inconsistently: issues [#139](https://github.com/packethacking/ax25spec/issues/139), [#145](https://github.com/packethacking/ax25spec/issues/145) and [#146](https://github.com/packethacking/ax25spec/issues/146). The management data link machine also has TM201, its retry timer ([C5.3](#c53-internal-operation-of-the-machine)), which Section 6.7 does not list.
 
 ### E.1.4 Where to Find the Answer
 
 | Question | Normative answer |
 |----------|------------------|
 | How is a frame laid out? | [Chapter 3](#3-frame-structure) |
-| What does a control field value mean? | [§4.2](#42-control-fields), [§4.3](#43-control-field-coding-for-commands-and-responses) |
+| What does a control field value mean? | [Section 4.2](#42-control-fields), [Section 4.3](#43-control-field-coding-for-commands-and-responses) |
 | What does a station do on event X in state Y? | The figures of [Appendix C4](#appendix-c4---data-link-state-machine), also given as tables in [E.2](#e2-data-link-state-tables) |
-| When are P and F set? | [§6.2](#62-pollfinal-pf-bit-procedures) |
-| How are N1, k, T1, N2 and the reject mode agreed? | [§4.3.3.7](#4337-exchange-identification-xid-frame), [§6.3.2](#632-parameter-negotiation-phase), [Appendix C5](#appendix-c5---management-data-link-state-machine) |
+| When are P and F set? | [Section 6.2](#62-pollfinal-pf-bit-procedures) |
+| How are N1, k, T1, N2 and the reject mode agreed? | [Section 4.3.3.7](#4337-exchange-identification-xid-frame), [Section 6.3.2](#632-parameter-negotiation-phase), [Appendix C5](#appendix-c5---management-data-link-state-machine) |
 | What passes between the layers? | [Chapter 5](#5-elements-for-layer-to-layer-communication), [Appendix D](#appendix-d---data-link-service-access-point-and-primitives) |
 | When may a station transmit? | [Appendices C2a](#appendix-c2a---simplex-physical-layer-state-machines), [C2b](#appendix-c2b---duplex-physical-layer-state-machines) and [C3](#appendix-c3---link-multiplexer-state-machine) |
-| How are long messages split? | [§6.6](#66-disassemblerreassembler), [Appendix C6](#appendix-c6---segmenterreassembler-state-machines) |
+| How are long messages split? | [Section 6.6](#66-disassemblerreassembler), [Appendix C6](#appendix-c6---segmenterreassembler-state-machines) |
 
 Known disagreements between the text and the figures are recorded in the [issue tracker](https://github.com/packethacking/ax25spec/issues).
 
