@@ -34,7 +34,7 @@ Copyright (c) 1997 by Tucson Amateur Packet Radio Corporation. Portions Copyrigh
 | Figures 2.2, 2.3, 2.4, 3.3, 4.1a to 4.4, D.1, D.3 | The figures drawn as ASCII art are now tables (3.3, 4.1a to 4.4) and drawings (2.2, 2.3, 2.4, D.1, D.3), so they keep their alignment in every font, fit narrow screens and can be read by screen readers. Their content is unchanged. The captions of D.1 and D.3 move below their figures, as elsewhere. | Tom Fanning, M0LTE | 6 December 2026 | issue [#190](https://github.com/packethacking/ax25spec/issues/190); PR [#201](https://github.com/packethacking/ax25spec/pull/201) |
 | Figure 2.4 | The right-hand station is labelled Station B. The 2017 revision of v2.2 labelled both stations Station A; the July 1998 edition has Station B. | Tom Fanning, M0LTE | 6 December 2026 | issue [#190](https://github.com/packethacking/ax25spec/issues/190); PR [#202](https://github.com/packethacking/ax25spec/pull/202) |
 | Title page | The TAPR logo is redrawn as a vector drawing, replacing the low-resolution scan, so it stays sharp on screen and in print. | Tom Fanning, M0LTE | 6 December 2026 | |
-| Appendix C4.4 | New informative section: a state table for each Data Link state figure and for its subroutines, one row per path through the figure. The tables are generated from the same transcriptions as the figures, by the same step, so they cannot drift from them; where a table and its figure differ, the figure governs. | Tom Fanning, M0LTE | 6 December 2026 | ax25sdl PR [#150](https://github.com/packet-net/ax25sdl/pull/150) |
+| Appendix E | New informative appendix, an implementer's guide. E.1 gives a state table for each Data Link state figure and for its subroutines, one row per path through the figure. The tables are generated from the same transcriptions as the figures, by the same step, so they cannot drift from them; where a table and its figure differ, the figure governs. | Tom Fanning, M0LTE | 6 December 2026 | ax25sdl PR [#150](https://github.com/packet-net/ax25sdl/pull/150) |
 
 Original: 1993 Version 1
 
@@ -236,7 +236,6 @@ This document goes a step beyond most international standards by making the Syst
     1. [C4.1 Interaction with the Data-Link Service Access Point](#c41-interaction-with-the-data-link-service-access-point)
     2. [C4.2 Interaction with the Link Multiplexer State Machine](#c42-interaction-with-the-link-multiplexer-state-machine)
     3. [C4.3 Internal Operation of the Machine](#c43-internal-operation-of-the-machine)
-    4. [C4.4 State tables](#c44-state-tables)
 15. [Appendix C5 - Management Data Link State Machine](#appendix-c5---management-data-link-state-machine)
     1. [C5.1 Interaction with the Data Link Service Access Point](#c51-interaction-with-the-data-link-service-access-point)
     2. [C5.2 Interaction with the Link Multiplexer State Machine](#c52-interaction-with-the-link-multiplexer-state-machine)
@@ -254,6 +253,8 @@ This document goes a step beyond most international standards by making the Syst
     3. [D.3 DLC Establishment](#d3-dlc-establishment)
     4. [D.4. Data Transfer](#d4-data-transfer)
     5. [D.5 DLC Release](#d5-dlc-release)
+18. [Appendix E - Implementer's Guide](#appendix-e---implementers-guide)
+    1. [E.1 Data Link State Tables](#e1-data-link-state-tables)
 ## Figures
 
 No table of figures entries found.
@@ -2193,7 +2194,297 @@ Queues:
 
 **Figure C4.7b Data Link Subroutines. (Continued)**
 
-## C4.4 State tables
+# Appendix C5 - Management Data Link State Machine
+## C5.1 Interaction with the Data Link Service Access Point
+
+The Data-Link Service Access Point directs the operation of the Management Data link State Machine through the management data link (MDL) primitives described below:
+- **MDL-NEGOTIATE.Request**. This primitive is used by the Layer 3 entity to request the Data-link State Machine to notify/negotiate.
+- **MDL-NEGOTIATE.Confirm**. This primitive is used by the Management Data link State Machine to notify the Layer 3 entity notification/negotiation is complete.
+- **MDL-ERROR.Indication**. This primitive is used by the Management Data link State Machine to notify the Layer 3 entity notification/negotiation has failed.
+
+## C5.2 Interaction with the Link Multiplexer State Machine
+
+The Management Data link State Machine directs the operation of the Link Multiplexer State Machine through the link multiplexer (LM) primitives described below:
+- **LM-DATA.Request**. This primitive is used by the Data link State Machines to pass frames of any type (SABM, RR, UI, etc.) to the Link Multiplexer State Machine.
+- **LM-DATA.Indication**. This primitive is used by the Link Multiplexer State Machines to pass frames of any type (SABM, RR, UI,
+etc.) to the Data-link State Machine.
+
+## C5.3 Internal Operation of the Machine
+
+The Management Data link State Machine handles the negotiation/notification of operational parameters. It uses a single command/response exchange to negotiate the final values of negotiable parameters.
+
+The station initiating the AX.25 connection will send an XID command after it receives the UA frame. If the other station is using a version of AX.25 earlier than 2.2, it will respond with an FRMR of the XID command, and the default version 2.0 parameters will be used. If the other station is using version 2.2 or better, it will respond with an XID response.
+
+Below is a summary of primitives, states, queues, flags, errors, and timers used in the management data link state machines:
+
+MDL Primitives (Received from MDL):
+- MDL-NEGOTIATE.Request
+
+MDL Primitives (Sent to MDL):
+- MDL-NEGOTIATE.Confirm
+- MDL-ERROR.Indication
+
+LM Primitives (Sent to LM):
+- LM-DATA.Request 
+
+LM Primitives (Received from LM):
+- LM-DATA.Indication
+
+States:
+- 0 — Ready
+- 1 — Negotiating
+
+Error Codes:
+- A — XID command without P=1.
+- B — Unexpected XID response.
+- C — Management retry limit exceeded.
+- D — XID response without F=1.
+
+Queues:
+- None used.
+
+Variables:
+- RC — Retry count.
+- NM201 — Maximum number of retries of the XID command.
+
+Timers:
+- TM201 — Retry timer for management functions.
+
+![Figure C5.1 Management Data Link Ready State](media/ax.25.2.3-draft/figc5.1.svg)
+
+**Figure C5.1 Management Data Link Ready State.**
+
+![Figure C5.2 Management Data Link Negotiating State](media/ax.25.2.3-draft/figc5.2.svg)
+
+**Figure C5.2 Management Data Link Negotiating State.**
+
+![Figure C5.3 MDL Classes of Procedures Negotiation Subroutines](media/ax.25.2.3-draft/figc5.3.svg)
+
+**Figure C5.3 MDL Classes of Procedures Negotiation Subroutines.**
+
+![Figure C5.4 MDL Optional Functions Subroutines](media/ax.25.2.3-draft/figc5.4.svg)
+
+**Figure C5.4 MDL Optional Functions Subroutines.**
+
+![Figure C5.5 MDL N1 Negotiation Subroutines](media/ax.25.2.3-draft/figc5.5.svg)
+
+**Figure C5.5 MDL N1 Negotiation Subroutines.**
+
+![Figure C5.6 MDL Window Negotiation Subroutines](media/ax.25.2.3-draft/figc5.6.svg)
+
+**Figure C5.6 MDL Window Negotiation Subroutines.**
+
+![Figure C5.7 MDL Retry Notification Subroutines](media/ax.25.2.3-draft/figc5.7.svg)
+
+**Figure C5.7 MDL Retry Notification Subroutines.**
+
+![Figure C5.8 MDL T1 Negotiation Subroutines](media/ax.25.2.3-draft/figc5.8.svg)
+
+**Figure C5.8 MDL T1 Negotiation Subroutines.**
+
+# Appendix C6 - Segmenter/Reassembler State Machines
+## C6.1 Segmenter State Machine
+
+Only the following DL primitives will be candidates for modification by the segmented state machine:
+- **DL-DATA.Request**. The user employs this primitive to provide information to be transmitted using connection-oriented procedures; i.e., using I frames. The segmenter state machine examines the quantity of data to be transmitted. If the quantity of data to be transmitted is less than or equal to the data link parameter N1, the segmenter state machine passes the primitive through transparently. If the quantity of data to be transmitted exceeds the data link parameter N1, the segmenter chops up the data into segments of length N1-2 octets. Each segment is prepended with a two-octet header. (See Figures 3.1 and 3.2.) The segments are then turned over to the Data-link State Machine for transmission, using multiple DL-DATA.Request primitives.  
+All segments are turned over immediately; therefore, the Data-link State Machine will transmit them consecutively on the data link.
+- **DL-UNIT-DATA.Request**. The user employs this primitive to provide information to be transmitted using connectionless procedures; i.e. using UI frames. The segmenter state machine examines the quantity of data to be transmitted. If the quantity of data to be transmitted is less than or equal to the data link parameter N1, the segmenter state machine passes the primitive through transparently. If the quantity of data to be transmitted exceeds the data link parameter N1, the segmenter chops up the data into segments of length N1-2 octets. Each segment is prepended with a two-octet header. (See Figures 3.1 and
+3.2.) The segments are then turned over to the Data-link State Machine for transmission, using multiple DL-DATA.Request primitives. All segments are turned over immediately; therefore, the Data-link State Machine will transmit them consecutively on the data link.
+- **All Other DL Primitives**. All other DL primitives are passed through the segmenter state machine unchanged.
+
+## C6.2 Reassembler State Machine
+
+All primitives from the Data-link State Machine are delivered transparently, except the following:
+- **DL-DATA.Indication**. This primitive is examined by the reassembler state machine. If the accompanying received data begins with an octet other than 0x08, it is assumed it has not been segmented and is passed up transparently. If the data begins with 0x08, the reassembler state machine allocates buffers and switches to state 1.
+After various checks for errors, this segment and all remaining segments received in subsequent DL-DATA.Indication primitives are assembled together to recreate the original larger data unit. If a segment is received without the proper PID or out of sequence, the accumulated packets are discarded, buffers are freed, a DL-ERROR.Indication is delivered, and the state machine returns to state 0. The larger data unit is delivered with one DL-DATA.Indication primitive.
+- **DL-UNIT-DATA.Indication**. This primitive is examined by the reassembler state machine. If the accompanying received data begins with an octet other than 0x08, it is assumed it has not been segmented and is passed up transparently. If the data begins with 0x08, the reassembler state machine allocates buffers and switches to state 2.
+After various checks for errors, this segment and all remaining segments received in subsequent DL-Unit-DATA.Indication primitives are assembled together to recreate the original larger data unit. If a segment is received without the proper PID or out of sequence, the accumulated packets are discarded, buffers are freed, a DL-ERROR.Indication is delivered, and the state machine returns to state 0. The larger data unit is delivered with one DL Unit Data Indication primitive.
+- **Timer TR210 Expiry**. This primitive occurs when a segment is not received before timer TR210 times out. When this primitive is received, the accumulated packets are discarded, buffers are freed, and the state machine returns to state 0. A DL Error Indication is passed to the higher level.
+- **All Other DL Primitives**. All other DL primitives are passed through the reassembler state machine unchanged. If the state machine is in states 1 or 2 when another DL primitive is received, the accumulated packets are discarded, buffers are freed, and the state machine returns to state 0. A DL-ERROR.Indication is passed to the higher level.
+
+## C6.3 Internal Operation of the Machine
+
+Below is a summary of primitives, states, queues, flags, errors, and timers used in the segmenter/reassembler link state machines:
+DL Primitives (Received from DLSAP} 
+- DL-DATA.Request
+- DL-UNIT-DATA.Request
+- NOTE: All other primitives are passed transparently.
+
+DL Primitives (Sent to DLSAP)
+- DL-DATA.Indication
+- DL-UNIT-DATA.Indication 
+- DL-ERROR.Indication
+- NOTE: All other primitives are passed transparently.
+
+DL Primitives (Received from the Data Link State Machine)
+- DL-DATA.Indication
+- DL-UNIT-DATA.Indication
+- NOTE: All other primitives are passed transparently.
+
+DL Primitives (Sent to the Data Link State Machine)
+- DL-DATA.Request
+- DL-UNIT-DATA.Request
+- NOTE: All other primitives are passed transparently.
+
+- Segmenter States:
+- 0 — Null
+- 1 — Reassembling Data
+- 2 — Reassembling Unit Data
+
+Queues:
+- None.
+
+Error Codes:
+- Y — data too long to segment
+- Z — reassembly error.
+
+Variables:
+- N — number of segments remaining to be reassembled.
+
+Timers:
+- TR210 — time limit for receipt of next segment.
+
+### C6.3.1 Internal Operation of the Segmenter State Machine
+
+The segmenter state machine operation is quite straightforward. Only one state exists for this machine.
+
+### C6.3.2 Internal Operation of the Reassembler State Machine
+
+The reassembler state machine resides in the Null state until the start of a segmented data stream is detected. At this point, a check is made to ensure that the first segment received is, in fact, the first segment of the message. This check is performed by examining octet 2, bit 8 of the segment header (see Figure 6.X). If this is not the first segment, then the reassembler state machine assumes that the actual first segment was lost somewhere and signals an error. All segments will be discarded as they are received.
+
+Assume now that the first segment was received correctly. The reassembler state machine then allocates sufficient storage to receive all the remaining segments; this prevents deadly embrace (resource deadlock) conditions. The reassembler state machine enters either the reassembling data state (if segments are arriving in I frames) or the reassembling unit data state (if segments are arriving in UI frames). A lengthy timer supervises both of these states; its purpose is to protect the reassembly process from hanging if a very long delay happens to occur (e.g., the remote station breaks down and never completes transmission). This timer is TR210: “R” for reassembler; “2” for level 2, the data link level of the OSI interconnect model; and “10” simply to avoid confusion with any other timers in this family of state machines.
+
+Each incoming segment is examined to ensure that it is indeed the next expected segment. If the loss of a segment is detected, the entire accumulation of data is discarded, and an error notification is provide to the AX.25 user. No attempt is made by the segmenter and reassembler state machines to recover segmented data units; this is left to the higher-level AX.25 user. Rather, the reassembler state machine works to ensure that large data units are completely received and correctly reassembled over the data link. In other words, segmentation error detection is provided, but no segmentation error correction is provided.
+The reassembler state machine also insists that, once the transmission of a segmented large data unit is begun, all segments will be transmitted until the complete large data unit has been transferred. No other event is permitted to occur over the data link. This constraint is imposed for two reasons:
+
+- To ensure that stations with multiple data links minimize the amount of buffer capacity tied up in partially received or transmitted large data units (which in turn reduces connectionless links); and
+
+- To minimize the delay in transmission of large data units, once the large data unit has reached the top of the queue.
+
+## C6.4 Final Observations
+
+As mentioned above, the use of connection-oriented data link procedures is recommended when segmentation is anticipated on data links with even moderately low collision levels. If connectionless data link procedures (UI frames) are used to carry segments, the loss of a single UI frame will result in the loss of the entire segmented large data unit; higher level attempts at recovery will significantly increase congestion on the physical channel.
+
+![Figure C6.1 Segmenter Ready State](media/ax.25.2.3-draft/figc6.1.svg)
+
+**Figure C6.1 Segmenter Ready State.**
+
+![Figure C6.2 Reassembler Ready State](media/ax.25.2.3-draft/figc6.2.svg)
+
+**Figure C6.2 Reassembler Ready State.**
+
+![Figure C6.3 Reassembler Assembling Data State](media/ax.25.2.3-draft/figc6.3.svg)
+
+**Figure C6.3 Reassembler Assembling Data State.**
+
+![Figure C6.4 Reassembler Assembling Unit Data State](media/ax.25.2.3-draft/figc6.4.svg)
+
+**Figure C6.4 Reassembler Assembling Unit Data State.**
+
+# Appendix D - Data Link Service Access Point and Primitives
+## D.1 Model of a Data-Link Connection
+
+A Data Link Service Access Point (DLSAP) is the point at which the data-link layer provides services to Layer 3. It provides a uniform programming interface to access the data-link services. This Appendix specifies this interface but does not specify the upper layer entities.
+In a basic user TNC, the upper layer entity may consist only of a Layer 7 user application with Layers 3-6 being null.
+
+The following primitives are used to pass commands and receive responses from the DLSAP:
+- **DL-CONNECT.Request.** (Called Call sign). This primitive is used by the Layer 3 entity to request the establishment of an AX.25 connection.
+- **DL-CONNECT.Indication.** (Calling Call sign). This primitive is used by the Data-link State Machine to indicate an AX.25 connection has been requested.
+- **DL-CONNECT.Confirm.**(VOID). This primitive is used by the Data-link State Machine to indicate an AX.25 connection has been made.
+- **DL-DISCONNECT.Request.** This primitive is used by the Layer 3 entity to request the release of an AX.25 connection.
+- **DL-DISCONNECT.Indication.** This primitive is used by the Data-link State Machine to indicate an AX.25 connection has been released.
+- **DL-DISCONNECT.Confirm.** This primitive is used by the Data-link State Machine to indicate an AX.25 connection has been released and confirmed.
+- **DL-DATA.Request.** This primitive is used by the Layer 3 entity to request the transmission of data using connection-oriented protocol.  This frame is examined and acted upon by the segmenter, if necessary.
+- **DL-DATA.Indication.** This primitive is used by the reassembler to indicate reception of Layer 3 data using connection-oriented protocol.
+- **DL-UNIT-DATA.Request.** This primitive is used by the Layer 3 entity to request the transmission of data using connectionless protocol. This frame is examined and acted upon by the segmenter, if necessary.
+- **DL-UNIT-DATA.Indication.** This primitive is used by the reassembler to indicate reception of Layer 3 data using connectionless protocol.
+- **DL-ERROR.Indication.** This primitive is used by the Data-link State Machine to indicate when frames have been received that are inconsistent with this protocol definition. This includes short frames, frames with inconsistent parameter values, etc. The error indications are discussed in the SDL appendices.
+- **DL-FLOW-OFF.Request.** This primitive is used by the Layer 3 entity to temporarily suspend the flow of incoming information.
+- **DL-FLOW-ON.Request.** This primitive is used by the Layer 3 entity to resume the flow of incoming information.
+- **MDL-NEGOTIATE.Request.** This primitive is used by the Layer 3 entity to request the Data-link State Machine to notify/negotiate.
+- **MDL-NEGOTIATE.Confirm.** This primitive is used by the Management Data-link State Machine to notify the Layer 3 entity that notification/negotiation is complete.
+- **MDL-ERROR.Indication.** This primitive is used by the Management Data-link State Machine to notify the Layer 3 entity that notification/negotiation has failed.
+
+## D.2 Queue Model Concepts
+
+The queue model represents the operation of the Data-Link Connection (DLC) in the abstract by a pair of queues linking the two DLSAPs. There is one queue for each direction of information flow (see Figure D.1).
+
+**DLSAP**
+
+The pair of queues is considered to be available for each Data-Link Service (DLS) user. Each queue represents a DLS flow control function in one direction of transfer. The ability of a user to add objects to a queue will be determined by the behavior of the other DLS user in removing objects from the queue and by the state of the queue. Objects are entered or removed from the queue as a result of interactions at the two DLSAPs.
+
+The following objects may be placed in a queue by a DLS user:
+
+A connect object, representing a DL-CONNECT primitive and its parameters. A data object, representing a DL-DATA primitive and its parameters.
+
+A disconnect object, representing a DL-DISCONNECT primitive and its parameters.
+
+The following object may be placed in a queue by the DLS provider:
+
+A disconnect object, representing a DL-DISCONNECT primitive and its parameters. The queues are defined to have the following general properties:
+
+A queue is empty before a connect object has been entered and can be returned to this state, with loss of its contents, by the DLS provider.
+
+Objects are entered into a queue by the sending DLS user, subject to control by the DLS provider. Objects may also be entered by the DLS provider.
+
+Objects are removed from the queue, under the control of the receiving DLS user. Objects are normally removed in the same order that they were entered.
+
+A queue has a limited capacity, but this capacity is not necessarily either fixed or determinable.
+
+## D.3 DLC Establishment
+
+A pair of queues is associated with a DLC between two DLSAPs when the DLS provider receives a DL-CONNECT.Request primitive at one of the DLSAPs, and a connect object is entered into one of the queues. From the standpoint of the DLS users of the DLC, the queues remain associated with the DLC until a disconnect object representing a DL-DISCONNECT primitive is either entered or removed from the queue.
+
+DLS user A, who initiates a DLC establishment by entering a connect object representing a DL-CONNECT.Request primitive into the queue from DLS user A to DLS user B, is not allowed to enter any other object, other than a disconnect object, into the queue until after the connect object representing the DL-CONNECT.Confirm primitive has been removed from the DLS user B to DLS user A queue. In the queue from DLS user B to DLS user A, objects can be entered only after DLS user B has entered a connect object representing a DL-CONNECT.Response primitive.
+
+The properties exhibited by the queues while the DLC exists represent the agreements reached among the DLS users and the DLS provider during this connection establishment procedure.
+
+## D.4. Data Transfer
+
+Flow control on the DLC is represented in this queue model by the management of the queue capacity, allowing objects to be added to the queues. The addition of an object may prevent the addition of a further object.
+
+Once objects are in the queue, the DLS provider may manipulate pairs of adjacent objects, resulting in deletion. An object may be deleted if, and only if, the object that follows it is defined to be destructive with respect to the object. If necessary, the last object on the queue will be deleted to allow a destructive object to be entered; thus, a destructive object may always be added to the queue. Disconnect objects are defined to be destructive with respect to all objects.
+
+The relationship between objects that may be manipulated in the above fashion are summarized in Figure D.1.
+
+![Figure D.1 Relationships between Queue Model Objects](media/ax.25.2.3-draft/figd.1.svg)
+
+**Figure D.1 Relationships between Queue Model Objects.**
+
+Whether the DLS provider performs actions resulting in deletion or not will depend upon the behavior of the DLC users. In general, if a DLS user does not remove objects from a queue, the DLS provider shall, after some unspecified period of time, perform all the permitted deletions.
+
+## D.5 DLC Release
+
+The insertion into a queue of a disconnect object, which may occur at any time, represents the initiation of the DLC release procedure. The release procedure may be destructive with respect to other objects in the two queues and eventually results in the emptying of the queues and the dissociation of the queues with the DLC.
+
+The insertion of a disconnect object may also represent the rejection of a DLC establishment attempt or the failure to complete DLC establishment. In such cases, if a connect object representing a DL-CONNECT.Request primitive is deleted by a disconnect object, then the disconnect object is also deleted.  The disconnect object representing the DL-CONNECT response.
+
+Where: N/A – Not a valid state of queue ---- Not to be destructive nor to be able to advance ahead DES – To be destructive to the preceding object
+
+**Figure D.2 Relationship of Primitives at the Two DLC Endpoints**
+
+|                     |         | Following Object |      |      |            |
+|---------------------|---------|------------------|------|------|------------|
+|                     |         | Connect          | Data | Sync | Disconnect |
+| **Preceding Object**| Connect | N/A              | --   | N/A  | DES        |
+|                     | Data    | N/A              | --   | N/A  | DES        |
+|                     | Sync    | N/A              | --   | N/A  | DES        |
+|                     | Disconnect | N/A           | N/A  | N/A  | DES        |
+
+A primitive issued at one DLC endpoint will, in general, have consequences at the other DLC endpoint. The relationship of primitives of each type at one DLC endpoint to primitives at the other DLC endpoint are defined in the appropriate sub clauses discussed in Section 5.
+
+A simple connection-oriented transmission of data would be handled by the following primitives at the DLSAPs as shown in Figure D.3. Notice that the MDL primitives do not generate an Indication primitive nor require a Response primitive from the Layer 3 entity in the station B. The MDL entities in the stations A and B work on a peer-to-peer relationship.
+The other primitives work in groups of four with the request from the station A causing an Indication in the station B, and a Response in station B causing a confirm in the station A.
+
+![Figure D.3 Example of a Connection-Oriented Data Exchange](media/ax.25.2.3-draft/figd.3.svg)
+
+**Figure D.3 Example of a Connection-Oriented Data Exchange.**
+
+# Appendix E - Implementer's Guide
+
+This appendix is informative. It presents normative material from elsewhere in this document in other forms, to make implementation easier, and adds nothing to the protocol.
+
+## E.1 Data Link State Tables
 
 <!-- BEGIN GENERATED state-tables data_link -->
 
@@ -2517,289 +2808,3 @@ Queues:
 | Enquiry Response | F == 1 \& (Frame==RR \|\| Frame==RNR \|\| Frame==I)? No | N(r) := V(r)<br>RR Response \[lower\]<br>Clear Acknowledge Pending | Return |
 
 <!-- END GENERATED state-tables data_link -->
-
-# Appendix C5 - Management Data Link State Machine
-## C5.1 Interaction with the Data Link Service Access Point
-
-The Data-Link Service Access Point directs the operation of the Management Data link State Machine through the management data link (MDL) primitives described below:
-- **MDL-NEGOTIATE.Request**. This primitive is used by the Layer 3 entity to request the Data-link State Machine to notify/negotiate.
-- **MDL-NEGOTIATE.Confirm**. This primitive is used by the Management Data link State Machine to notify the Layer 3 entity notification/negotiation is complete.
-- **MDL-ERROR.Indication**. This primitive is used by the Management Data link State Machine to notify the Layer 3 entity notification/negotiation has failed.
-
-## C5.2 Interaction with the Link Multiplexer State Machine
-
-The Management Data link State Machine directs the operation of the Link Multiplexer State Machine through the link multiplexer (LM) primitives described below:
-- **LM-DATA.Request**. This primitive is used by the Data link State Machines to pass frames of any type (SABM, RR, UI, etc.) to the Link Multiplexer State Machine.
-- **LM-DATA.Indication**. This primitive is used by the Link Multiplexer State Machines to pass frames of any type (SABM, RR, UI,
-etc.) to the Data-link State Machine.
-
-## C5.3 Internal Operation of the Machine
-
-The Management Data link State Machine handles the negotiation/notification of operational parameters. It uses a single command/response exchange to negotiate the final values of negotiable parameters.
-
-The station initiating the AX.25 connection will send an XID command after it receives the UA frame. If the other station is using a version of AX.25 earlier than 2.2, it will respond with an FRMR of the XID command, and the default version 2.0 parameters will be used. If the other station is using version 2.2 or better, it will respond with an XID response.
-
-Below is a summary of primitives, states, queues, flags, errors, and timers used in the management data link state machines:
-
-MDL Primitives (Received from MDL):
-- MDL-NEGOTIATE.Request
-
-MDL Primitives (Sent to MDL):
-- MDL-NEGOTIATE.Confirm
-- MDL-ERROR.Indication
-
-LM Primitives (Sent to LM):
-- LM-DATA.Request 
-
-LM Primitives (Received from LM):
-- LM-DATA.Indication
-
-States:
-- 0 — Ready
-- 1 — Negotiating
-
-Error Codes:
-- A — XID command without P=1.
-- B — Unexpected XID response.
-- C — Management retry limit exceeded.
-- D — XID response without F=1.
-
-Queues:
-- None used.
-
-Variables:
-- RC — Retry count.
-- NM201 — Maximum number of retries of the XID command.
-
-Timers:
-- TM201 — Retry timer for management functions.
-
-![Figure C5.1 Management Data Link Ready State](media/ax.25.2.3-draft/figc5.1.svg)
-
-**Figure C5.1 Management Data Link Ready State.**
-
-![Figure C5.2 Management Data Link Negotiating State](media/ax.25.2.3-draft/figc5.2.svg)
-
-**Figure C5.2 Management Data Link Negotiating State.**
-
-![Figure C5.3 MDL Classes of Procedures Negotiation Subroutines](media/ax.25.2.3-draft/figc5.3.svg)
-
-**Figure C5.3 MDL Classes of Procedures Negotiation Subroutines.**
-
-![Figure C5.4 MDL Optional Functions Subroutines](media/ax.25.2.3-draft/figc5.4.svg)
-
-**Figure C5.4 MDL Optional Functions Subroutines.**
-
-![Figure C5.5 MDL N1 Negotiation Subroutines](media/ax.25.2.3-draft/figc5.5.svg)
-
-**Figure C5.5 MDL N1 Negotiation Subroutines.**
-
-![Figure C5.6 MDL Window Negotiation Subroutines](media/ax.25.2.3-draft/figc5.6.svg)
-
-**Figure C5.6 MDL Window Negotiation Subroutines.**
-
-![Figure C5.7 MDL Retry Notification Subroutines](media/ax.25.2.3-draft/figc5.7.svg)
-
-**Figure C5.7 MDL Retry Notification Subroutines.**
-
-![Figure C5.8 MDL T1 Negotiation Subroutines](media/ax.25.2.3-draft/figc5.8.svg)
-
-**Figure C5.8 MDL T1 Negotiation Subroutines.**
-
-# Appendix C6 - Segmenter/Reassembler State Machines
-## C6.1 Segmenter State Machine
-
-Only the following DL primitives will be candidates for modification by the segmented state machine:
-- **DL-DATA.Request**. The user employs this primitive to provide information to be transmitted using connection-oriented procedures; i.e., using I frames. The segmenter state machine examines the quantity of data to be transmitted. If the quantity of data to be transmitted is less than or equal to the data link parameter N1, the segmenter state machine passes the primitive through transparently. If the quantity of data to be transmitted exceeds the data link parameter N1, the segmenter chops up the data into segments of length N1-2 octets. Each segment is prepended with a two-octet header. (See Figures 3.1 and 3.2.) The segments are then turned over to the Data-link State Machine for transmission, using multiple DL-DATA.Request primitives.  
-All segments are turned over immediately; therefore, the Data-link State Machine will transmit them consecutively on the data link.
-- **DL-UNIT-DATA.Request**. The user employs this primitive to provide information to be transmitted using connectionless procedures; i.e. using UI frames. The segmenter state machine examines the quantity of data to be transmitted. If the quantity of data to be transmitted is less than or equal to the data link parameter N1, the segmenter state machine passes the primitive through transparently. If the quantity of data to be transmitted exceeds the data link parameter N1, the segmenter chops up the data into segments of length N1-2 octets. Each segment is prepended with a two-octet header. (See Figures 3.1 and
-3.2.) The segments are then turned over to the Data-link State Machine for transmission, using multiple DL-DATA.Request primitives. All segments are turned over immediately; therefore, the Data-link State Machine will transmit them consecutively on the data link.
-- **All Other DL Primitives**. All other DL primitives are passed through the segmenter state machine unchanged.
-
-## C6.2 Reassembler State Machine
-
-All primitives from the Data-link State Machine are delivered transparently, except the following:
-- **DL-DATA.Indication**. This primitive is examined by the reassembler state machine. If the accompanying received data begins with an octet other than 0x08, it is assumed it has not been segmented and is passed up transparently. If the data begins with 0x08, the reassembler state machine allocates buffers and switches to state 1.
-After various checks for errors, this segment and all remaining segments received in subsequent DL-DATA.Indication primitives are assembled together to recreate the original larger data unit. If a segment is received without the proper PID or out of sequence, the accumulated packets are discarded, buffers are freed, a DL-ERROR.Indication is delivered, and the state machine returns to state 0. The larger data unit is delivered with one DL-DATA.Indication primitive.
-- **DL-UNIT-DATA.Indication**. This primitive is examined by the reassembler state machine. If the accompanying received data begins with an octet other than 0x08, it is assumed it has not been segmented and is passed up transparently. If the data begins with 0x08, the reassembler state machine allocates buffers and switches to state 2.
-After various checks for errors, this segment and all remaining segments received in subsequent DL-Unit-DATA.Indication primitives are assembled together to recreate the original larger data unit. If a segment is received without the proper PID or out of sequence, the accumulated packets are discarded, buffers are freed, a DL-ERROR.Indication is delivered, and the state machine returns to state 0. The larger data unit is delivered with one DL Unit Data Indication primitive.
-- **Timer TR210 Expiry**. This primitive occurs when a segment is not received before timer TR210 times out. When this primitive is received, the accumulated packets are discarded, buffers are freed, and the state machine returns to state 0. A DL Error Indication is passed to the higher level.
-- **All Other DL Primitives**. All other DL primitives are passed through the reassembler state machine unchanged. If the state machine is in states 1 or 2 when another DL primitive is received, the accumulated packets are discarded, buffers are freed, and the state machine returns to state 0. A DL-ERROR.Indication is passed to the higher level.
-
-## C6.3 Internal Operation of the Machine
-
-Below is a summary of primitives, states, queues, flags, errors, and timers used in the segmenter/reassembler link state machines:
-DL Primitives (Received from DLSAP} 
-- DL-DATA.Request
-- DL-UNIT-DATA.Request
-- NOTE: All other primitives are passed transparently.
-
-DL Primitives (Sent to DLSAP)
-- DL-DATA.Indication
-- DL-UNIT-DATA.Indication 
-- DL-ERROR.Indication
-- NOTE: All other primitives are passed transparently.
-
-DL Primitives (Received from the Data Link State Machine)
-- DL-DATA.Indication
-- DL-UNIT-DATA.Indication
-- NOTE: All other primitives are passed transparently.
-
-DL Primitives (Sent to the Data Link State Machine)
-- DL-DATA.Request
-- DL-UNIT-DATA.Request
-- NOTE: All other primitives are passed transparently.
-
-- Segmenter States:
-- 0 — Null
-- 1 — Reassembling Data
-- 2 — Reassembling Unit Data
-
-Queues:
-- None.
-
-Error Codes:
-- Y — data too long to segment
-- Z — reassembly error.
-
-Variables:
-- N — number of segments remaining to be reassembled.
-
-Timers:
-- TR210 — time limit for receipt of next segment.
-
-### C6.3.1 Internal Operation of the Segmenter State Machine
-
-The segmenter state machine operation is quite straightforward. Only one state exists for this machine.
-
-### C6.3.2 Internal Operation of the Reassembler State Machine
-
-The reassembler state machine resides in the Null state until the start of a segmented data stream is detected. At this point, a check is made to ensure that the first segment received is, in fact, the first segment of the message. This check is performed by examining octet 2, bit 8 of the segment header (see Figure 6.X). If this is not the first segment, then the reassembler state machine assumes that the actual first segment was lost somewhere and signals an error. All segments will be discarded as they are received.
-
-Assume now that the first segment was received correctly. The reassembler state machine then allocates sufficient storage to receive all the remaining segments; this prevents deadly embrace (resource deadlock) conditions. The reassembler state machine enters either the reassembling data state (if segments are arriving in I frames) or the reassembling unit data state (if segments are arriving in UI frames). A lengthy timer supervises both of these states; its purpose is to protect the reassembly process from hanging if a very long delay happens to occur (e.g., the remote station breaks down and never completes transmission). This timer is TR210: “R” for reassembler; “2” for level 2, the data link level of the OSI interconnect model; and “10” simply to avoid confusion with any other timers in this family of state machines.
-
-Each incoming segment is examined to ensure that it is indeed the next expected segment. If the loss of a segment is detected, the entire accumulation of data is discarded, and an error notification is provide to the AX.25 user. No attempt is made by the segmenter and reassembler state machines to recover segmented data units; this is left to the higher-level AX.25 user. Rather, the reassembler state machine works to ensure that large data units are completely received and correctly reassembled over the data link. In other words, segmentation error detection is provided, but no segmentation error correction is provided.
-The reassembler state machine also insists that, once the transmission of a segmented large data unit is begun, all segments will be transmitted until the complete large data unit has been transferred. No other event is permitted to occur over the data link. This constraint is imposed for two reasons:
-
-- To ensure that stations with multiple data links minimize the amount of buffer capacity tied up in partially received or transmitted large data units (which in turn reduces connectionless links); and
-
-- To minimize the delay in transmission of large data units, once the large data unit has reached the top of the queue.
-
-## C6.4 Final Observations
-
-As mentioned above, the use of connection-oriented data link procedures is recommended when segmentation is anticipated on data links with even moderately low collision levels. If connectionless data link procedures (UI frames) are used to carry segments, the loss of a single UI frame will result in the loss of the entire segmented large data unit; higher level attempts at recovery will significantly increase congestion on the physical channel.
-
-![Figure C6.1 Segmenter Ready State](media/ax.25.2.3-draft/figc6.1.svg)
-
-**Figure C6.1 Segmenter Ready State.**
-
-![Figure C6.2 Reassembler Ready State](media/ax.25.2.3-draft/figc6.2.svg)
-
-**Figure C6.2 Reassembler Ready State.**
-
-![Figure C6.3 Reassembler Assembling Data State](media/ax.25.2.3-draft/figc6.3.svg)
-
-**Figure C6.3 Reassembler Assembling Data State.**
-
-![Figure C6.4 Reassembler Assembling Unit Data State](media/ax.25.2.3-draft/figc6.4.svg)
-
-**Figure C6.4 Reassembler Assembling Unit Data State.**
-
-# Appendix D - Data Link Service Access Point and Primitives
-## D.1 Model of a Data-Link Connection
-
-A Data Link Service Access Point (DLSAP) is the point at which the data-link layer provides services to Layer 3. It provides a uniform programming interface to access the data-link services. This Appendix specifies this interface but does not specify the upper layer entities.
-In a basic user TNC, the upper layer entity may consist only of a Layer 7 user application with Layers 3-6 being null.
-
-The following primitives are used to pass commands and receive responses from the DLSAP:
-- **DL-CONNECT.Request.** (Called Call sign). This primitive is used by the Layer 3 entity to request the establishment of an AX.25 connection.
-- **DL-CONNECT.Indication.** (Calling Call sign). This primitive is used by the Data-link State Machine to indicate an AX.25 connection has been requested.
-- **DL-CONNECT.Confirm.**(VOID). This primitive is used by the Data-link State Machine to indicate an AX.25 connection has been made.
-- **DL-DISCONNECT.Request.** This primitive is used by the Layer 3 entity to request the release of an AX.25 connection.
-- **DL-DISCONNECT.Indication.** This primitive is used by the Data-link State Machine to indicate an AX.25 connection has been released.
-- **DL-DISCONNECT.Confirm.** This primitive is used by the Data-link State Machine to indicate an AX.25 connection has been released and confirmed.
-- **DL-DATA.Request.** This primitive is used by the Layer 3 entity to request the transmission of data using connection-oriented protocol.  This frame is examined and acted upon by the segmenter, if necessary.
-- **DL-DATA.Indication.** This primitive is used by the reassembler to indicate reception of Layer 3 data using connection-oriented protocol.
-- **DL-UNIT-DATA.Request.** This primitive is used by the Layer 3 entity to request the transmission of data using connectionless protocol. This frame is examined and acted upon by the segmenter, if necessary.
-- **DL-UNIT-DATA.Indication.** This primitive is used by the reassembler to indicate reception of Layer 3 data using connectionless protocol.
-- **DL-ERROR.Indication.** This primitive is used by the Data-link State Machine to indicate when frames have been received that are inconsistent with this protocol definition. This includes short frames, frames with inconsistent parameter values, etc. The error indications are discussed in the SDL appendices.
-- **DL-FLOW-OFF.Request.** This primitive is used by the Layer 3 entity to temporarily suspend the flow of incoming information.
-- **DL-FLOW-ON.Request.** This primitive is used by the Layer 3 entity to resume the flow of incoming information.
-- **MDL-NEGOTIATE.Request.** This primitive is used by the Layer 3 entity to request the Data-link State Machine to notify/negotiate.
-- **MDL-NEGOTIATE.Confirm.** This primitive is used by the Management Data-link State Machine to notify the Layer 3 entity that notification/negotiation is complete.
-- **MDL-ERROR.Indication.** This primitive is used by the Management Data-link State Machine to notify the Layer 3 entity that notification/negotiation has failed.
-
-## D.2 Queue Model Concepts
-
-The queue model represents the operation of the Data-Link Connection (DLC) in the abstract by a pair of queues linking the two DLSAPs. There is one queue for each direction of information flow (see Figure D.1).
-
-**DLSAP**
-
-The pair of queues is considered to be available for each Data-Link Service (DLS) user. Each queue represents a DLS flow control function in one direction of transfer. The ability of a user to add objects to a queue will be determined by the behavior of the other DLS user in removing objects from the queue and by the state of the queue. Objects are entered or removed from the queue as a result of interactions at the two DLSAPs.
-
-The following objects may be placed in a queue by a DLS user:
-
-A connect object, representing a DL-CONNECT primitive and its parameters. A data object, representing a DL-DATA primitive and its parameters.
-
-A disconnect object, representing a DL-DISCONNECT primitive and its parameters.
-
-The following object may be placed in a queue by the DLS provider:
-
-A disconnect object, representing a DL-DISCONNECT primitive and its parameters. The queues are defined to have the following general properties:
-
-A queue is empty before a connect object has been entered and can be returned to this state, with loss of its contents, by the DLS provider.
-
-Objects are entered into a queue by the sending DLS user, subject to control by the DLS provider. Objects may also be entered by the DLS provider.
-
-Objects are removed from the queue, under the control of the receiving DLS user. Objects are normally removed in the same order that they were entered.
-
-A queue has a limited capacity, but this capacity is not necessarily either fixed or determinable.
-
-## D.3 DLC Establishment
-
-A pair of queues is associated with a DLC between two DLSAPs when the DLS provider receives a DL-CONNECT.Request primitive at one of the DLSAPs, and a connect object is entered into one of the queues. From the standpoint of the DLS users of the DLC, the queues remain associated with the DLC until a disconnect object representing a DL-DISCONNECT primitive is either entered or removed from the queue.
-
-DLS user A, who initiates a DLC establishment by entering a connect object representing a DL-CONNECT.Request primitive into the queue from DLS user A to DLS user B, is not allowed to enter any other object, other than a disconnect object, into the queue until after the connect object representing the DL-CONNECT.Confirm primitive has been removed from the DLS user B to DLS user A queue. In the queue from DLS user B to DLS user A, objects can be entered only after DLS user B has entered a connect object representing a DL-CONNECT.Response primitive.
-
-The properties exhibited by the queues while the DLC exists represent the agreements reached among the DLS users and the DLS provider during this connection establishment procedure.
-
-## D.4. Data Transfer
-
-Flow control on the DLC is represented in this queue model by the management of the queue capacity, allowing objects to be added to the queues. The addition of an object may prevent the addition of a further object.
-
-Once objects are in the queue, the DLS provider may manipulate pairs of adjacent objects, resulting in deletion. An object may be deleted if, and only if, the object that follows it is defined to be destructive with respect to the object. If necessary, the last object on the queue will be deleted to allow a destructive object to be entered; thus, a destructive object may always be added to the queue. Disconnect objects are defined to be destructive with respect to all objects.
-
-The relationship between objects that may be manipulated in the above fashion are summarized in Figure D.1.
-
-![Figure D.1 Relationships between Queue Model Objects](media/ax.25.2.3-draft/figd.1.svg)
-
-**Figure D.1 Relationships between Queue Model Objects.**
-
-Whether the DLS provider performs actions resulting in deletion or not will depend upon the behavior of the DLC users. In general, if a DLS user does not remove objects from a queue, the DLS provider shall, after some unspecified period of time, perform all the permitted deletions.
-
-## D.5 DLC Release
-
-The insertion into a queue of a disconnect object, which may occur at any time, represents the initiation of the DLC release procedure. The release procedure may be destructive with respect to other objects in the two queues and eventually results in the emptying of the queues and the dissociation of the queues with the DLC.
-
-The insertion of a disconnect object may also represent the rejection of a DLC establishment attempt or the failure to complete DLC establishment. In such cases, if a connect object representing a DL-CONNECT.Request primitive is deleted by a disconnect object, then the disconnect object is also deleted.  The disconnect object representing the DL-CONNECT response.
-
-Where: N/A – Not a valid state of queue ---- Not to be destructive nor to be able to advance ahead DES – To be destructive to the preceding object
-
-**Figure D.2 Relationship of Primitives at the Two DLC Endpoints**
-
-|                     |         | Following Object |      |      |            |
-|---------------------|---------|------------------|------|------|------------|
-|                     |         | Connect          | Data | Sync | Disconnect |
-| **Preceding Object**| Connect | N/A              | --   | N/A  | DES        |
-|                     | Data    | N/A              | --   | N/A  | DES        |
-|                     | Sync    | N/A              | --   | N/A  | DES        |
-|                     | Disconnect | N/A           | N/A  | N/A  | DES        |
-
-A primitive issued at one DLC endpoint will, in general, have consequences at the other DLC endpoint. The relationship of primitives of each type at one DLC endpoint to primitives at the other DLC endpoint are defined in the appropriate sub clauses discussed in Section 5.
-
-A simple connection-oriented transmission of data would be handled by the following primitives at the DLSAPs as shown in Figure D.3. Notice that the MDL primitives do not generate an Indication primitive nor require a Response primitive from the Layer 3 entity in the station B. The MDL entities in the stations A and B work on a peer-to-peer relationship.
-The other primitives work in groups of four with the request from the station A causing an Indication in the station B, and a Response in station B causing a confirm in the station A.
-
-![Figure D.3 Example of a Connection-Oriented Data Exchange](media/ax.25.2.3-draft/figd.3.svg)
-
-**Figure D.3 Example of a Connection-Oriented Data Exchange.**
