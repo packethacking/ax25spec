@@ -3,6 +3,7 @@
 
 machine: management_data_link
 state: Ready
+state_label: 0 Ready
 source:
   spec: ax.25.2.2.4_Oct_25
   figure: figc5.1
@@ -17,6 +18,7 @@ transitions:
   - id: t01_mdl_negotiate_request
     on: MDL_NEGOTIATE_request
     on_label: MDL-NEGOTIATE Request
+    on_kind: signal_upper
     path:
       - { action: Initiate Classes of Procedures Negotiation, kind: subroutine }
       - { action: Initiate Optional Functions Negotiation, kind: subroutine }
@@ -29,10 +31,12 @@ transitions:
       - { action: Start TM201, kind: processing }
       - { action: XID Command, kind: signal_lower }
     next: Negotiating
+    next_label: 1 Negotiating
 
   - id: t02_xid_command_received_yes
     on: XID_command_received
     on_label: XID Command
+    on_kind: signal_lower
     path:
       - { decision: xid_command_p_eq_1, branch: Yes }
       - { action: Classes of Procedures Negotiation Response, kind: subroutine }
@@ -44,18 +48,23 @@ transitions:
       - { action: "P := 1", kind: processing }
       - { action: XID Response, kind: signal_lower }
     next: Ready
+    next_label: 0 Ready
 
   - id: t02_xid_command_received_no
     on: XID_command_received
     on_label: XID Command
+    on_kind: signal_lower
     path:
       - { decision: xid_command_p_eq_1, branch: No }
       - { action: MDL-ERROR Indicate (A), kind: signal_upper }
     next: Ready
+    next_label: 0 Ready
 
   - id: t03_xid_response_received
     on: XID_response_received
     on_label: XID Response
+    on_kind: signal_lower
     path:
       - { action: MDL-ERROR Indicate (B), kind: signal_upper }
     next: Ready
+    next_label: 0 Ready

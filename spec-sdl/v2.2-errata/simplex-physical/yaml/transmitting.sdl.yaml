@@ -3,6 +3,7 @@
 
 machine: simplex_phy
 state: Transmitting
+state_label: 4 Transmitting
 source:
   spec: ax.25.2.2.4_Oct_25
   figure: figc2a.5
@@ -20,34 +21,43 @@ transitions:
   - id: t01_ph_expedited_data_request
     on: PH_EXPEDITED_DATA_request
     on_label: PH_EXPEDITED-DATA Request
+    on_kind: signal_upper
     path:
       - { action: Add Frame to Priority Queue, kind: internal_out }
     next: Transmitting
+    next_label: 4 Transmitting
 
   - id: t02_ph_seize_request
     on: PH_SEIZE_request
     on_label: PH-SIEZE Request
+    on_kind: signal_upper
     path:
       - { action: PH-SIEZE Confirm, kind: signal_upper }
     next: Transmitting
+    next_label: 4 Transmitting
 
   - id: t03_ph_data_request
     on: PH_DATA_request
     on_label: PH-DATA Request
+    on_kind: signal_upper
     path:
       - { action: HW-DATA Request, kind: signal_lower }
     next: Transmitting
+    next_label: 4 Transmitting
 
   - id: t04_all_other_primitives__from_upper_layer
     on: all_other_primitives__from_upper_layer
     on_label: All Other Primitives
+    on_kind: signal_upper
     path:
       - { action: Add to Normal Queue, kind: internal_out }
     next: Transmitting
+    next_label: 4 Transmitting
 
   - id: t05_t106_expiry
     on: T106_expiry
     on_label: T106 Expiry
+    on_kind: internal_in
     path:
       - { action: Stop T107, kind: processing }
       - { action: Set Interrupted, kind: processing }
@@ -55,10 +65,12 @@ transitions:
       - { action: Turn Off Transmitter, kind: signal_lower }
       - { action: "Start T106 (T108?)", kind: processing }
     next: ReceiverStart
+    next_label: 6 Receiver Start
 
   - id: t06_t107_expiry_yes
     on: T107_expiry
     on_label: T107 Expiry
+    on_kind: internal_in
     path:
       - { action: Set Interrupted, kind: processing }
       - { action: Suspend All Queue Processing, kind: processing }
@@ -67,10 +79,12 @@ transitions:
       - { action: Turn Off Transmitter, kind: signal_lower }
       - { action: "Start T106 (T108?)", kind: processing }
     next: ReceiverStart
+    next_label: 6 Receiver Start
 
   - id: t06_t107_expiry_no
     on: T107_expiry
     on_label: T107 Expiry
+    on_kind: internal_in
     path:
       - { action: Set Interrupted, kind: processing }
       - { action: Suspend All Queue Processing, kind: processing }
@@ -78,10 +92,12 @@ transitions:
       - { action: Resume Processing Priority Queue, kind: processing }
       - { action: (Set Digipeating), kind: processing }
     next: Digipeating
+    next_label: 5 Digipeating
 
   - id: t07_ph_release_request_yes
     on: PH_RELEASE_request
     on_label: PH-RELEASE Request
+    on_kind: signal_upper
     path:
       - { action: Stop T107, kind: processing }
       - { action: Clear Interrupted, kind: processing }
@@ -91,10 +107,12 @@ transitions:
       - { action: Turn Off Transmitter, kind: signal_lower }
       - { action: "Start T106 (T108?)", kind: processing }
     next: ReceiverStart
+    next_label: 6 Receiver Start
 
   - id: t07_ph_release_request_no
     on: PH_RELEASE_request
     on_label: PH-RELEASE Request
+    on_kind: signal_upper
     path:
       - { action: Stop T107, kind: processing }
       - { action: Clear Interrupted, kind: processing }
@@ -103,3 +121,4 @@ transitions:
       - { action: Resume Processing Priority Queue, kind: processing }
       - { action: (Set Digipeating), kind: processing }
     next: Digipeating
+    next_label: 5 Digipeating

@@ -9,6 +9,7 @@ source:
 subroutines:
 
   - name: Initiate_T1_Negotiation
+    label: Initiate T1 Negotiation
     decisions:
       - id: initiate_t1_negotiation_t1_negotiation_requested
         question: "T1 Negotiation Requested?"
@@ -23,6 +24,7 @@ subroutines:
           - { decision: initiate_t1_negotiation_t1_negotiation_requested, branch: No }
 
   - name: T1_Negotiation_Response
+    label: T1 Negotiation Response
     decisions:
       - id: t1_negotiation_response_t1_parameter_field_present
         question: "T1 Parameter Field Present?"
@@ -48,6 +50,7 @@ subroutines:
           - { decision: t1_negotiation_response_t1_parameter_field_present, branch: No }
 
   - name: Complete_T1_Negotiation
+    label: Complete T1 Negotiation
     decisions:
       - id: complete_t1_negotiation_t1_parameter_field_present
         question: "T1 Parameter Field Present?"

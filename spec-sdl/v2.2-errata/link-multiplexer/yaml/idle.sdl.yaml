@@ -3,6 +3,7 @@
 
 machine: link_mux
 state: Idle
+state_label: 0 Idle
 source:
   spec: ax.25.2.2.4_Oct_25
   figure: figc3.1
@@ -12,75 +13,95 @@ transitions:
   - id: t01_lm_release_request
     on: LM_RELEASE_request
     on_label: LM-RELEASE Request
+    on_kind: signal_upper
     path: []
     next: Idle
+    next_label: 0 Idle
 
   - id: t02_lm_data_request
     on: LM_DATA_request
     on_label: LM-DATA Request
+    on_kind: signal_upper
     path:
       - { action: PH-SIEZE Request, kind: signal_lower }
       - { action: "Current DL := Requesting DL", kind: processing }
       - { action: Move all events submitted by current DL to Current Queue, kind: internal_out }
     next: SiezePending
+    next_label: 1 Sieze Pending
 
   - id: t03_lm_expedited_data_request
     on: LM_EXPEDITED_DATA_request
     on_label: LM-EXPEDITED-DATA Request
+    on_kind: signal_upper
     path:
       - { action: PH-SIEZE Request, kind: signal_lower }
       - { action: "Current DL := Requesting DL", kind: processing }
       - { action: Move all events submitted by current DL to Current Queue, kind: internal_out }
     next: SiezePending
+    next_label: 1 Sieze Pending
 
   - id: t04_lm_seize_request
     on: LM_SEIZE_request
     on_label: LM-SIEZE Request
+    on_kind: signal_upper
     path:
       - { action: PH-SIEZE Request, kind: signal_lower }
       - { action: "Current DL := Requesting DL", kind: processing }
       - { action: Move all events submitted by current DL to Current Queue, kind: internal_out }
     next: SiezePending
+    next_label: 1 Sieze Pending
 
   - id: t05_all_other_primitives__from_upper_layer
     on: all_other_primitives__from_upper_layer
     on_label: All Other Primitives
+    on_kind: signal_upper
     path:
       - { action: Queue Event, kind: subroutine }
     next: Idle
+    next_label: 0 Idle
 
   - id: t06_queue_empty
     on: queue_empty
     on_label: Queue Empty
+    on_kind: internal_in
     path:
       - { action: Move all events in Served Queue to Awaiting Queue, kind: internal_out }
       - { action: Clear Served DL List, kind: processing }
     next: Idle
+    next_label: 0 Idle
 
   - id: t07_ph_seize_confirm
     on: PH_SEIZE_confirm
     on_label: PH-SIEZE Confirm
+    on_kind: signal_lower
     path:
       - { action: PH-RELEASE Request, kind: signal_lower }
     next: Idle
+    next_label: 0 Idle
 
   - id: t08_ph_data_indication
     on: PH_DATA_indication
     on_label: PH-DATA Indication
+    on_kind: signal_lower
     path:
       - { action: Frame Received, kind: subroutine }
     next: Idle
+    next_label: 0 Idle
 
   - id: t09_ph_busy_indication
     on: PH_BUSY_indication
     on_label: PH-BUSY Indication
+    on_kind: signal_lower
     path:
       - { action: Suspend Link Layer Timing, kind: processing }
     next: Idle
+    next_label: 0 Idle
 
   - id: t10_ph_quiet_indication
     on: PH_QUIET_indication
     on_label: PH-QUIET Indication
+    on_kind: signal_lower
     path:
       - { action: Resume Link Layer Timing, kind: processing }
     next: Idle
+    next_label: 0 Idle

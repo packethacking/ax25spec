@@ -3,6 +3,7 @@
 
 machine: simplex_phy
 state: ReceiverStart
+state_label: 6 Receiver Start
 source:
   spec: ax.25.2.2.4_Oct_25
   figure: figc2a.7
@@ -12,22 +13,28 @@ transitions:
   - id: t01_ph_expedited_data_request
     on: PH_EXPEDITED_DATA_request
     on_label: PH-EXPEDITED-DATA Request
+    on_kind: signal_upper
     path:
       - { action: Add Frame to Priority Queue, kind: internal_out }
     next: ReceiverStart
+    next_label: 6 Receiver Start
 
   - id: t02_all_other_primitives__from_upper_layer
     on: all_other_primitives__from_upper_layer
     on_label: All Other Primitives
+    on_kind: signal_upper
     path:
       - { action: Add to Normal Queue, kind: internal_out }
     next: ReceiverStart
+    next_label: 6 Receiver Start
 
   - id: t03_t106_or_t108_expiry
     on: T106_or_T108_expiry
     on_label: "T106 Expiry Or T108?"
+    on_kind: internal_in
     path:
       - { action: Start T100, kind: processing }
       - { action: Start T101, kind: processing }
       - { action: PH-QUIET Indication, kind: signal_upper }
     next: TransmitterSuppression
+    next_label: 2 Transmitter Suppression

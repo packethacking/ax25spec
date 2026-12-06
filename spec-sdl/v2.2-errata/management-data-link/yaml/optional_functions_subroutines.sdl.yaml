@@ -9,6 +9,7 @@ source:
 subroutines:
 
   - name: Initiate_OF_Negotiation
+    label: Initiate OF Negotiation
     decisions:
       - id: initiate_of_negotiation_of_negotiation_requested
         question: "OF Negotiation Requested?"
@@ -24,6 +25,7 @@ subroutines:
           - { decision: initiate_of_negotiation_of_negotiation_requested, branch: No }
 
   - name: OF_Negotiation_Response
+    label: OF Negotiation Response
     decisions:
       - id: of_negotiation_response_of_parameter_field_present
         question: "OF Parameter Field Present?"
@@ -95,6 +97,7 @@ subroutines:
           - { decision: of_negotiation_response_of_parameter_field_present, branch: No }
 
   - name: Complete_OF_Negotiation
+    label: Complete OF Negotiation
     decisions:
       - id: complete_of_negotiation_of_parameter_field_present
         question: "OF Parameter Field Present?"

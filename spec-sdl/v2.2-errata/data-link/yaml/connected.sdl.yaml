@@ -3,6 +3,7 @@
 
 machine: data_link
 state: Connected
+state_label: 3 Connected
 source:
   spec: ax.25.2.2.4_Oct_25
   figure: figc4.4
@@ -131,6 +132,7 @@ transitions:
   - id: t01_dl_disconnect_request
     on: DL_DISCONNECT_request
     on_label: DL-DISCONNECT Request
+    on_kind: signal_upper
     path:
       - { action: Discard I Frame Queue, kind: processing }
       - { action: "RC := 0", kind: processing }
@@ -138,34 +140,42 @@ transitions:
       - { action: Stop T3, kind: processing }
       - { action: Start T1, kind: processing }
     next: AwaitingRelease
+    next_label: 2 Awaiting Release
 
   - id: t02_dl_data_request
     on: DL_DATA_request
     on_label: DL-DATA Request
+    on_kind: signal_upper
     path:
       - { action: "Push on I Frame Queue (note: word order?)", kind: internal_out }
     next: Connected
+    next_label: 3 Connected
 
   - id: t03_i_frame_pops_off_queue_yes
     on: I_frame_pops_off_queue
     on_label: I Frame Pops Off I Frame Queue
+    on_kind: internal_in
     path:
       - { decision: i_frame_pops_off_queue_peer_receiver_busy, branch: Yes }
       - { action: Push on I Frame Queue, kind: internal_out }
     next: Connected
+    next_label: 3 Connected
 
   - id: t03_i_frame_pops_off_queue_no_yes
     on: I_frame_pops_off_queue
     on_label: I Frame Pops Off I Frame Queue
+    on_kind: internal_in
     path:
       - { decision: i_frame_pops_off_queue_peer_receiver_busy, branch: No }
       - { decision: i_frame_pops_off_queue_vs_eq_va_plus_k, branch: Yes }
       - { action: Push on I Frame Queue, kind: internal_out }
     next: Connected
+    next_label: 3 Connected
 
   - id: t03_i_frame_pops_off_queue_no_no_yes
     on: I_frame_pops_off_queue
     on_label: I Frame Pops Off I Frame Queue
+    on_kind: internal_in
     path:
       - { decision: i_frame_pops_off_queue_peer_receiver_busy, branch: No }
       - { decision: i_frame_pops_off_queue_vs_eq_va_plus_k, branch: No }
@@ -177,10 +187,12 @@ transitions:
       - { action: Clear Acknowledge Pending, kind: processing }
       - { decision: i_frame_pops_off_queue_t1_running, branch: Yes }
     next: Connected
+    next_label: 3 Connected
 
   - id: t03_i_frame_pops_off_queue_no_no_no
     on: I_frame_pops_off_queue
     on_label: I Frame Pops Off I Frame Queue
+    on_kind: internal_in
     path:
       - { decision: i_frame_pops_off_queue_peer_receiver_busy, branch: No }
       - { decision: i_frame_pops_off_queue_vs_eq_va_plus_k, branch: No }
@@ -194,34 +206,42 @@ transitions:
       - { action: Stop T3, kind: processing }
       - { action: Start T1, kind: processing }
     next: Connected
+    next_label: 3 Connected
 
   - id: t04_dl_unit_data_request
     on: DL_UNIT_DATA_request
     on_label: DL-UNIT-DATA Request
+    on_kind: signal_upper
     path:
       - { action: UI Command, kind: signal_lower }
     next: Connected
+    next_label: 3 Connected
 
   - id: t05_dl_flow_off_request_yes
     on: DL_FLOW_OFF_request
     on_label: DL-FLOW-OFF Request
+    on_kind: signal_upper
     path:
       - { decision: dl_flow_off_own_receiver_busy, branch: Yes }
       - { action: Set Own Receiver Busy, kind: processing }
       - { action: RNR Response, kind: signal_lower }
       - { action: Clear Acknowledge Pending, kind: processing }
     next: Connected
+    next_label: 3 Connected
 
   - id: t05_dl_flow_off_request_no
     on: DL_FLOW_OFF_request
     on_label: DL-FLOW-OFF Request
+    on_kind: signal_upper
     path:
       - { decision: dl_flow_off_own_receiver_busy, branch: No }
     next: Connected
+    next_label: 3 Connected
 
   - id: t06_dl_flow_on_request_yes_yes
     on: DL_FLOW_ON_request
     on_label: DL-FLOW-ON Request
+    on_kind: signal_upper
     path:
       - { decision: dl_flow_on_own_receiver_busy, branch: Yes }
       - { action: Clear Own Receiver Busy, kind: processing }
@@ -229,10 +249,12 @@ transitions:
       - { action: Clear Acknowledge Pending, kind: processing }
       - { decision: dl_flow_on_t1_running, branch: Yes }
     next: Connected
+    next_label: 3 Connected
 
   - id: t06_dl_flow_on_request_yes_no
     on: DL_FLOW_ON_request
     on_label: DL-FLOW-ON Request
+    on_kind: signal_upper
     path:
       - { decision: dl_flow_on_own_receiver_busy, branch: Yes }
       - { action: Clear Own Receiver Busy, kind: processing }
@@ -242,43 +264,53 @@ transitions:
       - { action: Stop T3, kind: processing }
       - { action: Start T1, kind: processing }
     next: Connected
+    next_label: 3 Connected
 
   - id: t06_dl_flow_on_request_no
     on: DL_FLOW_ON_request
     on_label: DL-FLOW-ON Request
+    on_kind: signal_upper
     path:
       - { decision: dl_flow_on_own_receiver_busy, branch: No }
     next: Connected
+    next_label: 3 Connected
 
   - id: t07_dl_connect_request_yes
     on: DL_CONNECT_request
     on_label: DL-CONNECT Request
+    on_kind: signal_upper
     path:
       - { action: Discard I Frame Queue, kind: processing }
       - { action: Establish Data Link, kind: subroutine }
       - { action: Set Layer 3 Initiated, kind: processing }
       - { decision: dl_connect_version_2_2, branch: Yes }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting 2.2 Connection
 
   - id: t07_dl_connect_request_no
     on: DL_CONNECT_request
     on_label: DL-CONNECT Request
+    on_kind: signal_upper
     path:
       - { action: Discard I Frame Queue, kind: processing }
       - { action: Establish Data Link, kind: subroutine }
       - { action: Set Layer 3 Initiated, kind: processing }
       - { decision: dl_connect_version_2_2, branch: No }
     next: AwaitingConnection
+    next_label: 1 Awaiting Connection
 
   - id: t08_all_other_primitives__from_upper_layer
     on: all_other_primitives__from_upper_layer
     on_label: All Other Primitives
+    on_kind: signal_upper
     path: []
     next: Connected
+    next_label: 3 Connected
 
   - id: t09_control_field_error_yes
     on: control_field_error
     on_label: Control Field Error
+    on_kind: signal_lower
     path:
       - { action: DL-ERROR Indication (L), kind: signal_upper }
       - { action: Discard I Frame Queue, kind: processing }
@@ -286,10 +318,12 @@ transitions:
       - { action: Set Layer 3 Initiated, kind: processing }
       - { decision: control_field_error_version_2_2, branch: Yes }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting 2.2 Connection
 
   - id: t09_control_field_error_no
     on: control_field_error
     on_label: Control Field Error
+    on_kind: signal_lower
     path:
       - { action: DL-ERROR Indication (L), kind: signal_upper }
       - { action: Discard I Frame Queue, kind: processing }
@@ -297,10 +331,12 @@ transitions:
       - { action: Set Layer 3 Initiated, kind: processing }
       - { decision: control_field_error_version_2_2, branch: No }
     next: AwaitingConnection
+    next_label: 1 Awaiting Connection
 
   - id: t10_info_not_permitted_in_frame_yes
     on: info_not_permitted_in_frame
     on_label: Info Not Permitted in Frame
+    on_kind: signal_lower
     path:
       - { action: DL-ERROR Indication (M), kind: signal_upper }
       - { action: Discard I Frame Queue, kind: processing }
@@ -308,10 +344,12 @@ transitions:
       - { action: Set Layer 3 Initiated, kind: processing }
       - { decision: info_not_permitted_in_frame_version_2_2, branch: Yes }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting 2.2 Connection
 
   - id: t10_info_not_permitted_in_frame_no
     on: info_not_permitted_in_frame
     on_label: Info Not Permitted in Frame
+    on_kind: signal_lower
     path:
       - { action: DL-ERROR Indication (M), kind: signal_upper }
       - { action: Discard I Frame Queue, kind: processing }
@@ -319,10 +357,12 @@ transitions:
       - { action: Set Layer 3 Initiated, kind: processing }
       - { decision: info_not_permitted_in_frame_version_2_2, branch: No }
     next: AwaitingConnection
+    next_label: 1 Awaiting Connection
 
   - id: t11_u_or_s_frame_length_error_yes
     on: u_or_s_frame_length_error
     on_label: U or S Frame Length Error
+    on_kind: signal_lower
     path:
       - { action: DL-ERROR Indication (N), kind: signal_upper }
       - { action: Discard I Frame Queue, kind: processing }
@@ -330,10 +370,12 @@ transitions:
       - { action: Set Layer 3 Initiated, kind: processing }
       - { decision: u_or_s_frame_length_error_version_2_2, branch: Yes }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting 2.2 Connection
 
   - id: t11_u_or_s_frame_length_error_no
     on: u_or_s_frame_length_error
     on_label: U or S Frame Length Error
+    on_kind: signal_lower
     path:
       - { action: DL-ERROR Indication (N), kind: signal_upper }
       - { action: Discard I Frame Queue, kind: processing }
@@ -341,26 +383,32 @@ transitions:
       - { action: Set Layer 3 Initiated, kind: processing }
       - { decision: u_or_s_frame_length_error_version_2_2, branch: No }
     next: AwaitingConnection
+    next_label: 1 Awaiting Connection
 
   - id: t12_t1_expiry
     on: T1_expiry
     on_label: Timer T1 Expiry
+    on_kind: signal_lower
     path:
       - { action: "RC := 1", kind: processing }
       - { action: Transmit Enquery, kind: subroutine }
     next: TimerRecovery
+    next_label: 4 Timer Recovery
 
   - id: t13_t3_expiry
     on: T3_expiry
     on_label: Timer T3 Expiry
+    on_kind: signal_lower
     path:
       - { action: "RC := 1", kind: processing }
       - { action: Transmit Enquery, kind: subroutine }
     next: TimerRecovery
+    next_label: 4 Timer Recovery
 
   - id: t14_sabm_received_yes
     on: SABM_received
     on_label: SABM
+    on_kind: signal_lower
     path:
       - { action: "F := P", kind: processing }
       - { action: Set Version 2.0, kind: processing }
@@ -375,10 +423,12 @@ transitions:
       - { action: "V(r) := 0", kind: processing }
       - { action: "RC := 0", kind: processing }
     next: Connected
+    next_label: 3 Connected
 
   - id: t14_sabm_received_no
     on: SABM_received
     on_label: SABM
+    on_kind: signal_lower
     path:
       - { action: "F := P", kind: processing }
       - { action: Set Version 2.0, kind: processing }
@@ -395,10 +445,12 @@ transitions:
       - { action: "V(r) := 0", kind: processing }
       - { action: "RC := 0", kind: processing }
     next: Connected
+    next_label: 3 Connected
 
   - id: t15_sabme_received_yes
     on: SABME_received
     on_label: SABME
+    on_kind: signal_lower
     path:
       - { action: "F := P", kind: processing }
       - { action: Set Version 2.2, kind: processing }
@@ -413,10 +465,12 @@ transitions:
       - { action: "V(r) := 0", kind: processing }
       - { action: "RC := 0", kind: processing }
     next: Connected
+    next_label: 3 Connected
 
   - id: t15_sabme_received_no
     on: SABME_received
     on_label: SABME
+    on_kind: signal_lower
     path:
       - { action: "F := P", kind: processing }
       - { action: Set Version 2.2, kind: processing }
@@ -433,67 +487,81 @@ transitions:
       - { action: "V(r) := 0", kind: processing }
       - { action: "RC := 0", kind: processing }
     next: Connected
+    next_label: 3 Connected
 
   - id: t16_frmr_received_yes
     on: FRMR_received
     on_label: FRMR
+    on_kind: signal_lower
     path:
       - { action: DL-ERROR Indication (K), kind: signal_upper }
       - { action: Establish Data Link, kind: subroutine }
       - { action: Clear Layer 3 Initiated, kind: processing }
       - { decision: frmr_version_2_2, branch: Yes }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting 2.2 Connection
 
   - id: t16_frmr_received_no
     on: FRMR_received
     on_label: FRMR
+    on_kind: signal_lower
     path:
       - { action: DL-ERROR Indication (K), kind: signal_upper }
       - { action: Establish Data Link, kind: subroutine }
       - { action: Clear Layer 3 Initiated, kind: processing }
       - { decision: frmr_version_2_2, branch: No }
     next: AwaitingConnection
+    next_label: 1 Awaiting Connection
 
   - id: t17_ua_received_yes
     on: UA_received
     on_label: UA
+    on_kind: signal_lower
     path:
       - { action: DL-ERROR Indication (K), kind: signal_upper }
       - { action: Establish Data Link, kind: subroutine }
       - { action: Clear Layer 3 Initiated, kind: processing }
       - { decision: ua_version_2_2, branch: Yes }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting 2.2 Connection
 
   - id: t17_ua_received_no
     on: UA_received
     on_label: UA
+    on_kind: signal_lower
     path:
       - { action: DL-ERROR Indication (K), kind: signal_upper }
       - { action: Establish Data Link, kind: subroutine }
       - { action: Clear Layer 3 Initiated, kind: processing }
       - { decision: ua_version_2_2, branch: No }
     next: AwaitingConnection
+    next_label: 1 Awaiting Connection
 
   - id: t18_ui_received_yes
     on: UI_received
     on_label: UI
+    on_kind: signal_lower
     path:
       - { action: UI Check, kind: subroutine }
       - { decision: ui_p_eq_1, branch: Yes }
       - { action: Enquiry Response (F = 1), kind: subroutine }
     next: Connected
+    next_label: 3 Connected
 
   - id: t18_ui_received_no
     on: UI_received
     on_label: UI
+    on_kind: signal_lower
     path:
       - { action: UI Check, kind: subroutine }
       - { decision: ui_p_eq_1, branch: No }
     next: Connected
+    next_label: 3 Connected
 
   - id: t19_disc_received
     on: DISC_received
     on_label: DISC
+    on_kind: signal_lower
     path:
       - { action: Discard I Frame Queue, kind: processing }
       - { action: "F := P", kind: processing }
@@ -502,10 +570,12 @@ transitions:
       - { action: Stop T3, kind: processing }
       - { action: Start T1, kind: processing }
     next: Disconnected
+    next_label: 0 Disconnected
 
   - id: t20_dm_received
     on: DM_received
     on_label: DM
+    on_kind: signal_lower
     path:
       - { action: DL-ERROR Indication (E), kind: signal_upper }
       - { action: DL-DISCONNECT Indication, kind: signal_upper }
@@ -513,20 +583,24 @@ transitions:
       - { action: Stop T1, kind: processing }
       - { action: Stop T3, kind: processing }
     next: Disconnected
+    next_label: 0 Disconnected
 
   - id: t21_rr_received_yes
     on: RR_received
     on_label: RR
+    on_kind: signal_lower
     path:
       - { action: Clear Peer Busy, kind: processing }
       - { action: Check Need For Response, kind: subroutine }
       - { decision: rr_va_le_nr_le_vs, branch: Yes }
       - { action: Check I Frame Acknowledged, kind: subroutine }
     next: Connected
+    next_label: 3 Connected
 
   - id: t21_rr_received_no_yes
     on: RR_received
     on_label: RR
+    on_kind: signal_lower
     path:
       - { action: Clear Peer Busy, kind: processing }
       - { action: Check Need For Response, kind: subroutine }
@@ -534,10 +608,12 @@ transitions:
       - { action: N(r) Error Recovery, kind: subroutine }
       - { decision: rr_version_2_2, branch: Yes }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting 2.2 Connection
 
   - id: t21_rr_received_no_no
     on: RR_received
     on_label: RR
+    on_kind: signal_lower
     path:
       - { action: Clear Peer Busy, kind: processing }
       - { action: Check Need For Response, kind: subroutine }
@@ -545,20 +621,24 @@ transitions:
       - { action: N(r) Error Recovery, kind: subroutine }
       - { decision: rr_version_2_2, branch: No }
     next: AwaitingConnection
+    next_label: 1 Awaiting Connection
 
   - id: t22_rnr_received_yes
     on: RNR_received
     on_label: RNR
+    on_kind: signal_lower
     path:
       - { action: Set Peer Busy, kind: processing }
       - { action: Check Need For Response, kind: subroutine }
       - { decision: rnr_va_le_nr_le_vs, branch: Yes }
       - { action: Check I Frame Acknowledged, kind: subroutine }
     next: Connected
+    next_label: 3 Connected
 
   - id: t22_rnr_received_no_yes
     on: RNR_received
     on_label: RNR
+    on_kind: signal_lower
     path:
       - { action: Set Peer Busy, kind: processing }
       - { action: Check Need For Response, kind: subroutine }
@@ -566,10 +646,12 @@ transitions:
       - { action: N(r) Error Recovery, kind: subroutine }
       - { decision: rnr_version_2_2, branch: Yes }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting 2.2 Connection
 
   - id: t22_rnr_received_no_no
     on: RNR_received
     on_label: RNR
+    on_kind: signal_lower
     path:
       - { action: Set Peer Busy, kind: processing }
       - { action: Check Need For Response, kind: subroutine }
@@ -577,28 +659,34 @@ transitions:
       - { action: N(r) Error Recovery, kind: subroutine }
       - { decision: rnr_version_2_2, branch: No }
     next: AwaitingConnection
+    next_label: 1 Awaiting Connection
 
   - id: t23_lm_seize_confirm_yes
     on: LM_SEIZE_confirm
     on_label: LM-SEIZE Confirm
+    on_kind: signal_lower
     path:
       - { decision: lm_seize_ack_pending, branch: Yes }
       - { action: Clear Acknowledge Pending, kind: processing }
       - { action: Enquiry Response (F = 0), kind: subroutine }
       - { action: LM-RELEASE Request, kind: signal_lower }
     next: Connected
+    next_label: 3 Connected
 
   - id: t23_lm_seize_confirm_no
     on: LM_SEIZE_confirm
     on_label: LM-SEIZE Confirm
+    on_kind: signal_lower
     path:
       - { decision: lm_seize_ack_pending, branch: No }
       - { action: LM-RELEASE Request, kind: signal_lower }
     next: Connected
+    next_label: 3 Connected
 
   - id: t24_srej_received_yes_yes
     on: SREJ_received
     on_label: SREJ
+    on_kind: signal_lower
     path:
       - { action: Clear Peer Busy, kind: processing }
       - { action: Check Need For Response, kind: subroutine }
@@ -614,10 +702,12 @@ transitions:
       - { action: Start T1, kind: processing }
       - { action: Clear Acknowledge Pending, kind: processing }
     next: Connected
+    next_label: 3 Connected
 
   - id: t24_srej_received_yes_no
     on: SREJ_received
     on_label: SREJ
+    on_kind: signal_lower
     path:
       - { action: Clear Peer Busy, kind: processing }
       - { action: Check Need For Response, kind: subroutine }
@@ -632,10 +722,12 @@ transitions:
       - { action: Start T1, kind: processing }
       - { action: Clear Acknowledge Pending, kind: processing }
     next: Connected
+    next_label: 3 Connected
 
   - id: t24_srej_received_no_yes
     on: SREJ_received
     on_label: SREJ
+    on_kind: signal_lower
     path:
       - { action: Clear Peer Busy, kind: processing }
       - { action: Check Need For Response, kind: subroutine }
@@ -643,10 +735,12 @@ transitions:
       - { action: N(r) Error Recovery, kind: subroutine }
       - { decision: srej_version_2_2, branch: Yes }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting 2.2 Connection
 
   - id: t24_srej_received_no_no
     on: SREJ_received
     on_label: SREJ
+    on_kind: signal_lower
     path:
       - { action: Clear Peer Busy, kind: processing }
       - { action: Check Need For Response, kind: subroutine }
@@ -654,10 +748,12 @@ transitions:
       - { action: N(r) Error Recovery, kind: subroutine }
       - { decision: srej_version_2_2, branch: No }
     next: AwaitingConnection
+    next_label: 1 Awaiting Connection
 
   - id: t25_rej_received_yes
     on: REJ_received
     on_label: REJ
+    on_kind: signal_lower
     path:
       - { action: Clear Peer Busy, kind: processing }
       - { action: Check Need For Response, kind: subroutine }
@@ -669,10 +765,12 @@ transitions:
       - { action: Select T1 Value, kind: subroutine }
       - { action: Invoke Retransmission, kind: subroutine }
     next: Connected
+    next_label: 3 Connected
 
   - id: t25_rej_received_no_yes
     on: REJ_received
     on_label: REJ
+    on_kind: signal_lower
     path:
       - { action: Clear Peer Busy, kind: processing }
       - { action: Check Need For Response, kind: subroutine }
@@ -680,10 +778,12 @@ transitions:
       - { action: N(r) Error Recovery, kind: subroutine }
       - { decision: rej_version_2_2, branch: Yes }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting 2.2 Connection
 
   - id: t25_rej_received_no_no
     on: REJ_received
     on_label: REJ
+    on_kind: signal_lower
     path:
       - { action: Clear Peer Busy, kind: processing }
       - { action: Check Need For Response, kind: subroutine }
@@ -691,10 +791,12 @@ transitions:
       - { action: N(r) Error Recovery, kind: subroutine }
       - { decision: rej_version_2_2, branch: No }
     next: AwaitingConnection
+    next_label: 1 Awaiting Connection
 
   - id: t26_i_received_yes_yes_yes_yes_yes
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: Yes }
       - { decision: i_info_field_length_le_n1_and_content_is_octet_aligned, branch: Yes }
@@ -708,10 +810,12 @@ transitions:
       - { action: RR, kind: signal_lower }
       - { action: Clear Acknowledge Pending, kind: processing }
     next: Connected
+    next_label: 3 Connected
 
   - id: t26_i_received_yes_yes_yes_yes_no
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: Yes }
       - { decision: i_info_field_length_le_n1_and_content_is_octet_aligned, branch: Yes }
@@ -721,10 +825,12 @@ transitions:
       - { action: Discard Contents of I Frame, kind: processing }
       - { decision: i_p_eq_1, branch: No }
     next: Connected
+    next_label: 3 Connected
 
   - id: t26_i_received_yes_yes_yes_no_yes_yes
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: Yes }
       - { decision: i_info_field_length_le_n1_and_content_is_octet_aligned, branch: Yes }
@@ -747,10 +853,12 @@ transitions:
       - { action: RR, kind: signal_lower }
       - { action: Clear Acknowledge Pending, kind: processing }
     next: Connected
+    next_label: 3 Connected
 
   - id: t26_i_received_yes_yes_yes_no_yes_no_yes
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: Yes }
       - { decision: i_info_field_length_le_n1_and_content_is_octet_aligned, branch: Yes }
@@ -770,10 +878,12 @@ transitions:
       - { decision: i_p_eq_1, branch: No }
       - { decision: i_ack_pending, branch: Yes }
     next: Connected
+    next_label: 3 Connected
 
   - id: t26_i_received_yes_yes_yes_no_yes_no_no
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: Yes }
       - { decision: i_info_field_length_le_n1_and_content_is_octet_aligned, branch: Yes }
@@ -795,10 +905,12 @@ transitions:
       - { action: LM-SEIZE Request, kind: signal_lower }
       - { action: Set Acknowledgement Pending, kind: processing }
     next: Connected
+    next_label: 3 Connected
 
   - id: t26_i_received_yes_yes_yes_no_no_yes_yes_yes
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: Yes }
       - { decision: i_info_field_length_le_n1_and_content_is_octet_aligned, branch: Yes }
@@ -815,10 +927,12 @@ transitions:
       - { action: RR, kind: signal_lower }
       - { action: Clear Acknowledge Pending, kind: processing }
     next: Connected
+    next_label: 3 Connected
 
   - id: t26_i_received_yes_yes_yes_no_no_yes_yes_no
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: Yes }
       - { decision: i_info_field_length_le_n1_and_content_is_octet_aligned, branch: Yes }
@@ -831,10 +945,12 @@ transitions:
       - { action: Discard Contents of I Frame, kind: processing }
       - { decision: i_p_eq_1, branch: No }
     next: Connected
+    next_label: 3 Connected
 
   - id: t26_i_received_yes_yes_yes_no_no_yes_no_yes_yes
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: Yes }
       - { decision: i_info_field_length_le_n1_and_content_is_octet_aligned, branch: Yes }
@@ -852,10 +968,12 @@ transitions:
       - { action: Increment Sreject Exception, kind: processing }
       - { action: SREJ, kind: signal_lower }
     next: Connected
+    next_label: 3 Connected
 
   - id: t26_i_received_yes_yes_yes_no_no_yes_no_yes_no_yes
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: Yes }
       - { decision: i_info_field_length_le_n1_and_content_is_octet_aligned, branch: Yes }
@@ -876,10 +994,12 @@ transitions:
       - { action: REJ, kind: signal_lower }
       - { action: Clear Acknowledge Pending, kind: processing }
     next: Connected
+    next_label: 3 Connected
 
   - id: t26_i_received_yes_yes_yes_no_no_yes_no_yes_no_no
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: Yes }
       - { decision: i_info_field_length_le_n1_and_content_is_octet_aligned, branch: Yes }
@@ -898,10 +1018,12 @@ transitions:
       - { action: Increment Sreject Exception, kind: processing }
       - { action: SREJ, kind: signal_lower }
     next: Connected
+    next_label: 3 Connected
 
   - id: t26_i_received_yes_yes_yes_no_no_yes_no_no
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: Yes }
       - { decision: i_info_field_length_le_n1_and_content_is_octet_aligned, branch: Yes }
@@ -919,10 +1041,12 @@ transitions:
       - { action: REJ, kind: signal_lower }
       - { action: Clear Acknowledge Pending, kind: processing }
     next: Connected
+    next_label: 3 Connected
 
   - id: t26_i_received_yes_yes_yes_no_no_no_yes
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: Yes }
       - { decision: i_info_field_length_le_n1_and_content_is_octet_aligned, branch: Yes }
@@ -938,10 +1062,12 @@ transitions:
       - { action: RR, kind: signal_lower }
       - { action: Clear Acknowledge Pending, kind: processing }
     next: Connected
+    next_label: 3 Connected
 
   - id: t26_i_received_yes_yes_yes_no_no_no_no
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: Yes }
       - { decision: i_info_field_length_le_n1_and_content_is_octet_aligned, branch: Yes }
@@ -953,10 +1079,12 @@ transitions:
       - { action: Discard Contents of I Frame, kind: processing }
       - { decision: i_p_eq_1, branch: No }
     next: Connected
+    next_label: 3 Connected
 
   - id: t26_i_received_yes_yes_no_yes
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: Yes }
       - { decision: i_info_field_length_le_n1_and_content_is_octet_aligned, branch: Yes }
@@ -964,10 +1092,12 @@ transitions:
       - { action: N(r) Error Recovery, kind: subroutine }
       - { decision: i_version_2_2, branch: Yes }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting 2.2 Connection
 
   - id: t26_i_received_yes_yes_no_no
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: Yes }
       - { decision: i_info_field_length_le_n1_and_content_is_octet_aligned, branch: Yes }
@@ -975,10 +1105,12 @@ transitions:
       - { action: N(r) Error Recovery, kind: subroutine }
       - { decision: i_version_2_2, branch: No }
     next: AwaitingConnection
+    next_label: 1 Awaiting Connection
 
   - id: t26_i_received_yes_no_yes
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: Yes }
       - { decision: i_info_field_length_le_n1_and_content_is_octet_aligned, branch: No }
@@ -987,10 +1119,12 @@ transitions:
       - { action: Clear Layer 3 Initiated, kind: processing }
       - { decision: i_version_2_2, branch: Yes }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting 2.2 Connection
 
   - id: t26_i_received_yes_no_no
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: Yes }
       - { decision: i_info_field_length_le_n1_and_content_is_octet_aligned, branch: No }
@@ -999,12 +1133,15 @@ transitions:
       - { action: Clear Layer 3 Initiated, kind: processing }
       - { decision: i_version_2_2, branch: No }
     next: AwaitingConnection
+    next_label: 1 Awaiting Connection
 
   - id: t26_i_received_no
     on: I_received
     on_label: I
+    on_kind: signal_lower
     path:
       - { decision: i_command, branch: No }
       - { action: DL-ERROR Indication (O), kind: signal_upper }
       - { action: Discard I Frame, kind: processing }
     next: Connected
+    next_label: 3 Connected

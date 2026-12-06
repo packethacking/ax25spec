@@ -3,6 +3,7 @@
 
 machine: duplex_phy
 state: TransmitterReady
+state_label: 0 Transmitter Ready
 source:
   spec: ax.25.2.2.4_Oct_25
   figure: figc2b.3
@@ -12,20 +13,26 @@ transitions:
   - id: t01_ph_seize_request
     on: PH_SEIZE_request
     on_label: PH-SIEZE Request
+    on_kind: signal_upper
     path:
       - { action: Stsrt T103, kind: processing }
       - { action: HW-TON Request, kind: signal_lower }
     next: TransmitterStart
+    next_label: 1 Transmitter Start
 
   - id: t02_ph_release_request
     on: PH_RELEASE_request
     on_label: PH-RELEASE Request
+    on_kind: signal_upper
     path: []
     next: TransmitterReady
+    next_label: 0 Transmitter Ready
 
   - id: t03_all_other_primitives__from_upper_layer
     on: all_other_primitives__from_upper_layer
     on_label: All Other Primitives
+    on_kind: signal_upper
     path:
       - { action: Add to Normal Queue, kind: internal_out }
     next: TransmitterReady
+    next_label: 0 Transmitter Ready

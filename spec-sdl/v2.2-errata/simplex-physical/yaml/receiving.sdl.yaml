@@ -3,6 +3,7 @@
 
 machine: simplex_phy
 state: Receiving
+state_label: 1 Receiving
 source:
   spec: ax.25.2.2.4_Oct_25
   figure: figc2a.2
@@ -17,37 +18,46 @@ transitions:
   - id: t01_ph_expedited_data_request
     on: PH_EXPEDITED_DATA_request
     on_label: PH-EXPEDITED-DATA Request
+    on_kind: signal_upper
     path:
       - { action: Add Frame to Priority Queue, kind: internal_out }
     next: Receiving
+    next_label: 1 Receiving
 
   - id: t02_all_other_primitives__from_upper_layer
     on: all_other_primitives__from_upper_layer
     on_label: All Other Primitives
+    on_kind: signal_upper
     path:
       - { action: Add to Normal Queue, kind: internal_out }
     next: Receiving
+    next_label: 1 Receiving
 
   - id: t03_hw_data_indication
     on: HW_DATA_indication
     on_label: HW-DATA Indication
+    on_kind: signal_lower
     path:
       - { action: PH-DATA Indication, kind: signal_upper }
     next: Receiving
+    next_label: 1 Receiving
 
   - id: t04_hw_los_indication_yes
     on: HW_LOS_indication
     on_label: HW-LOS Indication
+    on_kind: signal_lower
     path:
       - { action: Start T100, kind: processing }
       - { action: Start T101, kind: processing }
       - { action: PH-QUIET Indication, kind: signal_upper }
       - { decision: hw_los_priority_queue_empty, branch: Yes }
     next: TransmitterSuppression
+    next_label: 2 Transmitter Suppression
 
   - id: t04_hw_los_indication_no
     on: HW_LOS_indication
     on_label: HW-LOS Indication
+    on_kind: signal_lower
     path:
       - { action: Start T100, kind: processing }
       - { action: Start T101, kind: processing }
@@ -56,3 +66,4 @@ transitions:
       - { action: Set Digipeating, kind: processing }
       - { action: Start Transmitter, kind: subroutine }
     next: TransmitterStart
+    next_label: 3 Transmitter Start

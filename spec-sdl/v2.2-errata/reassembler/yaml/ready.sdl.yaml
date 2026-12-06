@@ -3,6 +3,7 @@
 
 machine: reassembler
 state: Ready
+state_label: 0 Ready
 source:
   spec: ax.25.2.2.4_Oct_25
   figure: figc6.2
@@ -26,6 +27,7 @@ transitions:
   - id: t01_dl_data_indication_yes_yes
     on: DL_DATA_indication
     on_label: DL-DATA Indication
+    on_kind: signal_lower
     path:
       - { decision: dl_data_segment_header_present, branch: Yes }
       - { decision: dl_data_first_segment, branch: Yes }
@@ -34,28 +36,34 @@ transitions:
       - { action: "N := Remaining Segment Number", kind: processing }
       - { action: Start TR210, kind: processing }
     next: ReassemblingData
+    next_label: 1 Reassembling Data
 
   - id: t01_dl_data_indication_yes_no
     on: DL_DATA_indication
     on_label: DL-DATA Indication
+    on_kind: signal_lower
     path:
       - { decision: dl_data_segment_header_present, branch: Yes }
       - { decision: dl_data_first_segment, branch: No }
       - { action: "Discard: Segment", kind: processing }
       - { action: DL-ERROR Indication (Z), kind: signal_upper }
     next: Ready
+    next_label: 0 Ready
 
   - id: t01_dl_data_indication_no
     on: DL_DATA_indication
     on_label: DL-DATA Indication
+    on_kind: signal_lower
     path:
       - { decision: dl_data_segment_header_present, branch: No }
       - { action: DL-DATA Indication, kind: signal_upper }
     next: Ready
+    next_label: 0 Ready
 
   - id: t02_dl_unit_data_indication_yes_yes
     on: DL_UNIT_DATA_indication
     on_label: DL-UNIT-DATA Indication
+    on_kind: signal_lower
     path:
       - { decision: dl_unit_data_segment_header_present, branch: Yes }
       - { decision: dl_unit_data_first_segment, branch: Yes }
@@ -64,28 +72,35 @@ transitions:
       - { action: "N := Remaining Segment Number", kind: processing }
       - { action: Start TR210, kind: processing }
     next: ReassemblingUnitData
+    next_label: 2 Reassembling Unit Data
 
   - id: t02_dl_unit_data_indication_yes_no
     on: DL_UNIT_DATA_indication
     on_label: DL-UNIT-DATA Indication
+    on_kind: signal_lower
     path:
       - { decision: dl_unit_data_segment_header_present, branch: Yes }
       - { decision: dl_unit_data_first_segment, branch: No }
       - { action: "Discard: Segment", kind: processing }
       - { action: DL-ERROR Indication (Z), kind: signal_upper }
     next: Ready
+    next_label: 0 Ready
 
   - id: t02_dl_unit_data_indication_no
     on: DL_UNIT_DATA_indication
     on_label: DL-UNIT-DATA Indication
+    on_kind: signal_lower
     path:
       - { decision: dl_unit_data_segment_header_present, branch: No }
       - { action: DL-UNIT-DATA Indication, kind: signal_upper }
     next: Ready
+    next_label: 0 Ready
 
   - id: t03_all_other_dl_primitives__from_lower_layer
     on: all_other_dl_primitives__from_lower_layer
     on_label: All Other DL Primitives
+    on_kind: signal_lower
     path:
       - { action: Send Unmodified Primitive, kind: signal_upper }
     next: Ready
+    next_label: 0 Ready

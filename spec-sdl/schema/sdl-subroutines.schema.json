@@ -48,13 +48,17 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["name", "paths"],
+        "required": ["name", "label", "paths"],
         "additionalProperties": false,
         "properties": {
           "name": {
             "type": "string",
             "pattern": "^[A-Z][A-Za-z0-9_]*$",
             "description": "Canonical PascalCase_With_Underscores subroutine name (e.g. 'Establish_Data_Link', 'Set_Version_2_0'). Same key used by `kind: subroutine` action references and by DefaultSubroutineRegistry."
+          },
+          "label": {
+            "type": "string",
+            "description": "The subroutine start symbol text exactly as drawn (e.g. 'N(r) Error Recovery'), line breaks collapsed."
           },
           "notes": {
             "type": "string",

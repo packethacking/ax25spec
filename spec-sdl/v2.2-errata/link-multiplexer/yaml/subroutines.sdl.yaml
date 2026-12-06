@@ -9,6 +9,7 @@ source:
 subroutines:
 
   - name: Frame_Received
+    label: Frame Received
     decisions:
       - id: frame_received_fcs_ok
         question: "FCS OK?"
@@ -59,6 +60,7 @@ subroutines:
           - { decision: frame_received_fcs_ok, branch: No }
 
   - name: Finish_Current_Transmission
+    label: Finish Current Transmission
     paths:
       - id: t01_finish_current_transmission
         path:
@@ -68,6 +70,7 @@ subroutines:
           - { action: "Current DL := Null", kind: processing }
 
   - name: Queue_Event
+    label: Queue Event
     decisions:
       - id: queue_event_requestor_eq_current_dl
         question: "Requestor == Current DL?"

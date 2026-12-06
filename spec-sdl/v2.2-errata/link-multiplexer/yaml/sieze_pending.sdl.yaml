@@ -3,6 +3,7 @@
 
 machine: link_mux
 state: SiezePending
+state_label: 1 Sieze Pending
 source:
   spec: ax.25.2.2.4_Oct_25
   figure: figc3.2
@@ -12,67 +13,87 @@ transitions:
   - id: t01_lm_seize_request
     on: LM_SEIZE_request
     on_label: LM-SIEZE Request
+    on_kind: signal_upper
     path: []
     next: SiezePending
+    next_label: 1 Sieze Pending
 
   - id: t02_lm_data_request
     on: LM_DATA_request
     on_label: LM-DATA Request
+    on_kind: signal_upper
     path:
       - { action: Replace on Current Queue, kind: internal_out }
     next: SiezePending
+    next_label: 1 Sieze Pending
 
   - id: t03_lm_expedited_data_request
     on: LM_EXPEDITED_DATA_request
     on_label: LM-EXPEDITED-DATA Request
+    on_kind: signal_upper
     path:
       - { action: Replace on Current Queue, kind: internal_out }
     next: SiezePending
+    next_label: 1 Sieze Pending
 
   - id: t04_lm_release_request
     on: LM_RELEASE_request
     on_label: LM-RELEASE Request
+    on_kind: signal_upper
     path:
       - { action: Finish Current Transmission, kind: subroutine }
     next: Idle
+    next_label: 0 Idle
 
   - id: t05_all_other_primitives__from_upper_layer
     on: all_other_primitives__from_upper_layer
     on_label: All Other Primitives
+    on_kind: signal_upper
     path:
       - { action: Queue Event, kind: subroutine }
     next: SiezePending
+    next_label: 1 Sieze Pending
 
   - id: t06_current_queue_empty
     on: current_queue_empty
     on_label: Current Queue Empty
+    on_kind: internal_in
     path: []
     next: SiezePending
+    next_label: 1 Sieze Pending
 
   - id: t07_ph_seize_confirm
     on: PH_SEIZE_confirm
     on_label: PH-SIEZE Confirm
+    on_kind: signal_lower
     path:
       - { action: LM-SIEZE Confirm, kind: signal_upper }
     next: Sized
+    next_label: 2 Sized
 
   - id: t08_ph_data_indication
     on: PH_DATA_indication
     on_label: PH-DATA Indication
+    on_kind: signal_lower
     path:
       - { action: Frame Received, kind: subroutine }
     next: SiezePending
+    next_label: 1 Sieze Pending
 
   - id: t09_ph_busy_indication
     on: PH_BUSY_indication
     on_label: PH-BUSY Indication
+    on_kind: signal_lower
     path:
       - { action: Suspend All Link Layer Timing, kind: processing }
     next: SiezePending
+    next_label: 1 Sieze Pending
 
   - id: t10_ph_quiet_indication
     on: PH_QUIET_indication
     on_label: PH-Quiet Indication
+    on_kind: signal_lower
     path:
       - { action: Resume All Link Layer Timing, kind: processing }
     next: SiezePending
+    next_label: 1 Sieze Pending
