@@ -188,7 +188,7 @@ transitions:
     on_label: UI
     on_kind: signal_lower
     path:
-      - { action: UI Check, kind: subroutine }
+      - { action: UI Checkk, kind: subroutine }
       - { decision: ui_p_eq_1, branch: Yes }
       - { action: DM F = 1, kind: signal_lower }
     next: AwaitingRelease
@@ -199,7 +199,7 @@ transitions:
     on_label: UI
     on_kind: signal_lower
     path:
-      - { action: UI Check, kind: subroutine }
+      - { action: UI Checkk, kind: subroutine }
       - { decision: ui_p_eq_1, branch: No }
     next: AwaitingRelease
     next_label: 2 Awaiting Release
