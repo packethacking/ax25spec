@@ -122,7 +122,7 @@ def shape(body: str) -> str:
     """Wrap figures, make wide tables scroll, point .md links at GitHub."""
     def fig(m):
         src, cap = m.group("src"), m.group("cap").strip()
-        sdl = re.search(r"/figc\d[\d.]*[a-z]*\.svg$", src) is not None
+        sdl = re.search(r"/figc\d+[a-z]?\.[0-9a-z.]+\.svg$", src) is not None
         cls = "sdl" if sdl else "plain"
         fid = figure_id(cap)
         size = image_size(src)

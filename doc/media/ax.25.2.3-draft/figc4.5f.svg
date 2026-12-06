@@ -162,13 +162,13 @@
   </g>
 </g>
 <text x="389" y="865.28" font-size="12" text-anchor="middle">Version 2.2?</text>
-<g transform="translate(483 935.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(483 935.22) scale(0.95 1.06) translate(-1 -1)" style="stroke-width:0.95"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="541" y="946.21" font-size="12" text-anchor="middle">5 Awaiting</text>
-<text x="541" y="961.28" font-size="12" text-anchor="middle">V2.2</text>
-<text x="541" y="976.35" font-size="12" text-anchor="middle">Connection</text>
+<text x="541" y="952.82" font-size="12" text-anchor="middle">5 Awaiting</text>
+<text x="541" y="967.89" font-size="12" text-anchor="middle">V2.2</text>
+<text x="541" y="982.96" font-size="12" text-anchor="middle">Connection</text>
 <g transform="translate(331 935.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
@@ -290,8 +290,8 @@
   </g>
 </g>
 <text x="1015" y="1119.6" font-size="12" text-anchor="middle">Push Old I</text>
-<text x="1015" y="1134.67" font-size="12" text-anchor="middle">Frame N(r) on</text>
-<text x="1015" y="1149.74" font-size="12" text-anchor="middle">Queue</text>
+<text x="1015" y="1134.67" font-size="12" text-anchor="middle">Frame N(r)</text>
+<text x="1015" y="1149.74" font-size="12" text-anchor="middle">on Queue</text>
 <polygon points="978,1193.22 1048,1193.22 1048,1227.94 1013,1249.22 978,1227.94" fill="#FFFFFF" stroke="#000000"/>
 <text x="1013" y="1209.22" font-size="12" text-anchor="middle">Page 7</text>
 <text x="1013" y="1224.29" font-size="12" text-anchor="middle">F</text>
@@ -307,13 +307,13 @@
   </g>
 </g>
 <text x="1181" y="832.06" font-size="12" text-anchor="middle">Version 2.2?</text>
-<g transform="translate(1275 902) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1275 902) scale(0.95 1.06) translate(-1 -1)" style="stroke-width:0.95"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="1333" y="912.99" font-size="12" text-anchor="middle">5 Awaiting</text>
-<text x="1333" y="928.06" font-size="12" text-anchor="middle">V2.2</text>
-<text x="1333" y="943.14" font-size="12" text-anchor="middle">Connection</text>
+<text x="1333" y="919.6" font-size="12" text-anchor="middle">5 Awaiting</text>
+<text x="1333" y="934.67" font-size="12" text-anchor="middle">V2.2</text>
+<text x="1333" y="949.74" font-size="12" text-anchor="middle">Connection</text>
 <g transform="translate(1123 902) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>

@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="180.73mm" viewBox="-94.87 -72.87 2104.72 1280.74" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/></marker></defs>
+<rect x="-94.87" y="-72.87" width="2104.72" height="1280.74" fill="#FFFFFF"/>
+<path d="M 78 191.22 L 78 221.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 78 297.5 L 78 327.5" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 78 403.79 L 78 433.79" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 78 489.79 L 78 519.79" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 78 581.01 L 78 611.01" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 78 667.01 L 78 697.01" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 78 753.01 L 78 783.01" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 78 844.22 L 78 874.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 78 930.22 L 78 960.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<g transform="translate(13 130) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
+  </g>
+</g>
+<text x="80" y="147.6" font-size="12" text-anchor="middle">MDL-</text>
+<text x="80" y="162.67" font-size="12" text-anchor="middle">NEGOTIATE.</text>
+<text x="80" y="177.74" font-size="12" text-anchor="middle">Request</text>
+<g transform="translate(13 221.22) scale(1.1 1.32) translate(-1 -1)" style="stroke-width:0.76"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+    <line x1="10" y1="1.0" x2="10" y2="59.0" />
+    <line x1="110" y1="1.0" x2="110" y2="59.0" />
+  </g>
+</g>
+<text x="80" y="238.82" font-size="12" text-anchor="middle">Initiate</text>
+<text x="80" y="253.89" font-size="12" text-anchor="middle">Classes of</text>
+<text x="80" y="268.96" font-size="12" text-anchor="middle">Procedures</text>
+<text x="80" y="284.03" font-size="12" text-anchor="middle">Negotiation</text>
+<g transform="translate(13 327.5) scale(1.1 1.32) translate(-1 -1)" style="stroke-width:0.76"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+    <line x1="10" y1="1.0" x2="10" y2="59.0" />
+    <line x1="110" y1="1.0" x2="110" y2="59.0" />
+  </g>
+</g>
+<text x="80" y="345.1" font-size="12" text-anchor="middle">Initiate</text>
+<text x="80" y="360.18" font-size="12" text-anchor="middle">Optional</text>
+<text x="80" y="375.25" font-size="12" text-anchor="middle">Functions</text>
+<text x="80" y="390.32" font-size="12" text-anchor="middle">Negotiation</text>
+<g transform="translate(13 433.79) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+    <line x1="10" y1="1.0" x2="10" y2="59.0" />
+    <line x1="110" y1="1.0" x2="110" y2="59.0" />
+  </g>
+</g>
+<text x="80" y="456.32" font-size="12" text-anchor="middle">Initiate N1</text>
+<text x="80" y="471.39" font-size="12" text-anchor="middle">Negotiation</text>
+<g transform="translate(13 519.79) scale(1.1 1.06) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+    <line x1="10" y1="1.0" x2="10" y2="59.0" />
+    <line x1="110" y1="1.0" x2="110" y2="59.0" />
+  </g>
+</g>
+<text x="80" y="537.39" font-size="12" text-anchor="middle">Initiate</text>
+<text x="80" y="552.46" font-size="12" text-anchor="middle">Window</text>
+<text x="80" y="567.54" font-size="12" text-anchor="middle">Negotiation</text>
+<g transform="translate(13 611.01) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+    <line x1="10" y1="1.0" x2="10" y2="59.0" />
+    <line x1="110" y1="1.0" x2="110" y2="59.0" />
+  </g>
+</g>
+<text x="80" y="633.54" font-size="12" text-anchor="middle">Initiate Retry</text>
+<text x="80" y="648.61" font-size="12" text-anchor="middle">Negotiation</text>
+<g transform="translate(13 697.01) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+    <line x1="10" y1="1.0" x2="10" y2="59.0" />
+    <line x1="110" y1="1.0" x2="110" y2="59.0" />
+  </g>
+</g>
+<text x="80" y="719.54" font-size="12" text-anchor="middle">Initiate T1</text>
+<text x="80" y="734.61" font-size="12" text-anchor="middle">Negotiation</text>
+<g transform="translate(13 783.01) scale(1.1 1.06) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="80" y="800.61" font-size="12" text-anchor="middle">AV := 0</text>
+<text x="80" y="815.68" font-size="12" text-anchor="middle">P := 1</text>
+<text x="80" y="830.75" font-size="12" text-anchor="middle">Start TM201</text>
+<g transform="translate(13 874.22) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
+  </g>
+</g>
+<text x="80" y="904.29" font-size="12" text-anchor="middle">XID Command</text>
+<g transform="translate(22 960.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="80" y="986.29" font-size="12" text-anchor="middle">1 Negotiating</text>
+<path d="M 263 186 L 263 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 263 300 L 263 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="268" y="313" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 333 258 L 424 258 L 424 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="339" y="253" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 263 406.29 L 263 436.29" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 263 512.58 L 263 542.58" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 263 598.58 L 263 628.58" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 263 689.79 L 263 719.79" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 263 781.01 L 263 811.01" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 263 867.01 L 263 897.01" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 263 953.01 L 263 983.01" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 263 1039.01 L 263 1069.01" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 424 386 L 424 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<g transform="translate(198 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
+  </g>
+</g>
+<text x="265" y="160.06" font-size="12" text-anchor="middle">XID Command</text>
+<g transform="translate(193 216) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
+  </g>
+</g>
+<text x="265" y="260.06" font-size="12" text-anchor="middle">P == 1?</text>
+<g transform="translate(198 330) scale(1.1 1.32) translate(-1 -1)" style="stroke-width:0.76"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+    <line x1="10" y1="1.0" x2="10" y2="59.0" />
+    <line x1="110" y1="1.0" x2="110" y2="59.0" />
+  </g>
+</g>
+<text x="265" y="347.6" font-size="12" text-anchor="middle">Classes of</text>
+<text x="265" y="362.67" font-size="12" text-anchor="middle">Procedures</text>
+<text x="265" y="377.74" font-size="12" text-anchor="middle">Negotiation</text>
+<text x="265" y="392.82" font-size="12" text-anchor="middle">Response</text>
+<g transform="translate(198 436.29) scale(1.1 1.32) translate(-1 -1)" style="stroke-width:0.76"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+    <line x1="10" y1="1.0" x2="10" y2="59.0" />
+    <line x1="110" y1="1.0" x2="110" y2="59.0" />
+  </g>
+</g>
+<text x="265" y="453.89" font-size="12" text-anchor="middle">Optional</text>
+<text x="265" y="468.96" font-size="12" text-anchor="middle">Functions</text>
+<text x="265" y="484.03" font-size="12" text-anchor="middle">Negotiation</text>
+<text x="265" y="499.1" font-size="12" text-anchor="middle">Response</text>
+<g transform="translate(198 542.58) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+    <line x1="10" y1="1.0" x2="10" y2="59.0" />
+    <line x1="110" y1="1.0" x2="110" y2="59.0" />
+  </g>
+</g>
+<text x="265" y="565.1" font-size="12" text-anchor="middle">N1 Negotiation</text>
+<text x="265" y="580.18" font-size="12" text-anchor="middle">Response</text>
+<g transform="translate(198 628.58) scale(1.1 1.06) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+    <line x1="10" y1="1.0" x2="10" y2="59.0" />
+    <line x1="110" y1="1.0" x2="110" y2="59.0" />
+  </g>
+</g>
+<text x="265" y="646.18" font-size="12" text-anchor="middle">Window</text>
+<text x="265" y="661.25" font-size="12" text-anchor="middle">Negotiation</text>
+<text x="265" y="676.32" font-size="12" text-anchor="middle">Response</text>
+<g transform="translate(198 719.79) scale(1.1 1.06) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+    <line x1="10" y1="1.0" x2="10" y2="59.0" />
+    <line x1="110" y1="1.0" x2="110" y2="59.0" />
+  </g>
+</g>
+<text x="265" y="737.39" font-size="12" text-anchor="middle">Retry</text>
+<text x="265" y="752.46" font-size="12" text-anchor="middle">Negotiation</text>
+<text x="265" y="767.54" font-size="12" text-anchor="middle">Response</text>
+<g transform="translate(198 811.01) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+    <line x1="10" y1="1.0" x2="10" y2="59.0" />
+    <line x1="110" y1="1.0" x2="110" y2="59.0" />
+  </g>
+</g>
+<text x="265" y="833.54" font-size="12" text-anchor="middle">T1 Negotiation</text>
+<text x="265" y="848.61" font-size="12" text-anchor="middle">Response</text>
+<g transform="translate(198 897.01) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="265" y="927.07" font-size="12" text-anchor="middle">P := 1</text>
+<g transform="translate(198 983.01) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
+  </g>
+</g>
+<text x="265" y="1013.07" font-size="12" text-anchor="middle">XID Response</text>
+<g transform="translate(207 1069.01) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="265" y="1095.07" font-size="12" text-anchor="middle">0 Ready</text>
+<g transform="translate(359 330) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
+  </g>
+</g>
+<text x="426" y="352.53" font-size="12" text-anchor="middle">MDL-ERROR</text>
+<text x="426" y="367.6" font-size="12" text-anchor="middle">Indicate (A)</text>
+<g transform="translate(368 416) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="426" y="442.06" font-size="12" text-anchor="middle">0 Ready</text>
+<path d="M 604 186 L 604 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 604 272 L 604 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<g transform="translate(539 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
+  </g>
+</g>
+<text x="606" y="160.06" font-size="12" text-anchor="middle">XID Response</text>
+<g transform="translate(539 216) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
+  </g>
+</g>
+<text x="606" y="238.53" font-size="12" text-anchor="middle">MDL-ERROR</text>
+<text x="606" y="253.6" font-size="12" text-anchor="middle">Indicate (B)</text>
+<g transform="translate(548 302) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="606" y="328.06" font-size="12" text-anchor="middle">0 Ready</text>
+<g transform="translate(13 24) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="80" y="50.06" font-size="12" text-anchor="middle">0 Ready</text>
+<path d="M 78 72 L 78 102" fill="none" stroke="#000000" stroke-width="1"/>
+<path d="M 78 102 L 78 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 263 102 L 263 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 604 102 L 604 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 78 102 L 604 102" fill="none" stroke="#000000" stroke-width="1"/>
+<text x="441.8" y="58.5" font-size="30" text-anchor="middle">Management Data Link Ready State</text>
+</svg>

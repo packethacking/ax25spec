@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="152.11mm" viewBox="-94.87 -72.87 2104.72 1077.93" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/></marker></defs>
+<rect x="-94.87" y="-72.87" width="2104.72" height="1077.93" fill="#FFFFFF"/>
+<path d="M 78 186 L 78 559.91" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 78 651.27 L 78 681.27" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 78 742.49 L 78 772.49" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 239 186 L 239 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 239 300 L 239 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="244" y="313" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 239 414 L 239 444" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="244" y="427" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 239 529.91 L 239 559.91" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="244" y="542.91" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 239 643.91 L 239 673.91" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="244" y="656.91" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 309 601.91 L 400 601.91 L 400 673.91" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="315" y="596.91" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 239 750.2 L 239 780.2" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 239 836.2 L 239 866.2" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 400 750.2 L 400 780.2" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 309 486.96 L 322 486.96 L 322 545.91 L 78 545.91 L 78 559.91" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="315" y="481.96" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 309 372 L 322 372 L 322 545.91 L 78 545.91 L 78 559.91" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="315" y="367" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 309 258 L 322 258 L 322 545.91 L 78 545.91 L 78 559.91" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="315" y="253" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<g transform="translate(13 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
+  </g>
+</g>
+<text x="80" y="160.06" font-size="12" text-anchor="middle">TR210 Expiry</text>
+<g transform="translate(13 559.91) scale(1.1 1.58) translate(-1 -1)" style="stroke-width:0.63"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="80" y="577.51" font-size="12" text-anchor="middle">Discard All</text>
+<text x="80" y="592.58" font-size="12" text-anchor="middle">Accumulated</text>
+<text x="80" y="607.65" font-size="12" text-anchor="middle">Segments</text>
+<text x="80" y="622.73" font-size="12" text-anchor="middle">Free all</text>
+<text x="80" y="637.8" font-size="12" text-anchor="middle">Allocated Buffers</text>
+<g transform="translate(13 681.27) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
+  </g>
+</g>
+<text x="80" y="698.87" font-size="12" text-anchor="middle">DL-ERROR.</text>
+<text x="80" y="713.94" font-size="12" text-anchor="middle">Indication</text>
+<text x="80" y="729.01" font-size="12" text-anchor="middle">(Z)</text>
+<g transform="translate(22 772.49) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="80" y="798.55" font-size="12" text-anchor="middle">0 Ready</text>
+<g transform="translate(174 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
+  </g>
+</g>
+<text x="241" y="152.53" font-size="12" text-anchor="middle">DL-DATA.</text>
+<text x="241" y="167.6" font-size="12" text-anchor="middle">Indication</text>
+<g transform="translate(169 216) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
+  </g>
+</g>
+<text x="241" y="252.53" font-size="12" text-anchor="middle">Segment PID</text>
+<text x="241" y="267.6" font-size="12" text-anchor="middle">Present?</text>
+<g transform="translate(169 330) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
+  </g>
+</g>
+<text x="241" y="366.53" font-size="12" text-anchor="middle">Next</text>
+<text x="241" y="381.6" font-size="12" text-anchor="middle">Segment?</text>
+<g transform="translate(169 444) scale(1.17 1.43) translate(0 0)" style="stroke-width:0.7"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
+  </g>
+</g>
+<text x="241" y="473.95" font-size="12" text-anchor="middle">Remaining</text>
+<text x="241" y="489.02" font-size="12" text-anchor="middle">Segments ==</text>
+<text x="241" y="504.09" font-size="12" text-anchor="middle">N?</text>
+<g transform="translate(169 559.91) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
+  </g>
+</g>
+<text x="241" y="603.97" font-size="12" text-anchor="middle">N == 0?</text>
+<g transform="translate(174 673.91) scale(1.1 1.32) translate(-1 -1)" style="stroke-width:0.76"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="241" y="691.51" font-size="12" text-anchor="middle">Stop TR210</text>
+<text x="241" y="706.58" font-size="12" text-anchor="middle">Assemble Last</text>
+<text x="241" y="721.65" font-size="12" text-anchor="middle">Segment to</text>
+<text x="241" y="736.73" font-size="12" text-anchor="middle">Previous</text>
+<g transform="translate(174 780.2) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
+  </g>
+</g>
+<text x="241" y="802.73" font-size="12" text-anchor="middle">DL-DATA.</text>
+<text x="241" y="817.8" font-size="12" text-anchor="middle">Indication</text>
+<g transform="translate(183 866.2) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="241" y="892.26" font-size="12" text-anchor="middle">0 Ready</text>
+<g transform="translate(335 673.91) scale(1.1 1.32) translate(-1 -1)" style="stroke-width:0.76"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="402" y="691.51" font-size="12" text-anchor="middle">Restart TR210</text>
+<text x="402" y="706.58" font-size="12" text-anchor="middle">Assemble This</text>
+<text x="402" y="721.65" font-size="12" text-anchor="middle">Segment to</text>
+<text x="402" y="736.73" font-size="12" text-anchor="middle">Previous</text>
+<g transform="translate(344 780.2) scale(0.95 1.06) translate(-1 -1)" style="stroke-width:0.95"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="402" y="797.8" font-size="12" text-anchor="middle">1</text>
+<text x="402" y="812.87" font-size="12" text-anchor="middle">Reassembling</text>
+<text x="402" y="827.94" font-size="12" text-anchor="middle">Data</text>
+<path d="M 580 186 L 580 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 580 277.22 L 580 307.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<g transform="translate(515 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
+  </g>
+</g>
+<text x="582" y="152.53" font-size="12" text-anchor="middle">All Other DL</text>
+<text x="582" y="167.6" font-size="12" text-anchor="middle">Primitives</text>
+<g transform="translate(515 216) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
+  </g>
+</g>
+<text x="582" y="233.6" font-size="12" text-anchor="middle">Send</text>
+<text x="582" y="248.67" font-size="12" text-anchor="middle">Unmodified</text>
+<text x="582" y="263.74" font-size="12" text-anchor="middle">Primitive</text>
+<g transform="translate(524 307.22) scale(0.95 1.06) translate(-1 -1)" style="stroke-width:0.95"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="582" y="324.82" font-size="12" text-anchor="middle">1</text>
+<text x="582" y="339.89" font-size="12" text-anchor="middle">Reassembling</text>
+<text x="582" y="354.96" font-size="12" text-anchor="middle">Data</text>
+<g transform="translate(13 24) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="80" y="42.53" font-size="12" text-anchor="middle">1 Reassembling</text>
+<text x="80" y="57.6" font-size="12" text-anchor="middle">Data</text>
+<path d="M 78 72 L 78 102" fill="none" stroke="#000000" stroke-width="1"/>
+<path d="M 78 102 L 78 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 239 102 L 239 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 580 102 L 580 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 78 102 L 580 102" fill="none" stroke="#000000" stroke-width="1"/>
+<text x="467" y="58.5" font-size="30" text-anchor="middle">Reassembler Reassembling Data State</text>
+</svg>

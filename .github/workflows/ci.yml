@@ -166,7 +166,7 @@ jobs:
             exit 1
           fi
 
-  # Print pages drift: the v2.3 draft's SDL figures (C1.1 and C4.1 to C4.7)
+  # Print pages drift: the v2.3 draft's SDL figures (C1.1, C2a to C6)
   # in doc/media/ax.25.2.3-draft/, and its figure entries, are generated from the
   # *.sdl.yaml transcriptions by packet-net/ax25sdl's Packet.Sdl.Render, at
   # the tooling commit pinned in .github/ax25sdl-tooling-ref. Regenerate
