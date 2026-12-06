@@ -29,7 +29,7 @@ jobs:
       - name: install pandoc and fonts
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q pandoc fonts-liberation
+          sudo apt-get install -y -q pandoc fonts-liberation fonts-ibm-plex
       - name: build
         run: python3 tools/publish/build_site.py --pdf --out build/site
       - uses: actions/upload-artifact@v4

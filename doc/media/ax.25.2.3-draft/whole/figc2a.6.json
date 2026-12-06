@@ -1,0 +1,11 @@
+{
+  "figure": "figc2a.6",
+  "title": "Simplex Physical Digipeating State",
+  "viewBox": [-24, -2, 792.2, 508.43],
+  "anchors": [
+    {"id": "figc2a.6-ev-PH_EXPEDITED_DATA_request", "label": "PH-EXPEDITED-DATA.Request", "x": 13, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.6-ev-all_other_primitives__from_upper_layer", "label": "All Other Primitives", "x": 193, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.6-ev-priority_queue_empty", "label": "Priority Queue Empty", "x": 373, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.6-ev-T106_expiry", "label": "T106 Expiry", "x": 529, "y": 130, "w": 130, "h": 56}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "figure": "figc6.4",
+  "title": "Reassembler Reassembling Unit Data State",
+  "viewBox": [-24, -2, 893, 936.2],
+  "anchors": [
+    {"id": "figc6.4-ev-TR210_expiry", "label": "TR210 Expiry", "x": 13, "y": 130, "w": 130, "h": 56},
+    {"id": "figc6.4-ev-DL_UNIT_DATA_indication", "label": "DL-UNIT-DATA.Indication", "x": 174, "y": 130, "w": 130, "h": 56},
+    {"id": "figc6.4-ev-all_other_dl_primitives__from_lower_layer", "label": "All Other DL Primitives", "x": 515, "y": 130, "w": 130, "h": 56}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "figure": "figc2a.4",
+  "title": "Simplex Physical Transmitter Start State",
+  "viewBox": [-24, -2, 1436, 858],
+  "anchors": [
+    {"id": "figc2a.4-ev-PH_EXPEDITED_DATA_request", "label": "PH-EXPEDITED-DATA.Request", "x": 13, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.4-ev-all_other_primitives__from_upper_layer", "label": "All Other Primitives", "x": 193, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.4-ev-T100_expiry", "label": "T100 Expiry", "x": 373, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.4-ev-T103_expiry", "label": "T103 Expiry", "x": 558, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.4-ev-T104_expiry", "label": "T104 Expiry", "x": 899, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.4-ev-T105_expiry", "label": "T105 Expiry", "x": 1084, "y": 130, "w": 130, "h": 56}
+  ]
+}

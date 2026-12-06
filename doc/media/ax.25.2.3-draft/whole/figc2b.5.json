@@ -1,0 +1,13 @@
+{
+  "figure": "figc2b.5",
+  "title": "Duplex Physical Transmitting State",
+  "viewBox": [-24, -2, 1104, 458],
+  "anchors": [
+    {"id": "figc2b.5-ev-PH_SEIZE_request", "label": "PH-SIEZE.Request", "x": 13, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2b.5-ev-PH_RELEASE_request", "label": "PH-RELEASE.Request", "x": 193, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2b.5-ev-T107_expiry", "label": "T107 Expiry", "x": 373, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2b.5-ev-PH_DATA_request", "label": "PH-DATA.Request", "x": 553, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2b.5-ev-PH_EXPEDITED_DATA_request", "label": "PH-EXPEDITED_DATA Request", "x": 733, "y": 130, "w": 130, "h": 61.22},
+    {"id": "figc2b.5-ev-all_other_primitives__from_upper_layer", "label": "All Other Primitives", "x": 913, "y": 130, "w": 130, "h": 56}
+  ]
+}

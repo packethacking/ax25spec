@@ -1,0 +1,9 @@
+{
+  "figure": "figc2b.4",
+  "title": "Duplex Physical Transmitter Start State",
+  "viewBox": [-24, -2, 881.2, 486],
+  "anchors": [
+    {"id": "figc2b.4-ev-T105_expiry", "label": "T105 Expiry", "x": 18, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2b.4-ev-all_other_primitives__from_upper_layer", "label": "All Other Primitives", "x": 341, "y": 130, "w": 130, "h": 56}
+  ]
+}

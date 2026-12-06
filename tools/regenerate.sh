@@ -2,8 +2,9 @@
 # Regenerate every derived file from the figure sources, in place:
 #   graphml -> *.sdl.yaml          (ax25sdl Packet.Sdl.Transcribe)
 #   graphml -> spec-sdl/**/svg/    (tools/render/render_all.py)
-#   yaml    -> the v2.3 draft's SDL figures and figure entries
-#              (ax25sdl Packet.Sdl.Render, into doc/media/ax.25.2.3-draft/)
+#   yaml    -> the v2.3 draft's SDL figures and figure entries, and the
+#              whole-state figures the site's viewer shows (ax25sdl
+#              Packet.Sdl.Render, into doc/media/ax.25.2.3-draft/ and its whole/)
 #
 # Usage, from this repo's root:
 #   tools/regenerate.sh <path-to-ax25sdl-checkout>
@@ -35,6 +36,7 @@ done
 python3 tools/render/render_all.py >/dev/null
 
 dotnet run --no-build --project "$tooling/codegen/src/Packet.Sdl.Render" --configuration Release -- \
-  --spec-sdl spec-sdl -o doc/media/ax.25.2.3-draft --doc doc/ax.25.2.3-draft.md >/dev/null
+  --spec-sdl spec-sdl -o doc/media/ax.25.2.3-draft --doc doc/ax.25.2.3-draft.md \
+  --whole doc/media/ax.25.2.3-draft/whole >/dev/null
 
 echo "regenerated: yaml, graphml renders, draft figures"

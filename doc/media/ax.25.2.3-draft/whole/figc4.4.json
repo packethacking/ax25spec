@@ -1,0 +1,33 @@
+{
+  "figure": "figc4.4",
+  "title": "Data Link Connected State",
+  "viewBox": [-24, -2, 7876, 2547.09],
+  "anchors": [
+    {"id": "figc4.4-ev-DL_DISCONNECT_request", "label": "DL-DISCONNECT.Request", "x": 13, "y": 130, "w": 130, "h": 61.22},
+    {"id": "figc4.4-ev-DL_DATA_request", "label": "DL-DATA.Request", "x": 193, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-I_frame_pops_off_queue", "label": "I Frame Pops Off I Frame Queue", "x": 378, "y": 130, "w": 130, "h": 61.22},
+    {"id": "figc4.4-ev-DL_UNIT_DATA_request", "label": "DL-UNIT-DATA.Request", "x": 719, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-DL_FLOW_OFF_request", "label": "DL-FLOW-OFF.Request", "x": 904, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-DL_FLOW_ON_request", "label": "DL-FLOW-ON.Request", "x": 1232, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-DL_CONNECT_request", "label": "DL-CONNECT.Request", "x": 1560, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-all_other_primitives__from_upper_layer", "label": "All Other Primitives", "x": 1883, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-control_field_error", "label": "Control Field Error", "x": 2068, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-info_not_permitted_in_frame", "label": "Info Not Permitted in Frame", "x": 2396, "y": 130, "w": 130, "h": 61.22},
+    {"id": "figc4.4-ev-u_or_s_frame_length_error", "label": "U or S Frame Length Error", "x": 2724, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-T1_expiry", "label": "Timer T1 Expiry", "x": 3047, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-T3_expiry", "label": "Timer T3 Expiry", "x": 3227, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-SABM_received", "label": "SABM", "x": 3412, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-SABME_received", "label": "SABME", "x": 3573, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-FRMR_received", "label": "FRMR", "x": 3758, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-UA_received", "label": "UA", "x": 3919, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-UI_received", "label": "UI", "x": 4104, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-DISC_received", "label": "DISC", "x": 4427, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-DM_received", "label": "DM", "x": 4607, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-RR_received", "label": "RR", "x": 4792, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-RNR_received", "label": "RNR", "x": 4953, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-LM_SEIZE_confirm", "label": "LM-SEIZE.Confirm", "x": 5294, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-SREJ_received", "label": "SREJ", "x": 5484, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-REJ_received", "label": "REJ", "x": 5978, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.4-ev-I_received", "label": "I", "x": 6462, "y": 130, "w": 130, "h": 56}
+  ]
+}

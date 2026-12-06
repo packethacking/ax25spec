@@ -1,0 +1,24 @@
+{
+  "figure": "figc4.2",
+  "title": "Data Link Awaiting Connection State",
+  "viewBox": [-24, -2, 4008, 1027.65],
+  "anchors": [
+    {"id": "figc4.2-ev-save_DL_DISCONNECT_request", "label": "DL-DISCONNECT.Request", "x": 13, "y": 130, "w": 130, "h": 61.22},
+    {"id": "figc4.2-ev-DISC_received", "label": "DISC", "x": 193, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.2-ev-DM_received", "label": "DM", "x": 378, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.2-ev-UA_received", "label": "UA", "x": 706, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.2-ev-T1_expiry", "label": "Timer T1 Expiry", "x": 1052, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.2-ev-all_other_primitives__from_lower_layer", "label": "All Other Primitives", "x": 1393, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.2-ev-DL_CONNECT_request", "label": "DL-CONNECT.Request", "x": 1573, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.2-ev-DL_UNIT_DATA_request", "label": "DL-UNIT-DATA.Request", "x": 1753, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.2-ev-DL_DATA_request", "label": "DL-DATA.Request", "x": 1938, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.2-ev-I_frame_pops_off_queue", "label": "I Frame Pops Off I Frame Queue", "x": 2266, "y": 130, "w": 130, "h": 61.22},
+    {"id": "figc4.2-ev-all_other_primitives__from_upper_layer", "label": "All Other Primitives", "x": 2589, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.2-ev-UI_received", "label": "UI", "x": 2774, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.2-ev-control_field_error", "label": "Control Field Error", "x": 3097, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.2-ev-info_not_permitted_in_frame", "label": "Info Not Permitted in Frame", "x": 3277, "y": 130, "w": 130, "h": 61.22},
+    {"id": "figc4.2-ev-u_or_s_frame_length_error", "label": "U or S Frame Length Error", "x": 3457, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.2-ev-SABM_received", "label": "SABM", "x": 3637, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.2-ev-SABME_received", "label": "SABME", "x": 3817, "y": 130, "w": 130, "h": 56}
+  ]
+}

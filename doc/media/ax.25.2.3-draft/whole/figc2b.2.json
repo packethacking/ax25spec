@@ -1,0 +1,9 @@
+{
+  "figure": "figc2b.2",
+  "title": "Duplex Physical Receiving State",
+  "viewBox": [-24, -2, 741.8, 372],
+  "anchors": [
+    {"id": "figc2b.2-ev-HW_DATA_indication", "label": "HW-DATA Indication", "x": 13, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2b.2-ev-HW_LOS_indication", "label": "HW-LOS Indication", "x": 193, "y": 130, "w": 130, "h": 56}
+  ]
+}

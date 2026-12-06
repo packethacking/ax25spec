@@ -1,0 +1,22 @@
+{
+  "figure": "figc4.3",
+  "title": "Data Link Awaiting Release State",
+  "viewBox": [-24, -2, 3500, 744],
+  "anchors": [
+    {"id": "figc4.3-ev-DL_DISCONNECT_request", "label": "DL-DISCONNECT.Request", "x": 13, "y": 130, "w": 130, "h": 61.22},
+    {"id": "figc4.3-ev-T1_expiry", "label": "Timer T1 Expiry", "x": 198, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.3-ev-UA_received", "label": "UA", "x": 544, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.3-ev-all_other_primitives__from_lower_layer", "label": "All Other Primitives", "x": 885, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.3-ev-DL_UNIT_DATA_request", "label": "DL-UNIT-DATA.Request", "x": 1065, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.3-ev-all_other_primitives__from_upper_layer", "label": "All Other Primitives", "x": 1245, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.3-ev-control_field_error", "label": "Control Field Error", "x": 1425, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.3-ev-info_not_permitted_in_frame", "label": "Info Not Permitted In Frame", "x": 1605, "y": 130, "w": 130, "h": 61.22},
+    {"id": "figc4.3-ev-u_or_s_frame_length_error", "label": "U or S Frame Length Error", "x": 1785, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.3-ev-SABM_received", "label": "SABM", "x": 1965, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.3-ev-SABME_received", "label": "SABME", "x": 2145, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.3-ev-DISC_received", "label": "DISC", "x": 2325, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.3-ev-DM_received", "label": "DM", "x": 2510, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.3-ev-UI_received", "label": "UI", "x": 2838, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.3-ev-i_or_s_command_received", "label": "I, RR, RNR, REJ or SREJ Commands", "x": 3166, "y": 130, "w": 130, "h": 61.22}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "figure": "figc5.7",
+  "title": "Management Data Link Subroutines",
+  "viewBox": [-24, -20, 906, 665.56],
+  "anchors": [
+    {"id": "figc5.7-sub-Initiate_Retry_Notification", "label": "Initiate Retry Notification", "x": 18, "y": 70, "w": 130, "h": 61.22},
+    {"id": "figc5.7-sub-Retry_Notification_Response", "label": "Retry Notification Response", "x": 208, "y": 70, "w": 130, "h": 61.22},
+    {"id": "figc5.7-sub-Complete_Retry_Notification", "label": "Complete Retry Notification", "x": 554, "y": 70, "w": 130, "h": 61.22}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "figure": "figc2a.5",
+  "title": "Simplex Physical Transmitting State",
+  "viewBox": [-24, -2, 1270, 830],
+  "anchors": [
+    {"id": "figc2a.5-ev-PH_EXPEDITED_DATA_request", "label": "PH_EXPEDITED-DATA Request", "x": 13, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.5-ev-PH_SEIZE_request", "label": "PH-SIEZE.Request", "x": 193, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.5-ev-PH_DATA_request", "label": "PH-DATA.Request", "x": 373, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.5-ev-all_other_primitives__from_upper_layer", "label": "All Other Primitives", "x": 553, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.5-ev-T106_expiry", "label": "T106 Expiry", "x": 733, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.5-ev-T107_expiry", "label": "T107 Expiry", "x": 918, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.5-ev-PH_RELEASE_request", "label": "PH-RELEASE.Request", "x": 1079, "y": 130, "w": 130, "h": 56}
+  ]
+}

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792.2" height="508.43" viewBox="-24 -2 792.2 508.43" font-family="Helvetica, Arial, sans-serif" data-figure="figc2a.6">
+<defs><marker id="figc2a.6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/></marker></defs>
+<rect x="-24" y="-2" width="792.2" height="508.43" fill="#FFFFFF"/>
+<path d="M 78 186 L 78 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.6-arrow)"/>
+<path d="M 78 272 L 78 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.6-arrow)"/>
+<g id="figc2a.6-ev-PH_EXPEDITED_DATA_request">
+<g transform="translate(13 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
+  </g>
+</g>
+<text x="80" y="152.53" font-size="12" text-anchor="middle">PH-EXPEDITED-</text>
+<text x="80" y="167.6" font-size="12" text-anchor="middle">DATA.Request</text>
+</g>
+<g transform="translate(13 216) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
+  </g>
+</g>
+<text x="80" y="238.53" font-size="12" text-anchor="middle">HW-DATA</text>
+<text x="80" y="253.6" font-size="12" text-anchor="middle">Request</text>
+<a href="#sdl-figc2a.6"><title>Simplex Physical Digipeating State</title>
+<g transform="translate(22 302) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="80" y="328.06" font-size="12" text-anchor="middle">5 Digipeating</text>
+</a>
+<path d="M 258 186 L 258 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.6-arrow)"/>
+<path d="M 258 277.22 L 258 307.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.6-arrow)"/>
+<g id="figc2a.6-ev-all_other_primitives__from_upper_layer">
+<g transform="translate(193 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
+  </g>
+</g>
+<text x="260" y="152.53" font-size="12" text-anchor="middle">All Other</text>
+<text x="260" y="167.6" font-size="12" text-anchor="middle">Primitives</text>
+</g>
+<g transform="translate(193 216) scale(3.59 3.04) translate(-29.09 -2.47)" style="stroke-width:0.28"><g>
+    <g transform="matrix(-1,0,0,1,73.847429,-6.7661445)">
+      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l 2.992717,10.2142755 -3.122834,9.954039 H 8.5877986 Z" />
+    </g>
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 60.640436,2.5373039 V 22.575502" />
+  </g>
+</g>
+<text x="260" y="233.6" font-size="12" text-anchor="middle">Add to</text>
+<text x="260" y="248.67" font-size="12" text-anchor="middle">Normal</text>
+<text x="260" y="263.74" font-size="12" text-anchor="middle">Queue</text>
+<a href="#sdl-figc2a.6"><title>Simplex Physical Digipeating State</title>
+<g transform="translate(202 307.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="260" y="333.28" font-size="12" text-anchor="middle">5 Digipeating</text>
+</a>
+<path d="M 438 186 L 438 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.6-arrow)"/>
+<path d="M 438 272 L 438 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.6-arrow)"/>
+<path d="M 438 408.43 L 438 438.43" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.6-arrow)"/>
+<path d="M 594 186 L 594 202 L 438 202 L 438 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.6-arrow)"/>
+<g id="figc2a.6-ev-priority_queue_empty">
+<g transform="translate(373 130) scale(3.92 2.78) translate(-3.32 -2.47)" style="stroke-width:0.26"><g>
+    <g transform="translate(-5.2697856,-6.7661445)">
+      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l -3.252955,10.4094525 3.122838,9.758862 H 8.5877986 Z" />
+    </g>
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 7.9372074,2.5373039 V 22.575502" />
+  </g>
+</g>
+<text x="440" y="152.53" font-size="12" text-anchor="middle">Priority</text>
+<text x="440" y="167.6" font-size="12" text-anchor="middle">Queue Empty</text>
+</g>
+<g transform="translate(373 216) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
+  </g>
+</g>
+<text x="440" y="238.53" font-size="12" text-anchor="middle">HW-TOFF</text>
+<text x="440" y="253.6" font-size="12" text-anchor="middle">Request</text>
+<g transform="translate(373 302) scale(1.1 1.84) translate(-1 -1)" style="stroke-width:0.54"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="440" y="319.6" font-size="12" text-anchor="middle">Clear Digipeating</text>
+<text x="440" y="334.67" font-size="12" text-anchor="middle">(Start T100)</text>
+<text x="440" y="349.74" font-size="12" text-anchor="middle">(Start T108)</text>
+<text x="440" y="364.82" font-size="12" text-anchor="middle">Suspend</text>
+<text x="440" y="379.89" font-size="12" text-anchor="middle">Processing</text>
+<text x="440" y="394.96" font-size="12" text-anchor="middle">Priority Queue</text>
+<a href="#sdl-figc2a.7"><title>Simplex Physical Receiver Start State</title>
+<g transform="translate(382 438.43) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="440" y="456.96" font-size="12" text-anchor="middle">6 Receiver</text>
+<text x="440" y="472.03" font-size="12" text-anchor="middle">Start</text>
+</a>
+<g id="figc2a.6-ev-T106_expiry">
+<g transform="translate(529 130) scale(3.92 2.78) translate(-3.32 -2.47)" style="stroke-width:0.26"><g>
+    <g transform="translate(-5.2697856,-6.7661445)">
+      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l -3.252955,10.4094525 3.122838,9.758862 H 8.5877986 Z" />
+    </g>
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 7.9372074,2.5373039 V 22.575502" />
+  </g>
+</g>
+<text x="596" y="160.06" font-size="12" text-anchor="middle">T106 Expiry</text>
+</g>
+<g transform="translate(13 24) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="80" y="50.06" font-size="12" text-anchor="middle">5 Digipeating</text>
+<path d="M 78 72 L 78 102" fill="none" stroke="#000000" stroke-width="1"/>
+<path d="M 78 102 L 78 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.6-arrow)"/>
+<path d="M 258 102 L 258 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.6-arrow)"/>
+<path d="M 438 102 L 438 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.6-arrow)"/>
+<path d="M 594 102 L 594 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.6-arrow)"/>
+<path d="M 78 102 L 594 102" fill="none" stroke="#000000" stroke-width="1"/>
+<text x="458.6" y="58.5" font-size="30" text-anchor="middle">Simplex Physical Digipeating State</text>
+</svg>
