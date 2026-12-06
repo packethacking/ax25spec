@@ -1,0 +1,56 @@
+name: site
+
+# Builds the browsable v2.3 draft and its PDF (tools/publish/build_site.py).
+# Every PR gets both as the `draft-site` artifact; a push to main also
+# publishes them to GitHub Pages. The yaml and SDL figures it shows are
+# already drift-locked by ci.yml, so nothing is regenerated here.
+# This repo has no self-hosted runners; jobs here use GitHub-hosted ones.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build the draft site and PDF
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: install pandoc and fonts
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q pandoc fonts-liberation
+      - name: build
+        run: python3 tools/publish/build_site.py --pdf --out build/site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: draft-site
+          path: build/site
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+
+  deploy:
+    name: publish to GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
