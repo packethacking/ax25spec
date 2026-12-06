@@ -18,12 +18,12 @@
 <path d="M 239 750.2 L 239 780.2" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc6.4-arrow)"/>
 <path d="M 239 836.2 L 239 866.2" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc6.4-arrow)"/>
 <path d="M 400 750.2 L 400 780.2" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc6.4-arrow)"/>
-<path d="M 309 486.96 L 322 486.96 L 322 545.91 L 78 545.91 L 78 559.91" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc6.4-arrow)"/>
-<text x="315" y="481.96" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
-<path d="M 309 372 L 322 372 L 322 545.91 L 78 545.91 L 78 559.91" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc6.4-arrow)"/>
-<text x="315" y="367" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
-<path d="M 309 258 L 322 258 L 322 545.91 L 78 545.91 L 78 559.91" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc6.4-arrow)"/>
-<text x="315" y="253" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 169 486.96 L 78 486.96 L 78 559.91" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc6.4-arrow)"/>
+<text x="163" y="481.96" font-size="12" text-anchor="end" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 169 372 L 78 372 L 78 559.91" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc6.4-arrow)"/>
+<text x="163" y="367" font-size="12" text-anchor="end" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 169 258 L 78 258 L 78 559.91" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc6.4-arrow)"/>
+<text x="163" y="253" font-size="12" text-anchor="end" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
 <g id="figc6.4-ev-TR210_expiry">
 <g transform="translate(13 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 102,30.0 120,60 0,60" />

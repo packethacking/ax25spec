@@ -1,20 +1,20 @@
 {
   "figure": "figc4.7",
   "title": "Data Link Subroutines",
-  "viewBox": [-24, -20, 3522, 1400.22],
+  "viewBox": [-24, -20, 3713.6, 1400.22],
   "anchors": [
     {"id": "figc4.7-sub-Set_Version_2_2", "label": "Set Version 2.2", "x": 13, "y": 70, "w": 130, "h": 56},
     {"id": "figc4.7-sub-UI_Check", "label": "UI Check", "x": 198, "y": 70, "w": 130, "h": 56},
-    {"id": "figc4.7-sub-Select_T1", "label": "Select T1", "x": 544, "y": 70, "w": 130, "h": 56},
-    {"id": "figc4.7-sub-Set_Version_2_0", "label": "Set Version 2.0", "x": 885, "y": 70, "w": 130, "h": 56},
-    {"id": "figc4.7-sub-Check_Need_for_Response", "label": "Check Need for Response", "x": 1070, "y": 70, "w": 130, "h": 56},
-    {"id": "figc4.7-sub-Establish_Extended_Data_Link", "label": "Establish Extended Data Link", "x": 1416, "y": 70, "w": 130, "h": 61.22},
-    {"id": "figc4.7-sub-Establish_Data_Link", "label": "Establish Data Link", "x": 1577, "y": 70, "w": 130, "h": 56},
-    {"id": "figc4.7-sub-Invoke_Retransmission", "label": "Invoke Retransmission", "x": 1762, "y": 70, "w": 130, "h": 56},
-    {"id": "figc4.7-sub-Check_I_Frame_Acknowledged", "label": "Check I Frame Acknowledged", "x": 1952, "y": 70, "w": 130, "h": 56},
-    {"id": "figc4.7-sub-Clear_Exception_Conditions", "label": "Clear Exception Conditions", "x": 2459, "y": 70, "w": 130, "h": 61.22},
-    {"id": "figc4.7-sub-N_r_Error_Recovery", "label": "N(r) Error Recovery", "x": 2639, "y": 70, "w": 130, "h": 56},
-    {"id": "figc4.7-sub-Transmit_Enquiry", "label": "Transmit Enquiry", "x": 2824, "y": 70, "w": 130, "h": 56},
-    {"id": "figc4.7-sub-Enquiry_Response", "label": "Enquiry Response", "x": 3170, "y": 70, "w": 130, "h": 56}
+    {"id": "figc4.7-sub-Select_T1", "label": "Select T1", "x": 700, "y": 70, "w": 130, "h": 56},
+    {"id": "figc4.7-sub-Set_Version_2_0", "label": "Set Version 2.0", "x": 1041, "y": 70, "w": 130, "h": 56},
+    {"id": "figc4.7-sub-Check_Need_for_Response", "label": "Check Need for Response", "x": 1226, "y": 70, "w": 130, "h": 56},
+    {"id": "figc4.7-sub-Establish_Extended_Data_Link", "label": "Establish Extended Data Link", "x": 1572, "y": 70, "w": 130, "h": 61.22},
+    {"id": "figc4.7-sub-Establish_Data_Link", "label": "Establish Data Link", "x": 1733, "y": 70, "w": 130, "h": 56},
+    {"id": "figc4.7-sub-Invoke_Retransmission", "label": "Invoke Retransmission", "x": 1918, "y": 70, "w": 130, "h": 56},
+    {"id": "figc4.7-sub-Check_I_Frame_Acknowledged", "label": "Check I Frame Acknowledged", "x": 2123.16, "y": 70, "w": 130, "h": 56},
+    {"id": "figc4.7-sub-Clear_Exception_Conditions", "label": "Clear Exception Conditions", "x": 2630.16, "y": 70, "w": 130, "h": 61.22},
+    {"id": "figc4.7-sub-N_r_Error_Recovery", "label": "N(r) Error Recovery", "x": 2810.16, "y": 70, "w": 130, "h": 56},
+    {"id": "figc4.7-sub-Transmit_Enquiry", "label": "Transmit Enquiry", "x": 2995.16, "y": 70, "w": 130, "h": 56},
+    {"id": "figc4.7-sub-Enquiry_Response", "label": "Enquiry Response", "x": 3349.6, "y": 70, "w": 130, "h": 56}
   ]
 }

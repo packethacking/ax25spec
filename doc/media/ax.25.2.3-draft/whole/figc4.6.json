@@ -1,7 +1,7 @@
 {
   "figure": "figc4.6",
   "title": "Data Link Awaiting V2.2 Connection State",
-  "viewBox": [-24, -2, 4188, 1118.86],
+  "viewBox": [-24, -2, 4203.16, 1118.86],
   "anchors": [
     {"id": "figc4.6-ev-save_DL_DISCONNECT_request", "label": "DL-DISCONNECT.Request", "x": 13, "y": 130, "w": 130, "h": 61.22},
     {"id": "figc4.6-ev-DL_CONNECT_request", "label": "DL-CONNECT.Request", "x": 193, "y": 130, "w": 130, "h": 56},
@@ -14,12 +14,12 @@
     {"id": "figc4.6-ev-u_or_s_frame_length_error", "label": "U or S Frame Length Error", "x": 1749, "y": 130, "w": 130, "h": 56},
     {"id": "figc4.6-ev-UI_received", "label": "UI", "x": 1934, "y": 130, "w": 130, "h": 56},
     {"id": "figc4.6-ev-DM_received", "label": "DM", "x": 2262, "y": 130, "w": 130, "h": 56},
-    {"id": "figc4.6-ev-UA_received", "label": "UA", "x": 2590, "y": 130, "w": 130, "h": 56},
-    {"id": "figc4.6-ev-T1_expiry", "label": "Timer T1 Expiry", "x": 2936, "y": 130, "w": 130, "h": 56},
-    {"id": "figc4.6-ev-FRMR_received", "label": "FRMR", "x": 3277, "y": 130, "w": 130, "h": 56},
-    {"id": "figc4.6-ev-SABME_received", "label": "SABME", "x": 3457, "y": 130, "w": 130, "h": 56},
-    {"id": "figc4.6-ev-SABM_received", "label": "SABM", "x": 3637, "y": 130, "w": 130, "h": 56},
-    {"id": "figc4.6-ev-DISC_received", "label": "DISC", "x": 3817, "y": 130, "w": 130, "h": 56},
-    {"id": "figc4.6-ev-all_other_primitives__from_lower_layer", "label": "All Other Primitives", "x": 3997, "y": 130, "w": 130, "h": 56}
+    {"id": "figc4.6-ev-UA_received", "label": "UA", "x": 2605.16, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.6-ev-T1_expiry", "label": "Timer T1 Expiry", "x": 2951.16, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.6-ev-FRMR_received", "label": "FRMR", "x": 3292.16, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.6-ev-SABME_received", "label": "SABME", "x": 3472.16, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.6-ev-SABM_received", "label": "SABM", "x": 3652.16, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.6-ev-DISC_received", "label": "DISC", "x": 3832.16, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.6-ev-all_other_primitives__from_lower_layer", "label": "All Other Primitives", "x": 4012.16, "y": 130, "w": 130, "h": 56}
   ]
 }
