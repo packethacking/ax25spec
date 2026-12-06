@@ -55,6 +55,26 @@ figure.sdl figcaption, figure.plain figcaption { font-family: "Liberation Sans",
   font-weight: bold; font-size: 14px; margin-top: 6px; }
 figure.plain { margin: 1.5em 0; }
 
+section.sdl-set { margin: 1.5em 0; width: min(96vw, 1400px); position: relative; left: 50%; transform: translateX(-50%); }
+section.sdl-set figure.sdl { width: 100%; left: auto; transform: none; }
+.sdl-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-bottom: 6px;
+  font: 13px "Liberation Sans", Helvetica, Arial, sans-serif; }
+.sdl-bar button, .sdl-bar select { font: inherit; padding: 3px 9px; border: 1px solid var(--line); background: #fff;
+  color: var(--fg); border-radius: 3px; cursor: pointer; }
+.sdl-bar button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sdl-mode, .sdl-zoom { display: inline-flex; gap: 4px; }
+.sdl-hint { color: var(--muted); }
+.sdl-whole { height: min(72vh, 820px); min-height: 320px; border: 1px solid var(--line); background: #fff;
+  overflow: hidden; touch-action: none; cursor: grab; }
+.sdl-whole.dragging { cursor: grabbing; }
+.sdl-whole:focus-visible { outline: 2px solid var(--accent); }
+.sdl-whole svg { display: block; width: 100%; height: 100%; }
+.sdl-whole a:hover rect, .sdl-whole a:hover path, .sdl-whole a:hover polygon { stroke: var(--accent); }
+.sdl-cap { font: bold 14px "Liberation Sans", Helvetica, Arial, sans-serif; margin: 6px 0 0; }
+section.sdl-set[data-mode="whole"] .sdl-pages, section.sdl-set[data-mode="pages"] .sdl-whole,
+section.sdl-set[data-mode="pages"] .sdl-cap, section.sdl-set[data-mode="pages"] .sdl-zoom,
+section.sdl-set[data-mode="pages"] .sdl-hint { display: none; }
+
 @page { size: A4 portrait; margin: 18mm 16mm; }
 @page landscape { size: A4 landscape; margin: 0; }
 @media print {
@@ -75,7 +95,197 @@ figure.plain { margin: 1.5em 0; }
     width: 297mm; left: auto; transform: none; }
   figure.sdl img { width: 297mm; border: 0; }
   figure.sdl figcaption { margin: -9mm 0 0 10mm; height: 9mm; font-size: 9pt; }
+  /* Print always uses the printed pages. */
+  section.sdl-set { width: auto; left: auto; transform: none; margin: 0; }
+  .sdl-bar, .sdl-whole, .sdl-cap { display: none !important; }
+  section.sdl-set .sdl-pages { display: block !important; }
 }
+"""
+
+
+JS = r"""
+(function () {
+  "use strict";
+  var KEY = "sdl-mode";
+  function savedMode() { try { return localStorage.getItem(KEY) || "whole"; } catch (e) { return "whole"; } }
+  function saveMode(m) { try { localStorage.setItem(KEY, m); } catch (e) {} }
+
+  function Viewer(sec) {
+    this.sec = sec; this.box = sec.querySelector(".sdl-whole"); this.svg = null;
+    this.full = null; this.vb = null; this.anchors = {}; this.loading = null;
+  }
+  Viewer.prototype.load = function () {
+    var v = this;
+    if (this.loading) return this.loading;
+    this.loading = fetch(this.sec.dataset.src).then(function (r) {
+      if (!r.ok) throw new Error(r.status); return r.text();
+    }).then(function (text) {
+      v.box.innerHTML = text;
+      v.svg = v.box.querySelector("svg");
+      v.svg.removeAttribute("width"); v.svg.removeAttribute("height");
+      v.svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      var b = v.svg.viewBox.baseVal; v.full = [b.x, b.y, b.width, b.height]; v.set(v.full.slice());
+      v.wire();
+      return fetch(v.sec.dataset.index).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    }).then(function (idx) {
+      var sel = v.sec.querySelector("select");
+      (idx && idx.anchors || []).forEach(function (a) {
+        v.anchors[a.id] = a;
+        var o = document.createElement("option"); o.value = a.id; o.textContent = a.label; sel.appendChild(o);
+      });
+    }).catch(function () {
+      // No whole-state figure: fall back to the printed pages.
+      v.sec.querySelector(".sdl-mode").style.display = "none";
+      setMode(v.sec, "pages", false);
+    });
+    return this.loading;
+  };
+  Viewer.prototype.set = function (vb) {
+    var f = this.full, minW = f[2] / 40, maxW = f[2] * 1.5;
+    var r = vb[3] / vb[2], w = Math.min(Math.max(vb[2], minW), maxW), h = w * r;
+    var cx = vb[0] + vb[2] / 2, cy = vb[1] + vb[3] / 2;
+    this.vb = [cx - w / 2, cy - h / 2, w, h];
+    this.svg.setAttribute("viewBox", this.vb.join(" "));
+  };
+  Viewer.prototype.fitBox = function (x, y, w, h) {
+    var bw = this.box.clientWidth || 1, bh = this.box.clientHeight || 1, a = bh / bw;
+    if (h / w > a) { var nw = h / a; x -= (nw - w) / 2; w = nw; } else { var nh = w * a; y -= (nh - h) / 2; h = nh; }
+    this.set([x, y, w, h]);
+  };
+  Viewer.prototype.fit = function () { var f = this.full; this.fitBox(f[0], f[1], f[2], f[3]); };
+  // Open at a readable scale at the start of the figure (the state symbol
+  // and the first columns), or fit it whole when that is readable already.
+  Viewer.prototype.home = function () {
+    var f = this.full, bw = this.box.clientWidth || 1, bh = this.box.clientHeight || 1;
+    var readable = 1.3; // layout units per pixel: 12-unit text at about 9 px
+    if (Math.max(f[2] / bw, f[3] / bh) <= readable) { this.fit(); return; }
+    this.set([f[0], f[1], bw * readable, bh * readable]);
+  };
+  // Keep the centre and scale when the viewer changes size.
+  Viewer.prototype.resized = function () {
+    var vb = this.vb, bw = this.box.clientWidth || 1, bh = this.box.clientHeight || 1;
+    var s = this.scale(), w = bw * s, h = bh * s;
+    this.set([vb[0] + vb[2] / 2 - w / 2, vb[1] + vb[3] / 2 - h / 2, w, h]);
+  };
+  Viewer.prototype.scale = function () {
+    return Math.max(this.vb[2] / (this.box.clientWidth || 1), this.vb[3] / (this.box.clientHeight || 1));
+  };
+  Viewer.prototype.zoom = function (k, cx, cy) {
+    var vb = this.vb, s = this.scale(), r = this.box.getBoundingClientRect();
+    // Zoom about a point given in client coordinates (default: the centre).
+    var px = cx === undefined ? vb[0] + vb[2] / 2 : vb[0] + vb[2] / 2 + (cx - r.left - r.width / 2) * s;
+    var py = cy === undefined ? vb[1] + vb[3] / 2 : vb[1] + vb[3] / 2 + (cy - r.top - r.height / 2) * s;
+    var w = vb[2] / k, h = vb[3] / k;
+    this.set([px - (px - vb[0]) / k, py - (py - vb[1]) / k, w, h]);
+  };
+  Viewer.prototype.goto = function (id) {
+    var a = this.anchors[id]; if (!a) { this.home(); return; }
+    // The event's head at the readable scale, centred near the top.
+    var bw = this.box.clientWidth || 1, bh = this.box.clientHeight || 1, s = 1.3;
+    this.set([a.x + a.w / 2 - bw * s / 2, a.y - 140, bw * s, bh * s]);
+  };
+  Viewer.prototype.wire = function () {
+    var v = this, box = this.box, pts = {}, moved = 0, last = null;
+    function dist() { var k = Object.keys(pts); if (k.length < 2) return 0;
+      var a = pts[k[0]], b = pts[k[1]]; return Math.hypot(a.x - b.x, a.y - b.y); }
+    function mid() { var k = Object.keys(pts), x = 0, y = 0; k.forEach(function (i) { x += pts[i].x; y += pts[i].y; });
+      return { x: x / k.length, y: y / k.length }; }
+    box.addEventListener("pointerdown", function (e) {
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY }; moved = 0; last = { m: mid(), d: dist() };
+      box.setPointerCapture(e.pointerId); box.classList.add("dragging");
+    });
+    box.addEventListener("pointermove", function (e) {
+      if (!pts[e.pointerId]) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var m = mid(), d = dist(), s = v.scale(), vb = v.vb;
+      moved += Math.abs(m.x - last.m.x) + Math.abs(m.y - last.m.y);
+      v.set([vb[0] - (m.x - last.m.x) * s, vb[1] - (m.y - last.m.y) * s, vb[2], vb[3]]);
+      if (d && last.d) v.zoom(d / last.d, m.x, m.y);
+      last = { m: m, d: d };
+    });
+    function up(e) { delete pts[e.pointerId]; last = { m: mid(), d: dist() };
+      if (!Object.keys(pts).length) box.classList.remove("dragging"); }
+    box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
+    // A drag that ends on a link is a drag, not a click.
+    box.addEventListener("click", function (e) { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+    box.addEventListener("wheel", function (e) {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault(); v.zoom(Math.exp(-e.deltaY * 0.0025), e.clientX, e.clientY);
+    }, { passive: false });
+    box.addEventListener("dblclick", function (e) { v.zoom(2, e.clientX, e.clientY); });
+    box.addEventListener("keydown", function (e) {
+      var s = v.scale() * 60, vb = v.vb;
+      if (e.key === "+" || e.key === "=") v.zoom(1.4);
+      else if (e.key === "-") v.zoom(1 / 1.4);
+      else if (e.key === "0") v.fit();
+      else if (e.key === "ArrowLeft") v.set([vb[0] - s, vb[1], vb[2], vb[3]]);
+      else if (e.key === "ArrowRight") v.set([vb[0] + s, vb[1], vb[2], vb[3]]);
+      else if (e.key === "ArrowUp") v.set([vb[0], vb[1] - s, vb[2], vb[3]]);
+      else if (e.key === "ArrowDown") v.set([vb[0], vb[1] + s, vb[2], vb[3]]);
+      else return;
+      e.preventDefault();
+    });
+    v.home();
+  };
+
+  var viewers = {};
+  function viewer(sec) { return viewers[sec.id] || (viewers[sec.id] = new Viewer(sec)); }
+  function setMode(sec, mode, remember) {
+    sec.dataset.mode = mode;
+    sec.querySelectorAll(".sdl-mode button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.mode === mode)); });
+    if (remember) saveMode(mode);
+    if (mode !== "whole") return;
+    // Load a figure only once it is near the screen.
+    if (io && !viewer(sec).loading) io.observe(sec.querySelector(".sdl-whole"));
+    else viewer(sec).load();
+  }
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      viewer(en.target.parentNode).load();
+    });
+  }, { rootMargin: "600px 0px" }) : null;
+
+  var sets = document.querySelectorAll("section.sdl-set");
+  var mode = savedMode();
+  sets.forEach(function (sec) {
+    sec.dataset.mode = mode;
+    setMode(sec, mode, false);
+    sec.querySelectorAll(".sdl-mode button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        sets.forEach(function (s) { setMode(s, b.dataset.mode, true); }); });
+    });
+    sec.querySelector(".sdl-zoom").addEventListener("click", function (e) {
+      var z = e.target.dataset && e.target.dataset.zoom, v = viewer(sec); if (!z || !v.svg) return;
+      if (z === "in") v.zoom(1.5); else if (z === "out") v.zoom(1 / 1.5); else v.fit();
+    });
+    sec.querySelector("select").addEventListener("change", function (e) {
+      if (e.target.value) viewer(sec).goto(e.target.value); else viewer(sec).home();
+    });
+  });
+  if ("ResizeObserver" in window) {
+    var ro = new ResizeObserver(function (es) { es.forEach(function (en) {
+      var v = viewers[en.target.parentNode.id]; if (v && v.svg && v.vb) v.resized(); }); });
+    sets.forEach(function (sec) { ro.observe(sec.querySelector(".sdl-whole")); });
+  }
+
+  // #sdl-<fig>[-ev-<event>|-sub-<name>]: links inside the figures and from elsewhere.
+  function route() {
+    var m = /^#sdl-(figc[^-]+)(?:-((?:ev|sub)-.+))?$/.exec(decodeURIComponent(location.hash));
+    if (!m) return;
+    var sec = document.getElementById("sdl-" + m[1]); if (!sec) return;
+    setMode(sec, "whole", false);
+    viewer(sec).load().then(function () {
+      var v = viewer(sec); if (!v.svg) return;
+      sec.scrollIntoView({ block: "start" });
+      if (m[2]) v.goto(m[1] + "-" + m[2]); else v.home();
+    });
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
 """
 
 
@@ -118,6 +328,64 @@ def image_size(src: str) -> tuple[int, int] | None:
     return None
 
 
+WHOLE = "media/ax.25.2.3-draft/whole"
+SDL_PAGE = re.compile(r'<figure class="sdl"[^>]*>.*?</figure>', re.S)
+PAGE_SRC = re.compile(r'src="[^"]*/(figc\d+[a-z]?\.(?:\d+|s))[a-z]*\.svg"')
+
+
+def whole_exists(fig: str) -> bool:
+    return (DOC.parent / WHOLE / f"{fig}.svg").is_file()
+
+
+def group_sdl(body: str) -> str:
+    """Wrap each SDL figure's printed pages in a section with a whole-state
+    viewer (pan and zoom), shown by default on screen. Print, and figures
+    without a whole-state file, keep the printed pages."""
+    out, pos, run = [], 0, []
+
+    def flush():
+        if not run:
+            return
+        fig = run[0][0]
+        pages = "".join(h for _, h in run)
+        if not whole_exists(fig):
+            out.append(pages)
+        else:
+            cap = re.search(r"<figcaption>(.*?)</figcaption>", run[0][1], re.S).group(1)
+            label = "C" + fig[4:]
+            rest = re.sub(r"^Figure C[0-9a-z.]+\s*", "", cap)
+            cap = f"Figure {label} {rest}".replace(" (Continued)", "")
+            out.append(
+                f'<section class="sdl-set" id="sdl-{fig}" data-fig="{fig}" '
+                f'data-src="{WHOLE}/{fig}.svg" data-index="{WHOLE}/{fig}.json">'
+                '<div class="sdl-bar">'
+                '<span class="sdl-mode"><button type="button" data-mode="whole" aria-pressed="true">Whole state</button>'
+                f'<button type="button" data-mode="pages" aria-pressed="false">Printed pages ({len(run)})</button></span>'
+                '<span class="sdl-zoom"><button type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>'
+                '<button type="button" data-zoom="in" aria-label="Zoom in">+</button>'
+                '<button type="button" data-zoom="fit">Fit</button>'
+                '<select aria-label="Go to event"><option value="">Go to&hellip;</option></select></span>'
+                '<span class="sdl-hint">Drag to move. Ctrl+scroll or pinch to zoom.</span></div>'
+                '<div class="sdl-whole" tabindex="0"></div>'
+                f'<p class="sdl-cap">{cap}</p>'
+                f'<div class="sdl-pages">{pages}</div></section>')
+        run.clear()
+
+    for m in SDL_PAGE.finditer(body):
+        between = body[pos:m.start()]
+        fm = PAGE_SRC.search(m.group(0))
+        fig = fm.group(1) if fm else None
+        if run and (between.strip() or fig != run[0][0]):
+            flush()
+        if not run:
+            out.append(between)
+        run.append((fig, m.group(0) + "\n"))
+        pos = m.end()
+    flush()
+    out.append(body[pos:])
+    return "".join(out)
+
+
 def shape(body: str) -> str:
     """Wrap figures, make wide tables scroll, point .md links at GitHub."""
     def fig(m):
@@ -134,6 +402,7 @@ def shape(body: str) -> str:
                 f'{img}<figcaption>{cap}</figcaption></figure>')
 
     body = FIGURE.sub(fig, body)
+    body = group_sdl(body)
     body = re.sub(r"<table>", '<div class="scroll"><table>', body)
     body = re.sub(r"</table>", "</table></div>", body)
     body = re.sub(r'href="([^":#]+\.md)(#[^"]*)?"',
@@ -157,6 +426,7 @@ def page(body: str, title: str) -> str:
 <main>
 {body}
 </main>
+<script>{JS}</script>
 </body>
 </html>
 """
@@ -196,6 +466,15 @@ def main() -> int:
     title = "AX.25 Link Access Protocol v2.3 (draft)"
     index = out / "index.html"
     index.write_text(page(body, title), encoding="utf-8")
+
+    # The whole-state figures the viewer loads.
+    whole = DOC.parent / WHOLE
+    if whole.is_dir():
+        for f in sorted(whole.glob("figc*.*")):
+            if f.suffix in (".svg", ".json"):
+                d = out / WHOLE / f.name
+                d.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(f, d)
 
     # The images the page uses, at the same relative paths.
     for src in sorted(set(re.findall(r'<img\s+src="([^":]+)"', body))):

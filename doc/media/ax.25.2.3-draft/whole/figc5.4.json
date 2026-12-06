@@ -1,0 +1,10 @@
+{
+  "figure": "figc5.4",
+  "title": "Management Data Link Subroutines",
+  "viewBox": [-24, -20, 1218, 974.34],
+  "anchors": [
+    {"id": "figc5.4-sub-Initiate_OF_Negotiation", "label": "Initiate OF Negotiation", "x": 18, "y": 70, "w": 130, "h": 56},
+    {"id": "figc5.4-sub-OF_Negotiation_Response", "label": "OF Negotiation Response", "x": 208, "y": 70, "w": 130, "h": 61.22},
+    {"id": "figc5.4-sub-Complete_OF_Negotiation", "label": "Complete OF Negotiation", "x": 710, "y": 70, "w": 130, "h": 56}
+  ]
+}

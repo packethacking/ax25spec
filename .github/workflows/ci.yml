@@ -192,7 +192,8 @@ jobs:
       - name: regenerate pages and the draft's figure entries
         run: |
           dotnet run --project .ax25sdl-tooling/codegen/src/Packet.Sdl.Render --configuration Release -- \
-            --spec-sdl spec-sdl -o doc/media/ax.25.2.3-draft --doc doc/ax.25.2.3-draft.md
+            --spec-sdl spec-sdl -o doc/media/ax.25.2.3-draft --doc doc/ax.25.2.3-draft.md \
+            --whole doc/media/ax.25.2.3-draft/whole
       - name: assert no diff
         run: |
           changes="$(git status --porcelain -- doc/media/ax.25.2.3-draft doc/ax.25.2.3-draft.md)"

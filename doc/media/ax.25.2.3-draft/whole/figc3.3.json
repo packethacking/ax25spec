@@ -1,0 +1,17 @@
+{
+  "figure": "figc3.3",
+  "title": "Link Multiplexer Seized State",
+  "viewBox": [-24, -2, 1824, 372],
+  "anchors": [
+    {"id": "figc3.3-ev-LM_EXPEDITED_DATA_request", "label": "LM-EXPEDITED-DATA.Request", "x": 13, "y": 130, "w": 130, "h": 56},
+    {"id": "figc3.3-ev-LM_DATA_request", "label": "LM-DATA.Request", "x": 193, "y": 130, "w": 130, "h": 56},
+    {"id": "figc3.3-ev-LM_SEIZE_request", "label": "LM-SIEZE.Request", "x": 373, "y": 130, "w": 130, "h": 56},
+    {"id": "figc3.3-ev-LM_RELEASE_request", "label": "LM-RELEASE.Request", "x": 553, "y": 130, "w": 130, "h": 56},
+    {"id": "figc3.3-ev-current_queue_empty", "label": "Current Queue Empty", "x": 733, "y": 130, "w": 130, "h": 56},
+    {"id": "figc3.3-ev-all_other_primitives__from_upper_layer", "label": "All Other Primitives", "x": 913, "y": 130, "w": 130, "h": 56},
+    {"id": "figc3.3-ev-PH_SEIZE_confirm", "label": "PH-SIEZE.Confirm", "x": 1093, "y": 130, "w": 130, "h": 56},
+    {"id": "figc3.3-ev-PH_DATA_indication", "label": "PH-DATA.Indication", "x": 1273, "y": 130, "w": 130, "h": 56},
+    {"id": "figc3.3-ev-PH_BUSY_indication", "label": "PH-BUSY.Indication", "x": 1453, "y": 130, "w": 130, "h": 56},
+    {"id": "figc3.3-ev-PH_QUIET_indication", "label": "PH-Quiet Indication", "x": 1633, "y": 130, "w": 130, "h": 56}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "figure": "figc5.5",
+  "title": "Management Data Link Subroutines",
+  "viewBox": [-24, -20, 906, 665.56],
+  "anchors": [
+    {"id": "figc5.5-sub-Initiate_N1_Notification", "label": "Initiate N1 Notification", "x": 18, "y": 70, "w": 130, "h": 56},
+    {"id": "figc5.5-sub-N1_Notification_Response", "label": "N1 Notification Response", "x": 208, "y": 70, "w": 130, "h": 61.22},
+    {"id": "figc5.5-sub-Complete_N1_Notification", "label": "Complete N1 Notification", "x": 554, "y": 70, "w": 130, "h": 56}
+  ]
+}

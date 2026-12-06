@@ -1,0 +1,12 @@
+{
+  "figure": "figc5.2",
+  "title": "Management Data Link Negotiating State",
+  "viewBox": [-24, -2, 1404, 1139.01],
+  "anchors": [
+    {"id": "figc5.2-ev-save_MDL_NEGOTIATE_request", "label": "MDL-NEGOTIATE.Request", "x": 13, "y": 130, "w": 130, "h": 61.22},
+    {"id": "figc5.2-ev-TM201_expiry", "label": "TM 201 Expiry", "x": 198, "y": 130, "w": 130, "h": 56},
+    {"id": "figc5.2-ev-save_XID_command_received", "label": "XID Command", "x": 539, "y": 130, "w": 130, "h": 56},
+    {"id": "figc5.2-ev-XID_response_received", "label": "XID Response", "x": 724, "y": 130, "w": 130, "h": 56},
+    {"id": "figc5.2-ev-FRMR_response_received", "label": "FRMR Response", "x": 1070, "y": 130, "w": 130, "h": 56}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "figure": "figc5.1",
+  "title": "Management Data Link Ready State",
+  "viewBox": [-24, -2, 758.6, 1139.01],
+  "anchors": [
+    {"id": "figc5.1-ev-MDL_NEGOTIATE_request", "label": "MDL-NEGOTIATE.Request", "x": 13, "y": 130, "w": 130, "h": 61.22},
+    {"id": "figc5.1-ev-XID_command_received", "label": "XID Command", "x": 198, "y": 130, "w": 130, "h": 56},
+    {"id": "figc5.1-ev-XID_response_received", "label": "XID Response", "x": 539, "y": 130, "w": 130, "h": 56}
+  ]
+}

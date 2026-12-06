@@ -1,0 +1,10 @@
+{
+  "figure": "figc6.2",
+  "title": "Reassembler Ready State",
+  "viewBox": [-24, -2, 1208, 693.13],
+  "anchors": [
+    {"id": "figc6.2-ev-DL_DATA_indication", "label": "DL-DATA.Indication", "x": 18, "y": 130, "w": 130, "h": 56},
+    {"id": "figc6.2-ev-DL_UNIT_DATA_indication", "label": "DL-UNIT-DATA.Indication", "x": 520, "y": 130, "w": 130, "h": 56},
+    {"id": "figc6.2-ev-all_other_dl_primitives__from_lower_layer", "label": "All Other DL Primitives", "x": 1017, "y": 130, "w": 130, "h": 56}
+  ]
+}

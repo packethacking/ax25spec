@@ -1,0 +1,21 @@
+{
+  "figure": "figc4.1",
+  "title": "Data Link Disconnected State",
+  "viewBox": [-24, -2, 3000, 1047.79],
+  "anchors": [
+    {"id": "figc4.1-ev-DL_DISCONNECT_request", "label": "DL-DISCONNECT.Request", "x": 13, "y": 130, "w": 130, "h": 61.22},
+    {"id": "figc4.1-ev-DL_UNIT_DATA_request", "label": "DL-UNIT-DATA.Request", "x": 193, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.1-ev-DL_CONNECT_request", "label": "DL-CONNECT.Request", "x": 373, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.1-ev-all_other_primitives__from_upper_layer", "label": "All Other Primitives", "x": 553, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.1-ev-all_other_commands", "label": "All Other Commands", "x": 733, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.1-ev-all_other_primitives__from_lower_layer", "label": "All Other Primitives", "x": 913, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.1-ev-control_field_error", "label": "Control Field Error", "x": 1093, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.1-ev-info_not_permitted_in_frame", "label": "Info Not Permitted In Frame", "x": 1273, "y": 130, "w": 130, "h": 61.22},
+    {"id": "figc4.1-ev-u_or_s_frame_length_error", "label": "U or S Frame Length Error", "x": 1453, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.1-ev-UA_received", "label": "UA", "x": 1633, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.1-ev-UI_received", "label": "UI", "x": 1818, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.1-ev-DISC_received", "label": "DISC", "x": 2141, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.1-ev-SABM_received", "label": "SABM", "x": 2326, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.1-ev-SABME_received", "label": "SABME", "x": 2648, "y": 130, "w": 130, "h": 56}
+  ]
+}

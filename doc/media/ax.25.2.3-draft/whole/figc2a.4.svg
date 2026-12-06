@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1436" height="858" viewBox="-24 -2 1436 858" font-family="Helvetica, Arial, sans-serif" data-figure="figc2a.4">
+<defs><marker id="figc2a.4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/></marker></defs>
+<rect x="-24" y="-2" width="1436" height="858" fill="#FFFFFF"/>
+<path d="M 78 186 L 78 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 78 277.22 L 78 307.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<g id="figc2a.4-ev-PH_EXPEDITED_DATA_request">
+<g transform="translate(13 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
+  </g>
+</g>
+<text x="80" y="152.53" font-size="12" text-anchor="middle">PH-EXPEDITED-</text>
+<text x="80" y="167.6" font-size="12" text-anchor="middle">DATA.Request</text>
+</g>
+<g transform="translate(13 216) scale(3.59 3.04) translate(-29.09 -2.47)" style="stroke-width:0.28"><g>
+    <g transform="matrix(-1,0,0,1,73.847429,-6.7661445)">
+      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l 2.992717,10.2142755 -3.122834,9.954039 H 8.5877986 Z" />
+    </g>
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 60.640436,2.5373039 V 22.575502" />
+  </g>
+</g>
+<text x="80" y="233.6" font-size="12" text-anchor="middle">Add Frame</text>
+<text x="80" y="248.67" font-size="12" text-anchor="middle">to Priority</text>
+<text x="80" y="263.74" font-size="12" text-anchor="middle">Queue</text>
+<a href="#sdl-figc2a.4"><title>Simplex Physical Transmitter Start State</title>
+<g transform="translate(22 307.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="80" y="325.74" font-size="12" text-anchor="middle">3 Transmitter</text>
+<text x="80" y="340.82" font-size="12" text-anchor="middle">Start</text>
+</a>
+<path d="M 258 186 L 258 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 258 277.22 L 258 307.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<g id="figc2a.4-ev-all_other_primitives__from_upper_layer">
+<g transform="translate(193 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
+  </g>
+</g>
+<text x="260" y="152.53" font-size="12" text-anchor="middle">All Other</text>
+<text x="260" y="167.6" font-size="12" text-anchor="middle">Primitives</text>
+</g>
+<g transform="translate(193 216) scale(3.59 3.04) translate(-29.09 -2.47)" style="stroke-width:0.28"><g>
+    <g transform="matrix(-1,0,0,1,73.847429,-6.7661445)">
+      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l 2.992717,10.2142755 -3.122834,9.954039 H 8.5877986 Z" />
+    </g>
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 60.640436,2.5373039 V 22.575502" />
+  </g>
+</g>
+<text x="260" y="233.6" font-size="12" text-anchor="middle">Add to</text>
+<text x="260" y="248.67" font-size="12" text-anchor="middle">Normal</text>
+<text x="260" y="263.74" font-size="12" text-anchor="middle">Queue</text>
+<a href="#sdl-figc2a.4"><title>Simplex Physical Transmitter Start State</title>
+<g transform="translate(202 307.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="260" y="325.74" font-size="12" text-anchor="middle">3 Transmitter</text>
+<text x="260" y="340.82" font-size="12" text-anchor="middle">Start</text>
+</a>
+<path d="M 438 186 L 438 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 438 272 L 438 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<g id="figc2a.4-ev-T100_expiry">
+<g transform="translate(373 130) scale(3.92 2.78) translate(-3.32 -2.47)" style="stroke-width:0.26"><g>
+    <g transform="translate(-5.2697856,-6.7661445)">
+      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l -3.252955,10.4094525 3.122838,9.758862 H 8.5877986 Z" />
+    </g>
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 7.9372074,2.5373039 V 22.575502" />
+  </g>
+</g>
+<text x="440" y="160.06" font-size="12" text-anchor="middle">T100 Expiry</text>
+</g>
+<g transform="translate(373 216) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="440" y="246.06" font-size="12" text-anchor="middle">Clear Repeater Up</text>
+<a href="#sdl-figc2a.4"><title>Simplex Physical Transmitter Start State</title>
+<g transform="translate(382 302) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="440" y="320.53" font-size="12" text-anchor="middle">3 Transmitter</text>
+<text x="440" y="335.6" font-size="12" text-anchor="middle">Start</text>
+</a>
+<path d="M 623 186 L 623 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 623 300 L 623 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<text x="628" y="313" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 693 258 L 784 258 L 784 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<text x="699" y="253" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 784 386 L 784 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 623 386 L 623 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<g id="figc2a.4-ev-T103_expiry">
+<g transform="translate(558 130) scale(3.92 2.78) translate(-3.32 -2.47)" style="stroke-width:0.26"><g>
+    <g transform="translate(-5.2697856,-6.7661445)">
+      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l -3.252955,10.4094525 3.122838,9.758862 H 8.5877986 Z" />
+    </g>
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 7.9372074,2.5373039 V 22.575502" />
+  </g>
+</g>
+<text x="625" y="160.06" font-size="12" text-anchor="middle">T103 Expiry</text>
+</g>
+<g transform="translate(553 216) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
+  </g>
+</g>
+<text x="625" y="260.06" font-size="12" text-anchor="middle">Repeater Up?</text>
+<g transform="translate(719 330) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="786" y="360.06" font-size="12" text-anchor="middle">Start T105</text>
+<a href="#sdl-figc2a.4"><title>Simplex Physical Transmitter Start State</title>
+<g transform="translate(728 416) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="786" y="434.53" font-size="12" text-anchor="middle">3 Transmitter</text>
+<text x="786" y="449.6" font-size="12" text-anchor="middle">Start</text>
+</a>
+<g transform="translate(558 330) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="625" y="360.06" font-size="12" text-anchor="middle">Start T104</text>
+<a href="#sdl-figc2a.4"><title>Simplex Physical Transmitter Start State</title>
+<g transform="translate(567 416) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="625" y="434.53" font-size="12" text-anchor="middle">3 Transmitter</text>
+<text x="625" y="449.6" font-size="12" text-anchor="middle">Start</text>
+</a>
+<path d="M 964 186 L 964 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 964 272 L 964 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<g id="figc2a.4-ev-T104_expiry">
+<g transform="translate(899 130) scale(3.92 2.78) translate(-3.32 -2.47)" style="stroke-width:0.26"><g>
+    <g transform="translate(-5.2697856,-6.7661445)">
+      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l -3.252955,10.4094525 3.122838,9.758862 H 8.5877986 Z" />
+    </g>
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 7.9372074,2.5373039 V 22.575502" />
+  </g>
+</g>
+<text x="966" y="160.06" font-size="12" text-anchor="middle">T104 Expiry</text>
+</g>
+<g transform="translate(899 216) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="966" y="238.53" font-size="12" text-anchor="middle">Set Repeater Up</text>
+<text x="966" y="253.6" font-size="12" text-anchor="middle">Start T105</text>
+<a href="#sdl-figc2a.4"><title>Simplex Physical Transmitter Start State</title>
+<g transform="translate(908 302) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="966" y="320.53" font-size="12" text-anchor="middle">3 Transmitter</text>
+<text x="966" y="335.6" font-size="12" text-anchor="middle">Start</text>
+</a>
+<path d="M 1149 186 L 1149 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 1149 272 L 1149 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 1149 386 L 1149 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<text x="1154" y="399" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 1219 344 L 1310 344 L 1310 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<text x="1225" y="339" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 1310 472 L 1310 502" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 1149 472 L 1149 502" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 1149 586 L 1149 616" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<text x="1154" y="599" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 1149 758 L 1149 788" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 1149 672 L 1149 702" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 1219 544 L 1232 544 L 1232 688 L 1149 688 L 1149 702" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<text x="1225" y="539" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<g id="figc2a.4-ev-T105_expiry">
+<g transform="translate(1084 130) scale(3.92 2.78) translate(-3.32 -2.47)" style="stroke-width:0.26"><g>
+    <g transform="translate(-5.2697856,-6.7661445)">
+      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l -3.252955,10.4094525 3.122838,9.758862 H 8.5877986 Z" />
+    </g>
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 7.9372074,2.5373039 V 22.575502" />
+  </g>
+</g>
+<text x="1151" y="160.06" font-size="12" text-anchor="middle">T105 Expiry</text>
+</g>
+<g transform="translate(1084 216) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="1151" y="246.06" font-size="12" text-anchor="middle">Start T106</text>
+<g transform="translate(1079 302) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
+  </g>
+</g>
+<text x="1151" y="346.06" font-size="12" text-anchor="middle">Digipeating?</text>
+<g transform="translate(1245 416) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="1312" y="438.53" font-size="12" text-anchor="middle">Resume Processing</text>
+<text x="1312" y="453.6" font-size="12" text-anchor="middle">Priority Queue</text>
+<a href="#sdl-figc2a.6"><title>Simplex Physical Digipeating State</title>
+<g transform="translate(1254 502) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="1312" y="528.06" font-size="12" text-anchor="middle">5 Digipeating</text>
+</a>
+<g transform="translate(1084 416) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="1151" y="446.06" font-size="12" text-anchor="middle">Start T107</text>
+<g transform="translate(1079 502) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
+  </g>
+</g>
+<text x="1151" y="546.06" font-size="12" text-anchor="middle">Interrupted?</text>
+<g transform="translate(1084 702) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="1151" y="724.53" font-size="12" text-anchor="middle">Resume Processing</text>
+<text x="1151" y="739.6" font-size="12" text-anchor="middle">Normal Queue</text>
+<a href="#sdl-figc2a.5"><title>Simplex Physical Transmitting State</title>
+<g transform="translate(1093 788) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="1151" y="806.53" font-size="12" text-anchor="middle">4</text>
+<text x="1151" y="821.6" font-size="12" text-anchor="middle">Transmitting</text>
+</a>
+<g transform="translate(1084 616) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
+  </g>
+</g>
+<text x="1151" y="638.53" font-size="12" text-anchor="middle">PH_SIEZE</text>
+<text x="1151" y="653.6" font-size="12" text-anchor="middle">Confirm</text>
+<g transform="translate(13 24) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="80" y="42.53" font-size="12" text-anchor="middle">3 Transmitter</text>
+<text x="80" y="57.6" font-size="12" text-anchor="middle">Start</text>
+<path d="M 78 72 L 78 102" fill="none" stroke="#000000" stroke-width="1"/>
+<path d="M 78 102 L 78 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 258 102 L 258 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 438 102 L 438 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 623 102 L 623 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 964 102 L 964 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 1149 102 L 1149 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc2a.4-arrow)"/>
+<path d="M 78 102 L 1149 102" fill="none" stroke="#000000" stroke-width="1"/>
+<text x="694" y="58.5" font-size="30" text-anchor="middle">Simplex Physical Transmitter Start State</text>
+</svg>

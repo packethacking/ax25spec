@@ -1,0 +1,14 @@
+{
+  "figure": "figc2a.3",
+  "title": "Simplex Physical Transmitter Suppression State",
+  "viewBox": [-24, -2, 1426, 805.22],
+  "anchors": [
+    {"id": "figc2a.3-ev-PH_EXPEDITED_DATA_request", "label": "PH-EXPEDITED-DATA.Request", "x": 13, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.3-ev-all_other_primitives__from_upper_layer", "label": "All Other Primitives", "x": 193, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.3-ev-T100_expiry", "label": "T100 Expiry", "x": 373, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.3-ev-T101_expiry", "label": "T101 Expiry", "x": 558, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.3-ev-T102_expiry", "label": "T102 Expiry", "x": 719, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.3-ev-HW_AOS_indication", "label": "HW-AOS Indication", "x": 1055, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.3-ev-all_other_primitives__from_lower_layer", "label": "All Other Primitives", "x": 1235, "y": 130, "w": 130, "h": 56}
+  ]
+}

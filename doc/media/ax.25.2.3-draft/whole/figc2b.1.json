@@ -1,0 +1,9 @@
+{
+  "figure": "figc2b.1",
+  "title": "Duplex Physical Receiver Ready State",
+  "viewBox": [-24, -2, 825.8, 458],
+  "anchors": [
+    {"id": "figc2b.1-ev-HW_AOS_indication", "label": "HW-AOS Indication", "x": 13, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2b.1-ev-all_other_primitives__from_lower_layer", "label": "All Other Primitives", "x": 193, "y": 130, "w": 130, "h": 56}
+  ]
+}

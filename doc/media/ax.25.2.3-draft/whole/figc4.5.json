@@ -1,0 +1,33 @@
+{
+  "figure": "figc4.5",
+  "title": "Data Link Timer Recovery State",
+  "viewBox": [-24, -2, 9098, 2597.53],
+  "anchors": [
+    {"id": "figc4.5-ev-DL_DISCONNECT_request", "label": "DL-DISCONNECT.Request", "x": 13, "y": 130, "w": 130, "h": 61.22},
+    {"id": "figc4.5-ev-DL_DATA_request", "label": "DL-DATA.Request", "x": 193, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-I_frame_pops_off_queue", "label": "I Frame Pops Off I Frame Queue", "x": 378, "y": 130, "w": 130, "h": 61.22},
+    {"id": "figc4.5-ev-DL_UNIT_DATA_request", "label": "DL-UNIT-DATA.Request", "x": 719, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-DL_FLOW_OFF_request", "label": "DL-FLOW-OFF.Request", "x": 904, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-DL_FLOW_ON_request", "label": "DL-FLOW-ON.Request", "x": 1232, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-DL_CONNECT_request", "label": "DL-CONNECT.Request", "x": 1555, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-control_field_error", "label": "Control Field Error", "x": 1711, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-info_not_permitted_in_frame", "label": "Info Not Permitted In Frame", "x": 1867, "y": 130, "w": 130, "h": 61.22},
+    {"id": "figc4.5-ev-u_or_s_frame_length_error", "label": "U or S Frame Length Error", "x": 2023, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-UA_received", "label": "UA", "x": 2203, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-DM_received", "label": "DM", "x": 2383, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-SABM_received", "label": "SABM", "x": 2568, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-SABME_received", "label": "SABME", "x": 2729, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-FRMR_received", "label": "FRMR", "x": 2909, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-UI_received", "label": "UI", "x": 3094, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-DISC_received", "label": "DISC", "x": 3417, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-RR_received", "label": "RR", "x": 3602, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-RNR_received", "label": "RNR", "x": 3763, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-LM_SEIZE_confirm", "label": "LM-SEIZE.Confirm", "x": 4426, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-T1_expiry", "label": "Timer T1 Expiry", "x": 4616, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-I_received", "label": "I Frame", "x": 5274, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-REJ_received", "label": "REJ", "x": 7004, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-SREJ_received", "label": "SREJ", "x": 7934, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-all_other_primitives__from_lower_layer", "label": "All Other Primitives", "x": 8727, "y": 130, "w": 130, "h": 56},
+    {"id": "figc4.5-ev-all_other_primitives__from_upper_layer", "label": "All Other Primitives", "x": 8907, "y": 130, "w": 130, "h": 56}
+  ]
+}

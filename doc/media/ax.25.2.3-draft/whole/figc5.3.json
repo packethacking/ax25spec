@@ -1,0 +1,10 @@
+{
+  "figure": "figc5.3",
+  "title": "Management Data Link Subroutines",
+  "viewBox": [-24, -20, 906, 688.98],
+  "anchors": [
+    {"id": "figc5.3-sub-Initiate_COP_Negotiation", "label": "Initiate COP Negotiation", "x": 18, "y": 70, "w": 130, "h": 56},
+    {"id": "figc5.3-sub-COP_Negotiation_Response", "label": "COP Negotiation Response", "x": 208, "y": 70, "w": 130, "h": 61.22},
+    {"id": "figc5.3-sub-Complete_COP_Negotiation", "label": "Complete COP Negotiation", "x": 554, "y": 70, "w": 130, "h": 56}
+  ]
+}

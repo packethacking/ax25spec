@@ -1,0 +1,9 @@
+{
+  "figure": "figc2a.s",
+  "title": "Simplex Physical Subroutines",
+  "viewBox": [-24, -20, 518.4, 556.43],
+  "anchors": [
+    {"id": "figc2a.s-sub-Start_Transmitter", "label": "Start Transmitter", "x": 13, "y": 70, "w": 130, "h": 56},
+    {"id": "figc2a.s-sub-Acquisition", "label": "Acquisition", "x": 193, "y": 70, "w": 130, "h": 56}
+  ]
+}

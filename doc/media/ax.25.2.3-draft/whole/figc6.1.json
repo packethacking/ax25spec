@@ -1,0 +1,10 @@
+{
+  "figure": "figc6.1",
+  "title": "Segmenter Ready State",
+  "viewBox": [-24, -2, 1208, 848.58],
+  "anchors": [
+    {"id": "figc6.1-ev-DL_DATA_request", "label": "DL-DATA.Request", "x": 18, "y": 130, "w": 130, "h": 56},
+    {"id": "figc6.1-ev-DL_UNIT_DATA_request", "label": "DL-UNIT-DATA.Request", "x": 520, "y": 130, "w": 130, "h": 56},
+    {"id": "figc6.1-ev-all_other_dl_primitives__from_upper_layer", "label": "All Other DL Primitives", "x": 1017, "y": 130, "w": 130, "h": 56}
+  ]
+}

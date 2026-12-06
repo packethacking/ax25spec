@@ -1,0 +1,15 @@
+{
+  "figure": "figc2a.1",
+  "title": "Simplex Physical Ready State",
+  "viewBox": [-24, -2, 1464, 549.22],
+  "anchors": [
+    {"id": "figc2a.1-ev-PH_EXPEDITED_DATA_request", "label": "PH-EXPEDITED-DATA.Request", "x": 13, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.1-ev-PH_SEIZE_request", "label": "PH-SIEZE.Request", "x": 193, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.1-ev-PH_RELEASE_request", "label": "PH-RELEASE.Request", "x": 373, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.1-ev-PH_DATA_request", "label": "PH-DATA.Request", "x": 553, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.1-ev-all_other_primitives__from_upper_layer", "label": "All Other Primitives", "x": 733, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.1-ev-T102_expiry", "label": "T102 Expiry", "x": 913, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.1-ev-HW_AOS_indication", "label": "HW-AOS Indication", "x": 1093, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.1-ev-all_other_primitives__from_lower_layer", "label": "All Other Primitives", "x": 1273, "y": 130, "w": 130, "h": 56}
+  ]
+}

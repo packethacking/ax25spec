@@ -1,0 +1,10 @@
+{
+  "figure": "figc2a.7",
+  "title": "Simplex Physical Receiver Start State",
+  "viewBox": [-24, -2, 842.6, 458],
+  "anchors": [
+    {"id": "figc2a.7-ev-PH_EXPEDITED_DATA_request", "label": "PH-EXPEDITED-DATA.Request", "x": 13, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.7-ev-all_other_primitives__from_upper_layer", "label": "All Other Primitives", "x": 193, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2a.7-ev-T106_or_T108_expiry", "label": "T106 Expiry Or T108?", "x": 373, "y": 130, "w": 130, "h": 56}
+  ]
+}

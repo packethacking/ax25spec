@@ -1,0 +1,10 @@
+{
+  "figure": "figc2b.3",
+  "title": "Duplex Physical Transmitter Ready State",
+  "viewBox": [-24, -2, 876.2, 458],
+  "anchors": [
+    {"id": "figc2b.3-ev-PH_SEIZE_request", "label": "PH-SIEZE.Request", "x": 13, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2b.3-ev-PH_RELEASE_request", "label": "PH-RELEASE.Request", "x": 193, "y": 130, "w": 130, "h": 56},
+    {"id": "figc2b.3-ev-all_other_primitives__from_upper_layer", "label": "All Other Primitives", "x": 373, "y": 130, "w": 130, "h": 56}
+  ]
+}

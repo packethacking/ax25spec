@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1776" height="609.5" viewBox="-24 -2 1776 609.5" font-family="Helvetica, Arial, sans-serif" data-figure="figc3.1">
+<defs><marker id="figc3.1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/></marker></defs>
+<rect x="-24" y="-2" width="1776" height="609.5" fill="#FFFFFF"/>
+<path d="M 78 186 L 78 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<g id="figc3.1-ev-LM_RELEASE_request">
+<g transform="translate(13 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
+  </g>
+</g>
+<text x="80" y="152.53" font-size="12" text-anchor="middle">LM-RELEASE.</text>
+<text x="80" y="167.6" font-size="12" text-anchor="middle">Request</text>
+</g>
+<a href="#sdl-figc3.1"><title>Link Multiplexer Idle State</title>
+<g transform="translate(22 216) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="80" y="242.06" font-size="12" text-anchor="middle">0 Idle</text>
+</a>
+<path d="M 258 186 L 258 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 258 272 L 258 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 258 358 L 258 388" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 258 509.5 L 258 539.5" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 414 186 L 414 202 L 258 202 L 258 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 570 186 L 570 202 L 258 202 L 258 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<g id="figc3.1-ev-LM_DATA_request">
+<g transform="translate(193 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
+  </g>
+</g>
+<text x="260" y="152.53" font-size="12" text-anchor="middle">LM-DATA.</text>
+<text x="260" y="167.6" font-size="12" text-anchor="middle">Request</text>
+</g>
+<g transform="translate(193 216) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
+  </g>
+</g>
+<text x="260" y="238.53" font-size="12" text-anchor="middle">PH-SIEZE.</text>
+<text x="260" y="253.6" font-size="12" text-anchor="middle">Request</text>
+<g transform="translate(193 302) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="260" y="324.53" font-size="12" text-anchor="middle">Current DL :=</text>
+<text x="260" y="339.6" font-size="12" text-anchor="middle">Requesting DL</text>
+<g transform="translate(193 388) scale(3.59 6.02) translate(-29.09 -2.47)" style="stroke-width:0.17"><g>
+    <g transform="matrix(-1,0,0,1,73.847429,-6.7661445)">
+      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l 2.992717,10.2142755 -3.122834,9.954039 H 8.5877986 Z" />
+    </g>
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 60.640436,2.5373039 V 22.575502" />
+  </g>
+</g>
+<text x="260" y="405.6" font-size="12" text-anchor="middle">Move all</text>
+<text x="260" y="420.67" font-size="12" text-anchor="middle">events</text>
+<text x="260" y="435.74" font-size="12" text-anchor="middle">submitted</text>
+<text x="260" y="450.82" font-size="12" text-anchor="middle">by current</text>
+<text x="260" y="465.89" font-size="12" text-anchor="middle">DL to</text>
+<text x="260" y="480.96" font-size="12" text-anchor="middle">Current</text>
+<text x="260" y="496.03" font-size="12" text-anchor="middle">Queue</text>
+<a href="#sdl-figc3.2"><title>Link Multiplexer Sieze Pending State</title>
+<g transform="translate(202 539.5) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="260" y="558.03" font-size="12" text-anchor="middle">1 Sieze</text>
+<text x="260" y="573.1" font-size="12" text-anchor="middle">Pending</text>
+</a>
+<g id="figc3.1-ev-LM_EXPEDITED_DATA_request">
+<g transform="translate(349 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
+  </g>
+</g>
+<text x="416" y="152.53" font-size="12" text-anchor="middle">LM-EXPEDITED-</text>
+<text x="416" y="167.6" font-size="12" text-anchor="middle">DATA.Request</text>
+</g>
+<g id="figc3.1-ev-LM_SEIZE_request">
+<g transform="translate(505 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
+  </g>
+</g>
+<text x="572" y="152.53" font-size="12" text-anchor="middle">LM-SIEZE.</text>
+<text x="572" y="167.6" font-size="12" text-anchor="middle">Request</text>
+</g>
+<path d="M 750 186 L 750 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 750 272 L 750 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<g id="figc3.1-ev-all_other_primitives__from_upper_layer">
+<g transform="translate(685 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
+  </g>
+</g>
+<text x="752" y="152.53" font-size="12" text-anchor="middle">All Other</text>
+<text x="752" y="167.6" font-size="12" text-anchor="middle">Primitives</text>
+</g>
+<a href="#sdl-figc3.4-sub-Queue_Event"><title>Queue Event</title>
+<g transform="translate(685 216) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+    <line x1="10" y1="1.0" x2="10" y2="59.0" />
+    <line x1="110" y1="1.0" x2="110" y2="59.0" />
+  </g>
+</g>
+<text x="752" y="246.06" font-size="12" text-anchor="middle">Queue Event</text>
+</a>
+<a href="#sdl-figc3.1"><title>Link Multiplexer Idle State</title>
+<g transform="translate(694 302) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="752" y="328.06" font-size="12" text-anchor="middle">0 Idle</text>
+</a>
+<path d="M 930 186 L 930 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 930 322.43 L 930 352.43" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 930 408.43 L 930 438.43" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<g id="figc3.1-ev-queue_empty">
+<g transform="translate(865 130) scale(3.92 2.78) translate(-3.32 -2.47)" style="stroke-width:0.26"><g>
+    <g transform="translate(-5.2697856,-6.7661445)">
+      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l -3.252955,10.4094525 3.122838,9.758862 H 8.5877986 Z" />
+    </g>
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 7.9372074,2.5373039 V 22.575502" />
+  </g>
+</g>
+<text x="932" y="160.06" font-size="12" text-anchor="middle">Queue Empty</text>
+</g>
+<g transform="translate(865 216) scale(3.59 5.28) translate(-29.09 -2.47)" style="stroke-width:0.19"><g>
+    <g transform="matrix(-1,0,0,1,73.847429,-6.7661445)">
+      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l 2.992717,10.2142755 -3.122834,9.954039 H 8.5877986 Z" />
+    </g>
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 60.640436,2.5373039 V 22.575502" />
+  </g>
+</g>
+<text x="932" y="233.6" font-size="12" text-anchor="middle">Move all</text>
+<text x="932" y="248.67" font-size="12" text-anchor="middle">events in</text>
+<text x="932" y="263.74" font-size="12" text-anchor="middle">Served</text>
+<text x="932" y="278.82" font-size="12" text-anchor="middle">Queue to</text>
+<text x="932" y="293.89" font-size="12" text-anchor="middle">Awaiting</text>
+<text x="932" y="308.96" font-size="12" text-anchor="middle">Queue</text>
+<g transform="translate(865 352.43) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="932" y="374.96" font-size="12" text-anchor="middle">Clear Served DL</text>
+<text x="932" y="390.03" font-size="12" text-anchor="middle">List</text>
+<a href="#sdl-figc3.1"><title>Link Multiplexer Idle State</title>
+<g transform="translate(874 438.43) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="932" y="464.5" font-size="12" text-anchor="middle">0 Idle</text>
+</a>
+<path d="M 1110 186 L 1110 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 1110 272 L 1110 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<g id="figc3.1-ev-PH_SEIZE_confirm">
+<g transform="translate(1045 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
+  </g>
+</g>
+<text x="1112" y="152.53" font-size="12" text-anchor="middle">PH-SIEZE.</text>
+<text x="1112" y="167.6" font-size="12" text-anchor="middle">Confirm</text>
+</g>
+<g transform="translate(1045 216) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
+  </g>
+</g>
+<text x="1112" y="238.53" font-size="12" text-anchor="middle">PH-RELEASE.</text>
+<text x="1112" y="253.6" font-size="12" text-anchor="middle">Request</text>
+<a href="#sdl-figc3.1"><title>Link Multiplexer Idle State</title>
+<g transform="translate(1054 302) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="1112" y="328.06" font-size="12" text-anchor="middle">0 Idle</text>
+</a>
+<path d="M 1290 186 L 1290 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 1290 272 L 1290 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<g id="figc3.1-ev-PH_DATA_indication">
+<g transform="translate(1225 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
+  </g>
+</g>
+<text x="1292" y="152.53" font-size="12" text-anchor="middle">PH-DATA.</text>
+<text x="1292" y="167.6" font-size="12" text-anchor="middle">Indication</text>
+</g>
+<a href="#sdl-figc3.4-sub-Frame_Received"><title>Frame Received</title>
+<g transform="translate(1225 216) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+    <line x1="10" y1="1.0" x2="10" y2="59.0" />
+    <line x1="110" y1="1.0" x2="110" y2="59.0" />
+  </g>
+</g>
+<text x="1292" y="246.06" font-size="12" text-anchor="middle">Frame Received</text>
+</a>
+<a href="#sdl-figc3.1"><title>Link Multiplexer Idle State</title>
+<g transform="translate(1234 302) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="1292" y="328.06" font-size="12" text-anchor="middle">0 Idle</text>
+</a>
+<path d="M 1470 186 L 1470 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 1470 272 L 1470 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<g id="figc3.1-ev-PH_BUSY_indication">
+<g transform="translate(1405 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
+  </g>
+</g>
+<text x="1472" y="152.53" font-size="12" text-anchor="middle">PH-BUSY.</text>
+<text x="1472" y="167.6" font-size="12" text-anchor="middle">Indication</text>
+</g>
+<g transform="translate(1405 216) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="1472" y="238.53" font-size="12" text-anchor="middle">Suspend Link</text>
+<text x="1472" y="253.6" font-size="12" text-anchor="middle">Layer Timing</text>
+<a href="#sdl-figc3.1"><title>Link Multiplexer Idle State</title>
+<g transform="translate(1414 302) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="1472" y="328.06" font-size="12" text-anchor="middle">0 Idle</text>
+</a>
+<path d="M 1650 186 L 1650 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 1650 272 L 1650 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<g id="figc3.1-ev-PH_QUIET_indication">
+<g transform="translate(1585 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
+  </g>
+</g>
+<text x="1652" y="152.53" font-size="12" text-anchor="middle">PH-QUIET.</text>
+<text x="1652" y="167.6" font-size="12" text-anchor="middle">Indication</text>
+</g>
+<g transform="translate(1585 216) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="1652" y="238.53" font-size="12" text-anchor="middle">Resume Link Layer</text>
+<text x="1652" y="253.6" font-size="12" text-anchor="middle">Timing</text>
+<a href="#sdl-figc3.1"><title>Link Multiplexer Idle State</title>
+<g transform="translate(1594 302) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="1652" y="328.06" font-size="12" text-anchor="middle">0 Idle</text>
+</a>
+<g transform="translate(13 24) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="80" y="50.06" font-size="12" text-anchor="middle">0 Idle</text>
+<path d="M 78 72 L 78 102" fill="none" stroke="#000000" stroke-width="1"/>
+<path d="M 78 102 L 78 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 258 102 L 258 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 414 102 L 414 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 570 102 L 570 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 750 102 L 750 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 930 102 L 930 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 1110 102 L 1110 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 1290 102 L 1290 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 1470 102 L 1470 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 1650 102 L 1650 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc3.1-arrow)"/>
+<path d="M 78 102 L 1650 102" fill="none" stroke="#000000" stroke-width="1"/>
+<text x="864" y="58.5" font-size="30" text-anchor="middle">Link Multiplexer Idle State</text>
+</svg>
