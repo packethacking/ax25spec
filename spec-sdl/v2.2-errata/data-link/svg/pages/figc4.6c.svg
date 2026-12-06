@@ -78,6 +78,8 @@
 <text x="699" y="150.2" font-size="12" text-anchor="middle">A</text>
 <path d="M 699 162 L 699 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <path d="M 873 307.36 L 873 337.36" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 873 393.36 L 873 423.36" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 873 484.58 L 873 514.58" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <g transform="translate(808 216) scale(1.1 1.58) translate(-1 -1)" style="stroke-width:0.63"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" />
   </g>
@@ -87,32 +89,38 @@
 <text x="875" y="263.74" font-size="12" text-anchor="middle">V(s) := 0</text>
 <text x="875" y="278.82" font-size="12" text-anchor="middle">V(a) := 0</text>
 <text x="875" y="293.89" font-size="12" text-anchor="middle">V(r) := 0</text>
-<circle cx="873" cy="353.36" r="16" fill="#FFFFFF" stroke="#000000"/>
-<text x="873" y="357.56" font-size="12" text-anchor="middle">C</text>
-<circle cx="873" cy="146" r="16" fill="#FFFFFF" stroke="#000000"/>
-<text x="873" y="150.2" font-size="12" text-anchor="middle">B</text>
-<path d="M 873 162 L 873 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 1047 272 L 1047 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<g transform="translate(982 216) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(808 337.36) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" />
     <line x1="10" y1="1.0" x2="10" y2="59.0" />
     <line x1="110" y1="1.0" x2="110" y2="59.0" />
   </g>
 </g>
-<text x="1049" y="238.53" font-size="12" text-anchor="middle">Select T1</text>
-<text x="1049" y="253.6" font-size="12" text-anchor="middle">Value</text>
-<polygon points="1012,302 1082,302 1082,336.72 1047,358 1012,336.72" fill="#FFFFFF" stroke="#000000"/>
-<text x="1047" y="318" font-size="12" text-anchor="middle">Page 4</text>
-<text x="1047" y="333.07" font-size="12" text-anchor="middle">D</text>
-<circle cx="1047" cy="146" r="16" fill="#FFFFFF" stroke="#000000"/>
-<text x="1047" y="150.2" font-size="12" text-anchor="middle">C</text>
-<path d="M 1047 162 L 1047 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="875" y="359.89" font-size="12" text-anchor="middle">Select T1</text>
+<text x="875" y="374.96" font-size="12" text-anchor="middle">Value</text>
+<g transform="translate(808 423.36) scale(3.59 3.04) translate(-29.09 -2.47)" style="stroke-width:0.28"><g>
+    <g transform="matrix(-1,0,0,1,73.847429,-6.7661445)">
+      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l 2.992717,10.2142755 -3.122834,9.954039 H 8.5877986 Z" />
+    </g>
+    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 60.640436,2.5373039 V 22.575502" />
+  </g>
+</g>
+<text x="875" y="440.96" font-size="12" text-anchor="middle">MDL-</text>
+<text x="875" y="456.03" font-size="12" text-anchor="middle">NEGOTIATE.</text>
+<text x="875" y="471.1" font-size="12" text-anchor="middle">Request</text>
+<g transform="translate(808 514.58) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="875" y="540.64" font-size="12" text-anchor="middle">3 Connected</text>
+<circle cx="873" cy="146" r="16" fill="#FFFFFF" stroke="#000000"/>
+<text x="873" y="150.2" font-size="12" text-anchor="middle">B</text>
+<path d="M 873 162 L 873 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <polygon points="40,16 110,16 110,50.72 75,72 40,50.72" fill="#FFFFFF" stroke="#000000"/>
 <text x="75" y="32" font-size="12" text-anchor="middle">Page 3</text>
 <path d="M 75 72 L 75 102" fill="none" stroke="#000000" stroke-width="1"/>
 <path d="M 75 102 L 75 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 75 102 L 1142 102 L 1142 44 L 1166 44" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<polygon points="1166,9 1200.72,9 1222,44 1200.72,79 1166,79" fill="#FFFFFF" stroke="#000000"/>
-<text x="1188.4" y="44" font-size="12" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 1188.4 44)">Page 4</text>
-<text x="611" y="54.5" font-size="30" text-anchor="middle">Data Link Awaiting V2.2 Connection State</text>
+<path d="M 75 102 L 968 102 L 968 44 L 992 44" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<polygon points="992,9 1026.72,9 1048,44 1026.72,79 992,79" fill="#FFFFFF" stroke="#000000"/>
+<text x="1014.4" y="44" font-size="12" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 1014.4 44)">Page 4</text>
+<text x="524" y="54.5" font-size="30" text-anchor="middle">Data Link Awaiting V2.2 Connection State</text>
 </svg>

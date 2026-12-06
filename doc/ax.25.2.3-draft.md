@@ -2268,6 +2268,10 @@ Queues:
 
 **Figure C4.4l Data Link Connected State. (Continued)**
 
+![Figure C4.4m Data Link Connected State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.4m.svg)
+
+**Figure C4.4m Data Link Connected State. (Continued)**
+
 ![Figure C4.5a Data Link Timer Recovery State](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.5a.svg)
 
 **Figure C4.5a Data Link Timer Recovery State.**
@@ -2336,6 +2340,10 @@ Queues:
 
 **Figure C4.5q Data Link Timer Recovery State. (Continued)**
 
+![Figure C4.5r Data Link Timer Recovery State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.5r.svg)
+
+**Figure C4.5r Data Link Timer Recovery State. (Continued)**
+
 ![Figure C4.6a Data Link Awaiting V2.2 Connection State](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.6a.svg)
 
 **Figure C4.6a Data Link Awaiting V2.2 Connection State.**
@@ -2351,10 +2359,6 @@ Queues:
 ![Figure C4.6d Data Link Awaiting V2.2 Connection State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.6d.svg)
 
 **Figure C4.6d Data Link Awaiting V2.2 Connection State. (Continued)**
-
-![Figure C4.6e Data Link Awaiting V2.2 Connection State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.6e.svg)
-
-**Figure C4.6e Data Link Awaiting V2.2 Connection State. (Continued)**
 
 ![Figure C4.7a Data Link Subroutines](media/ax.25.2.3-draft/figc4.7a.png)
 

@@ -151,59 +151,13 @@
 </g>
 <text x="551" y="720.53" font-size="12" text-anchor="middle">1 Awaiting</text>
 <text x="551" y="735.6" font-size="12" text-anchor="middle">Connection</text>
-<path d="M 1023 186 L 1023 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 1023 300 L 1023 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<text x="1028" y="313" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
-<path d="M 1023 386 L 1023 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 1023 477.22 L 1023 507.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 1023 563.22 L 1023 593.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 1093 258 L 1094 258 L 1094 493.22 L 1023 493.22 L 1023 507.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<text x="1099" y="253" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
-<g transform="translate(958 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
-    <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
-  </g>
-</g>
-<text x="1025" y="152.53" font-size="12" text-anchor="middle">LM-SEIZE.</text>
-<text x="1025" y="167.6" font-size="12" text-anchor="middle">Confirm</text>
-<g transform="translate(953 216) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
-    <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
-  </g>
-</g>
-<text x="1025" y="260.06" font-size="12" text-anchor="middle">Ack Pending?</text>
-<g transform="translate(958 330) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
-    <rect x="1.0" y="1.0" width="118" height="58" />
-  </g>
-</g>
-<text x="1025" y="352.53" font-size="12" text-anchor="middle">Clear Acknowledge</text>
-<text x="1025" y="367.6" font-size="12" text-anchor="middle">Pending</text>
-<g transform="translate(958 416) scale(1.1 1.06) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
-    <rect x="1.0" y="1.0" width="118" height="58" />
-    <line x1="10" y1="1.0" x2="10" y2="59.0" />
-    <line x1="110" y1="1.0" x2="110" y2="59.0" />
-  </g>
-</g>
-<text x="1025" y="433.6" font-size="12" text-anchor="middle">Enquiry</text>
-<text x="1025" y="448.67" font-size="12" text-anchor="middle">Response</text>
-<text x="1025" y="463.74" font-size="12" text-anchor="middle">(F = 0)</text>
-<g transform="translate(958 507.22) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
-    <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
-  </g>
-</g>
-<text x="1025" y="529.74" font-size="12" text-anchor="middle">LM-RELEASE.</text>
-<text x="1025" y="544.82" font-size="12" text-anchor="middle">Request</text>
-<g transform="translate(958 593.22) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
-    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
-  </g>
-</g>
-<text x="1025" y="619.28" font-size="12" text-anchor="middle">3 Connected</text>
 <polygon points="40,16 110,16 110,50.72 75,72 40,50.72" fill="#FFFFFF" stroke="#000000"/>
 <text x="75" y="32" font-size="12" text-anchor="middle">Page 7</text>
 <path d="M 75 72 L 75 102" fill="none" stroke="#000000" stroke-width="1"/>
 <path d="M 75 102 L 75 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <path d="M 549 102 L 549 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 1023 102 L 1023 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 75 102 L 1118 102 L 1118 44 L 1142 44" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<polygon points="1142,9 1176.72,9 1198,44 1176.72,79 1142,79" fill="#FFFFFF" stroke="#000000"/>
-<text x="1164.4" y="44" font-size="12" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 1164.4 44)">Page 8</text>
-<text x="599" y="54.5" font-size="30" text-anchor="middle">Data Link Connected State</text>
+<path d="M 75 102 L 944 102 L 944 44 L 968 44" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<polygon points="968,9 1002.72,9 1024,44 1002.72,79 968,79" fill="#FFFFFF" stroke="#000000"/>
+<text x="990.4" y="44" font-size="12" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 990.4 44)">Page 8</text>
+<text x="512" y="54.5" font-size="30" text-anchor="middle">Data Link Connected State</text>
 </svg>

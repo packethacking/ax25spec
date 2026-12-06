@@ -575,12 +575,15 @@ def layout_piece(p, roots):
     p.edges = []
     rects = [(m.x, m.y, m.w, m.h, m) for m in nodes]
 
-    def clear(pts, skip):
-        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+    def clear(pts, s, t):
+        """No segment crosses a symbol. Only the first segment may touch the
+        source and only the last the target."""
+        segs = list(zip(pts, pts[1:]))
+        for i, ((x0, y0), (x1, y1)) in enumerate(segs):
             sx0, sx1 = sorted((x0, x1))
             sy0, sy1 = sorted((y0, y1))
             for rx, ry, rw, rh, m in rects:
-                if m in skip:
+                if (m is s and i == 0) or (m is t and i == len(segs) - 1):
                     continue
                 if sx0 < rx + rw + 3 and rx - 3 < sx1 and sy0 < ry + rh + 3 and ry - 3 < sy1:
                     return False
@@ -601,7 +604,7 @@ def layout_piece(p, roots):
         side = (s.kind in ("decision", "loop") and lb is not None
                 and order_kids_p(s, sz)[0][1] is not t)
         for pts in join_routes(s, t, side):
-            if clear(pts, {s, t}):
+            if clear(pts, s, t):
                 p.edges.append((s, t, lb, pts))
                 break
         else:
@@ -638,7 +641,7 @@ def join_routes(s, t, side):
     my = t.y - 14
     if side:
         cy = s.y + s.h / 2
-        if cx(t) > s.x + s.w:
+        if cx(t) > s.x + s.w and t.y > cy + 10:
             yield [(s.x + s.w, cy), (cx(t), cy), (cx(t), t.y)]
         gx = s.lane * PITCH + PITCH - 4
         yield [(s.x + s.w, cy), (gx, cy), (gx, my), (cx(t), my), (cx(t), t.y)]
@@ -1043,6 +1046,18 @@ def check(model, events, pieces, roots, pages, results):
         if overflow:
             errors.append(f"page {i}: content {w:.0f}x{h:.0f} exceeds the page")
         for pc in page:
+            for s_, t_, _lb, pts in pc.edges:
+                segs = list(zip(pts, pts[1:]))
+                for k, ((x0, y0), (x1, y1)) in enumerate(segs):
+                    for m in pc.nodes:
+                        if (m is s_ and k == 0) or (m is t_ and k == len(segs) - 1):
+                            continue
+                        if m is t_ and s_ is getattr(m, "loop_back", None):
+                            continue
+                        sx0, sx1 = sorted((x0, x1))
+                        sy0, sy1 = sorted((y0, y1))
+                        if sx0 < m.x + m.w - 1 and m.x + 1 < sx1 + 0.01 and sy0 < m.y + m.h - 1 and m.y + 1 < sy1 + 0.01:
+                            errors.append(f"page {i}: a line crosses '{' '.join(m.lines)[:30]}' in {pc.event}")
             boxes = [(n.x, n.y, n.w, n.h) for n in pc.nodes]
             for a in range(len(boxes)):
                 for b in range(a + 1, len(boxes)):
@@ -1072,13 +1087,47 @@ def render_state(yaml_path, out_dir, pal):
         name = f"{fig}{chr(ord('a') + i)}.svg"
         (out_dir / name).write_text(svg)
         written.append(name)
-    return written, errors, notes
+    # Pages left over from a longer earlier run of this figure.
+    for old in sorted(out_dir.glob(f"{fig}?.svg")):
+        if old.name not in written:
+            old.unlink()
+    return fig, model, written, errors, notes
+
+
+def update_doc(doc, fig, model, written, out_dir):
+    """Rewrite one figure's entries in a markdown document: the run of
+    image-plus-caption entries for, e.g., Figure C4.5 becomes one entry per
+    generated page. Line endings are kept."""
+    raw = doc.read_bytes().decode()
+    nl = "\r\n" if "\r\n" in raw else "\n"
+    num = re.escape(fig.replace("figc", "C"))
+    entry = (rf"!\[Figure {num}[a-z]?[ .][^\]]*\]\([^)]*\){nl}{nl}"
+             rf"\*\*Figure {num}[a-z]?[ .][^*]*\*\*(?:{nl}{nl})?")
+    m = re.search(rf"(?:{entry})+", raw)
+    if not m:
+        raise SystemExit(f"{doc}: no entries for Figure {fig}")
+    machine = MACHINE_NAMES.get(model["machine"], model["machine"])
+    name = STATE_NAMES.get(model["state"], (None, model["state"]))[1]
+    rel = Path(*[".."] * len(doc.resolve().parent.relative_to(REPO).parts)) / out_dir.relative_to(REPO)
+    label = fig.replace("figc", "C")
+    out = []
+    for i, page in enumerate(written):
+        cap = f"Figure {label}{page[-5]} {machine} {name} State."
+        alt = cap[:-1]
+        if i:
+            cap += " (Continued)"
+            alt += " (Continued)"
+        out.append(f"![{alt}]({(rel / page).as_posix()}){nl}{nl}**{cap}**{nl}{nl}")
+    new = raw[:m.start()] + "".join(out) + raw[m.end():]
+    if new != raw:
+        doc.write_bytes(new.encode())
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("states", nargs="*", help="yaml stems, e.g. timer_recovery")
     ap.add_argument("-o", "--out", type=Path, help="output directory")
+    ap.add_argument("--doc", type=Path, help="markdown document whose figure entries to rewrite")
     args = ap.parse_args()
     ydir = REPO / "spec-sdl" / "v2.2-errata" / "data-link" / "yaml"
     out_dir = args.out or REPO / "spec-sdl" / "v2.2-errata" / "data-link" / "svg" / "pages"
@@ -1087,7 +1136,9 @@ def main():
     pal = Palette()
     rc = 0
     for stem in stems:
-        written, errors, notes = render_state(ydir / f"{stem}.sdl.yaml", out_dir, pal)
+        fig, model, written, errors, notes = render_state(ydir / f"{stem}.sdl.yaml", out_dir, pal)
+        if args.doc:
+            update_doc(args.doc, fig, model, written, out_dir)
         print(f"{stem}: {len(written)} pages ({written[0]}..{written[-1]})")
         for n in notes:
             print(f"  note: {n}")
