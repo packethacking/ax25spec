@@ -34,6 +34,7 @@ Copyright (c) 1997 by Tucson Amateur Packet Radio Corporation. Portions Copyrigh
 | Figures 2.2, 2.3, 2.4, 3.3, 4.1a to 4.4, D.1, D.3 | The figures drawn as ASCII art are now tables (3.3, 4.1a to 4.4) and drawings (2.2, 2.3, 2.4, D.1, D.3), so they keep their alignment in every font, fit narrow screens and can be read by screen readers. Their content is unchanged. The captions of D.1 and D.3 move below their figures, as elsewhere. | Tom Fanning, M0LTE | 6 December 2026 | issue [#190](https://github.com/packethacking/ax25spec/issues/190); PR [#201](https://github.com/packethacking/ax25spec/pull/201) |
 | Figure 2.4 | The right-hand station is labelled Station B. The 2017 revision of v2.2 labelled both stations Station A; the July 1998 edition has Station B. | Tom Fanning, M0LTE | 6 December 2026 | issue [#190](https://github.com/packethacking/ax25spec/issues/190); PR [#202](https://github.com/packethacking/ax25spec/pull/202) |
 | Figures 3.4 to 3.8 and 4.6, §3.12 | The example frames use the call signs M0LTE (source), M0PYL (destination) and GB7RDG-1 (repeater) in place of the v2.2 authors' N7LEM, NJ7P and N7OO-1; the address octets are recomputed to match. | Tom Fanning, M0LTE (suggested by Bill Beech, NJ7P) | 6 December 2026 | |
+| §3.12.2, §3.12.3, §3.12.4, Figures 3.5, 3.6 and 4.6 | Slips in the address examples, present since the July 1998 edition, are corrected: Figure 4.6 labelled the destination octets (A1 to A7) "From Address" and the source octets (A8 to A14) "To Address"; Figure 3.5's SSID Encoding row carried a stray hex value 0x98; Figure 3.6's source SSID octet is now 0x60 (reserved bits set, as its notes require, matching the binary column of v2.2 and Figure 3.8), where the 2017 revision had 0x00; the §3.12.3 text placed the source call sign in the destination subfield; its notes read "an LA PA frame" for "an AX.25 frame"; and the text after Figure 3.8 compared it with Figure 3.3 instead of Figure 3.4. | Tom Fanning, M0LTE | 6 December 2026 | |
 | Title page | The TAPR logo is redrawn as a vector drawing, replacing the low-resolution scan, so it stays sharp on screen and in print. | Tom Fanning, M0LTE | 6 December 2026 | |
 
 Original: 1993 Version 1
@@ -548,7 +549,7 @@ Figure 3.5 shows how an amateur call sign is placed in the destination address s
 | A5            | L     | `10011000`   | 0x98 |
 | A6            | space | `01000000`   | 0x40 |
 | A7 (SSID)     | none  | `11100000`   | 0xE0 |
-| SSID Encoding |       | `CRRSSSS0`   | 0x98 |
+| SSID Encoding |       | `CRRSSSS0`   |      |
 | Bit Position  |       | `76543210`   |      |
 
 **Figure 3.5 Destination Field Encoding.**
@@ -563,7 +564,7 @@ Where:
 
 ### 3.12.3 Source Subfield Encoding
 
-Figure 3.6 shows how an amateur call sign is placed in the destination address subfield, occupying octets A8 through A14.
+Figure 3.6 shows how an amateur call sign is placed in the source address subfield, occupying octets A8 through A14.
 
 | Octet         | ASCII | Binary       | Hex  |
 |---------------|-------|--------------|------|
@@ -573,7 +574,7 @@ Figure 3.6 shows how an amateur call sign is placed in the destination address s
 | A11           | T     | `10101000`   | 0xA8 |
 | A12           | E     | `10001010`   | 0x8A |
 | A13           | space | `01000000`   | 0x40 |
-| A14 (SSID)    | none  | `00000000`   | 0x00 |
+| A14 (SSID)    | none  | `01100000`   | 0x60 |
 | SSID Encoding |       | `CRRSSSS0`   |      |
 | Bit Position  |       | `76543210`   |      |
 
@@ -585,7 +586,7 @@ Where:
 - The top octet (A8) is the first octet sent, with bit 0 of each octet being the first bit sent, and bit 7 being the last bit sent.
 - The first (low-order or bit 0) bit of each octet is the HDLC address extension bit, set to zero on all but the last octet in the address field, where it is set to one.
 - The bits marked "R" are reserved bits. They may be used in an agreed-upon manner in individual networks. When not implemented, they are set to one.
-- The bit marked "C" is the command/response bit of an LA PA frame, as outlined in Section 6.1.2.
+- The bit marked "C" is the command/response bit of an AX.25 frame, as outlined in Section 6.1.2.
 - The characters of the call sign are standard seven-bit ASCII (upper case only) placed in the left-most seven bits of the octet to make room for the address extension bit. If the call sign contains fewer than six characters, it is padded with ASCII spaces between the last call sign character and the SSID octet.
 - The 0000 SSID is reserved for the first personal AX.25 station. This provision establishes one standard SSID for "normal" stations to use for the first station.
 
@@ -654,7 +655,7 @@ Where:
 
 **Figure 3.8 AX.25 Frame In Repeater Mode.**
 
-The above frame is the same as shown in Figure 3.3, except for the addition of a repeater address subfield (GB7RDG, SSID=1). The H bit is set, indicating this frame is from the output of the repeater.
+The above frame is the same as shown in Figure 3.4, except for the addition of a repeater address subfield (GB7RDG, SSID=1). The H bit is set, indicating this frame is from the output of the repeater.
 
 ### 3.12.5 Multiple Repeater Operation
 
@@ -1023,14 +1024,14 @@ A typical XID frame is shown in Figure 4.6.
 | Octet ID | Hex Value | Meaning |
 |----------|-----------|---------|
 | Flag | 0x7E | Start of frame flag |
-| A1 | 0x9A | From Address (M0PYL-0) |
+| A1 | 0x9A | To Address (M0PYL-0) |
 | A2 | 0x60 | |
 | A3 | 0xA0 | |
 | A4 | 0xB2 |  |
 | A5 | 0x98 | |
 | A6 | 0x40 | |
 | A7 (SSID) | 0xE0 | |
-| A8 | 0x9A | To Address (M0LTE-0) |
+| A8 | 0x9A | From Address (M0LTE-0) |
 | A9 | 0x60 | |
 | A10 | 0x98 | |
 | A11 | 0xA8 |  |
