@@ -2,7 +2,8 @@ name: site
 
 # Builds the browsable v2.3 draft and its PDF (tools/publish/build_site.py).
 # Every PR gets both as the `draft-site` artifact; a push to main also
-# publishes them to GitHub Pages. The yaml and SDL figures it shows are
+# publishes them to GitHub Pages, as does a manual run (workflow_dispatch)
+# on a branch the github-pages environment allows. The yaml and SDL figures it shows are
 # already drift-locked by ci.yml, so nothing is regenerated here.
 # This repo has no self-hosted runners; jobs here use GitHub-hosted ones.
 
@@ -35,14 +36,14 @@ jobs:
         with:
           name: draft-site
           path: build/site
-      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      - if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
         uses: actions/upload-pages-artifact@v3
         with:
           path: build/site
 
   deploy:
     name: publish to GitHub Pages
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
     permissions:
