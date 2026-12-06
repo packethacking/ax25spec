@@ -24,11 +24,12 @@ The source documents are in [/src](src).
 | `spec-sdl/**/yaml/*.sdl.yaml` | Transcriptions generated from the graphml by ax25sdl's `Packet.Sdl.Transcribe` walker, committed here | Derived (drift-locked by CI) |
 | `spec-sdl/**/yaml/*.citations.yaml` | Human-curated evidence/citation sidecars | Normative |
 | `spec-sdl/**/svg/` | Figure renders — the human-reviewable visual diff for figure changes (regenerate with `python3 tools/render/render_all.py`) | Derived |
-| `spec-sdl/**/svg/pages/` | Printed SDL pages drawn from the transcriptions with their own layout, shown in the v2.3 draft's Appendix C4 figures, plus Figure C1.1 (the symbol definitions). CI's `pages-drift` job regenerates them, and the draft's figure entries, with ax25sdl's `Packet.Sdl.Render` at the pinned tooling commit: `dotnet run --project codegen/src/Packet.Sdl.Render -- --spec-sdl <this-repo>/spec-sdl -o <this-repo>/spec-sdl/v2.2-errata/data-link/svg/pages --doc <this-repo>/doc/ax.25.2.3-draft.md` from an ax25sdl checkout | Derived (drift-locked by CI) |
 | `spec-sdl/**/mmd/*.g.mmd` | Mermaid renderings (emitted by ax25sdl's codegen) | Derived |
 | `spec-sdl/schema/`, `events.yaml`, `predicates.yaml`, `actions.yaml` | The SDL YAML DSL schema + canonical event/predicate/action catalogues | Normative |
 
 The derived-artifact chain: **graphml → yaml happens here** — CI's `transcribe-drift` job regenerates the yaml with the [packet-net/ax25sdl](https://github.com/packet-net/ax25sdl) tooling commit pinned in [.github/ax25sdl-tooling-ref](.github/ax25sdl-tooling-ref) and fails on drift. **yaml → generated code happens downstream** in packet-net/ax25sdl, which consumes this repo as a pinned git submodule and emits ready-to-use state tables for C#, TypeScript, Go, Rust, C, Python and JSON. Figure/spec changes are made **here**; a pin-bump PR in ax25sdl then regenerates the language backends.
+
+The v2.3 draft's SDL figures (C1.1 and C4.1 to C4.7, in `doc/media/ax.25.2.3-draft/figc*.svg`) are drawn from the transcriptions by ax25sdl's `Packet.Sdl.Render`, and CI's `pages-drift` job regenerates them, with the draft's figure entries, at the pinned tooling commit. After a transcription change, regenerate them from an ax25sdl checkout: `dotnet run --project codegen/src/Packet.Sdl.Render -- --spec-sdl <this-repo>/spec-sdl -o <this-repo>/doc/media/ax.25.2.3-draft --doc <this-repo>/doc/ax.25.2.3-draft.md`.
 
 The transcription discipline (shape classes, encode-then-verify, revision provenance) is documented in ax25sdl's [docs/](https://github.com/packet-net/ax25sdl/tree/main/docs) (`sdl-primer.md`, `sdl-transcription-runbook.md`).
 

@@ -1756,7 +1756,7 @@ flow down the page through the specified sequence of operations, and end with th
 
 Where a sequence of operations does not fit on one page, it continues through a connector. A small circle containing a letter joins two points on the same page. A connector labelled with a page number and a letter joins a point to the page where the sequence continues, and the same label marks the place it resumes. A connector at the right-hand end of the line below the state symbol shows the page where further input signals for that state begin. Page numbers count the pages of one figure: page 2 of Figure C4.5 is Figure C4.5b.
 
-![Figure C1.1 SDL Symbol Definitions](../spec-sdl/v2.2-errata/data-link/svg/pages/figc1.1.svg)
+![Figure C1.1 SDL Symbol Definitions](media/ax.25.2.3-draft/figc1.1.svg)
 
 **Figure C1.1 SDL Symbol Definitions**
 
@@ -2180,91 +2180,91 @@ Timers:
 Queues:
 - I Frame Queue — queue of information to be transmitted in I frames.
 
-![Figure C4.1a Data Link Disconnected State](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.1a.svg)
+![Figure C4.1a Data Link Disconnected State](media/ax.25.2.3-draft/figc4.1a.svg)
 
 **Figure C4.1a Data Link Disconnected State.**
 
-![Figure C4.1b Data Link Disconnected State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.1b.svg)
+![Figure C4.1b Data Link Disconnected State (Continued)](media/ax.25.2.3-draft/figc4.1b.svg)
 
 **Figure C4.1b Data Link Disconnected State. (Continued)**
 
-![Figure C4.2a Data Link Awaiting Connection State](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.2a.svg)
+![Figure C4.2a Data Link Awaiting Connection State](media/ax.25.2.3-draft/figc4.2a.svg)
 
 **Figure C4.2a Data Link Awaiting Connection State.**
 
-![Figure C4.2b Data Link Awaiting Connection State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.2b.svg)
+![Figure C4.2b Data Link Awaiting Connection State (Continued)](media/ax.25.2.3-draft/figc4.2b.svg)
 
 **Figure C4.2b Data Link Awaiting Connection State. (Continued)**
 
-![Figure C4.3a Data Link Awaiting Release State](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.3a.svg)
+![Figure C4.3a Data Link Awaiting Release State](media/ax.25.2.3-draft/figc4.3a.svg)
 
 **Figure C4.3a Data Link Awaiting Release State.**
 
-![Figure C4.4a Data Link Connected State](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.4a.svg)
+![Figure C4.4a Data Link Connected State](media/ax.25.2.3-draft/figc4.4a.svg)
 
 **Figure C4.4a Data Link Connected State.**
 
-![Figure C4.4b Data Link Connected State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.4b.svg)
+![Figure C4.4b Data Link Connected State (Continued)](media/ax.25.2.3-draft/figc4.4b.svg)
 
 **Figure C4.4b Data Link Connected State. (Continued)**
 
-![Figure C4.4c Data Link Connected State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.4c.svg)
+![Figure C4.4c Data Link Connected State (Continued)](media/ax.25.2.3-draft/figc4.4c.svg)
 
 **Figure C4.4c Data Link Connected State. (Continued)**
 
-![Figure C4.4d Data Link Connected State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.4d.svg)
+![Figure C4.4d Data Link Connected State (Continued)](media/ax.25.2.3-draft/figc4.4d.svg)
 
 **Figure C4.4d Data Link Connected State. (Continued)**
 
-![Figure C4.4e Data Link Connected State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.4e.svg)
+![Figure C4.4e Data Link Connected State (Continued)](media/ax.25.2.3-draft/figc4.4e.svg)
 
 **Figure C4.4e Data Link Connected State. (Continued)**
 
-![Figure C4.4f Data Link Connected State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.4f.svg)
+![Figure C4.4f Data Link Connected State (Continued)](media/ax.25.2.3-draft/figc4.4f.svg)
 
 **Figure C4.4f Data Link Connected State. (Continued)**
 
-![Figure C4.5a Data Link Timer Recovery State](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.5a.svg)
+![Figure C4.5a Data Link Timer Recovery State](media/ax.25.2.3-draft/figc4.5a.svg)
 
 **Figure C4.5a Data Link Timer Recovery State.**
 
-![Figure C4.5b Data Link Timer Recovery State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.5b.svg)
+![Figure C4.5b Data Link Timer Recovery State (Continued)](media/ax.25.2.3-draft/figc4.5b.svg)
 
 **Figure C4.5b Data Link Timer Recovery State. (Continued)**
 
-![Figure C4.5c Data Link Timer Recovery State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.5c.svg)
+![Figure C4.5c Data Link Timer Recovery State (Continued)](media/ax.25.2.3-draft/figc4.5c.svg)
 
 **Figure C4.5c Data Link Timer Recovery State. (Continued)**
 
-![Figure C4.5d Data Link Timer Recovery State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.5d.svg)
+![Figure C4.5d Data Link Timer Recovery State (Continued)](media/ax.25.2.3-draft/figc4.5d.svg)
 
 **Figure C4.5d Data Link Timer Recovery State. (Continued)**
 
-![Figure C4.5e Data Link Timer Recovery State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.5e.svg)
+![Figure C4.5e Data Link Timer Recovery State (Continued)](media/ax.25.2.3-draft/figc4.5e.svg)
 
 **Figure C4.5e Data Link Timer Recovery State. (Continued)**
 
-![Figure C4.5f Data Link Timer Recovery State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.5f.svg)
+![Figure C4.5f Data Link Timer Recovery State (Continued)](media/ax.25.2.3-draft/figc4.5f.svg)
 
 **Figure C4.5f Data Link Timer Recovery State. (Continued)**
 
-![Figure C4.5g Data Link Timer Recovery State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.5g.svg)
+![Figure C4.5g Data Link Timer Recovery State (Continued)](media/ax.25.2.3-draft/figc4.5g.svg)
 
 **Figure C4.5g Data Link Timer Recovery State. (Continued)**
 
-![Figure C4.6a Data Link Awaiting V2.2 Connection State](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.6a.svg)
+![Figure C4.6a Data Link Awaiting V2.2 Connection State](media/ax.25.2.3-draft/figc4.6a.svg)
 
 **Figure C4.6a Data Link Awaiting V2.2 Connection State.**
 
-![Figure C4.6b Data Link Awaiting V2.2 Connection State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.6b.svg)
+![Figure C4.6b Data Link Awaiting V2.2 Connection State (Continued)](media/ax.25.2.3-draft/figc4.6b.svg)
 
 **Figure C4.6b Data Link Awaiting V2.2 Connection State. (Continued)**
 
-![Figure C4.7a Data Link Subroutines](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.7a.svg)
+![Figure C4.7a Data Link Subroutines](media/ax.25.2.3-draft/figc4.7a.svg)
 
 **Figure C4.7a Data Link Subroutines.**
 
-![Figure C4.7b Data Link Subroutines (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.7b.svg)
+![Figure C4.7b Data Link Subroutines (Continued)](media/ax.25.2.3-draft/figc4.7b.svg)
 
 **Figure C4.7b Data Link Subroutines. (Continued)**
 
