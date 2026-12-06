@@ -515,6 +515,10 @@ def main() -> int:
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     body = shape(pandoc(DOC))
+    ids = set(re.findall(r'\sid="([^"]+)"', body))
+    broken = sorted({h for h in re.findall(r'href="#([^"]+)"', body) if html.unescape(h) not in ids})
+    if broken:
+        sys.exit("broken internal links: " + ", ".join(f"#{h}" for h in broken))
     title = "AX.25 Link Access Protocol v2.3 (draft)"
     index = out / "index.html"
     index.write_text(page(body, title), encoding="utf-8")
