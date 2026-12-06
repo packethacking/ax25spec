@@ -23,6 +23,7 @@ import re
 import shutil
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -30,6 +31,7 @@ DOC = REPO / "doc" / "ax.25.2.3-draft.md"
 MEDIA = "media/ax.25.2.3-draft"
 PDF_NAME = "ax.25.2.3-draft.pdf"
 BLOB = "https://github.com/packethacking/ax25spec/blob/main/doc/"
+COMMIT = "https://github.com/packethacking/ax25spec/commit/"
 
 CSS = """
 /* Tokens: light, then dark (prefers-color-scheme). Figures stay on white. */
@@ -60,6 +62,8 @@ li + li { margin-top: 0.2em; }
 .bar a { color: var(--accent); text-decoration: none; }
 .bar a:hover { text-decoration: underline; }
 .bar .draft { color: var(--muted); font-weight: 400; }
+.stamp { margin: 0; font: 400 13px/1.4 var(--sans); color: var(--muted); }
+.stamp a { color: inherit; }
 main { max-width: 50rem; margin: 0 auto; padding: 28px max(18px, env(safe-area-inset-left)) 80px; }
 main img { max-width: 100%; height: auto; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
@@ -111,6 +115,7 @@ section.sdl-set[data-mode="pages"] .sdl-hint { display: none; }
   main { max-width: none; padding: 0; }
   h1 { break-before: page; font-size: 16pt; }
   h1:first-of-type { break-before: auto; }
+  .stamp { font-size: 8pt; }
   h2, h3, h4 { break-after: avoid; }
   table { font-size: 7.5pt; }
   main pre { overflow: visible; font-size: 7pt; background: none; border: 0; padding: 0; }
@@ -459,7 +464,28 @@ def shape(body: str) -> str:
     return body
 
 
-def page(body: str, title: str) -> str:
+def stamp(srcs: list[Path]) -> str:
+    """The last commit that touched the markdown or any file it shows, with
+    its time, linked to the commit on GitHub. Empty outside a git checkout."""
+    rel = [str(f.relative_to(REPO)) for f in srcs]
+
+    def git(*a: str) -> str:
+        return subprocess.run(["git", "-C", str(REPO), *a], check=True,
+                              capture_output=True, text=True).stdout.strip()
+    try:
+        if git("rev-parse", "--is-shallow-repository") == "true":
+            sys.exit("shallow clone: the source stamp needs full history (fetch-depth: 0)")
+        sha, ts = git("log", "-1", "--format=%H %ct", "--", *rel).split()
+        dirty = git("status", "--porcelain", "--", *rel) != ""
+    except (FileNotFoundError, subprocess.CalledProcessError, ValueError):
+        return ""
+    when = datetime.fromtimestamp(int(ts), timezone.utc).strftime("%d %b %Y %H:%M UTC")
+    extra = ", plus uncommitted changes" if dirty else ""
+    return (f'<p class="stamp">Source: <a href="{COMMIT}{sha}">{sha[:10]}</a>, '
+            f'{when}{extra}</p>')
+
+
+def page(body: str, title: str, source: str = "") -> str:
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -476,6 +502,7 @@ def page(body: str, title: str) -> str:
 <a href="{PDF_NAME}">PDF</a>
 <a href="https://github.com/packethacking/ax25spec">Source on GitHub</a></div>
 <main>
+{source}
 {body}
 </main>
 <script>{JS}</script>
@@ -520,17 +547,17 @@ def main() -> int:
     if broken:
         sys.exit("broken internal links: " + ", ".join(f"#{h}" for h in broken))
     title = "AX.25 Link Access Protocol v2.3 (draft)"
+    images = sorted({(DOC.parent / s).resolve() for s in re.findall(r'<img\s+src="([^":]+)"', body)})
+    whole = DOC.parent / WHOLE
+    wholes = sorted(f for f in whole.glob("figc*.*") if f.suffix in (".svg", ".json")) if whole.is_dir() else []
     index = out / "index.html"
-    index.write_text(page(body, title), encoding="utf-8")
+    index.write_text(page(body, title, stamp([DOC, *images, *wholes])), encoding="utf-8")
 
     # The whole-state figures the viewer loads.
-    whole = DOC.parent / WHOLE
-    if whole.is_dir():
-        for f in sorted(whole.glob("figc*.*")):
-            if f.suffix in (".svg", ".json"):
-                d = out / WHOLE / f.name
-                d.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(f, d)
+    for f in wholes:
+        d = out / WHOLE / f.name
+        d.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(f, d)
 
     # The images the page uses, at the same relative paths.
     for src in sorted(set(re.findall(r'<img\s+src="([^":]+)"', body))):
