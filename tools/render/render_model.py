@@ -47,7 +47,7 @@ PALETTE = REPO / "spec-sdl" / "ax25-sdl-all-shapes.graphml"
 
 # Paper and scale. Text is 12 units; MIN_FONT_PT fixes units per mm.
 PAGE_W_MM, PAGE_H_MM, PAGE_MARGIN_MM = 297.0, 210.0, 10.0
-MIN_FONT_PT = 7.0
+MIN_FONT_PT = 4.8  # what the 1998 figures print at on A4
 PT_MM = 25.4 / 72.0
 TEXT = 12.0
 MM_PER_UNIT = MIN_FONT_PT * PT_MM / TEXT
@@ -55,7 +55,7 @@ AREA_W = (PAGE_W_MM - 2 * PAGE_MARGIN_MM) / MM_PER_UNIT
 AREA_H = (PAGE_H_MM - 2 * PAGE_MARGIN_MM) / MM_PER_UNIT
 
 # Layout, in units.
-PITCH = 150.0  # lane width
+PITCH = 160.0  # lane width; lane boundaries are the gutters
 BOX_W, BOX_H = 130.0, 56.0
 DEC_W, DEC_H = 140.0, 84.0
 GAP_Y = 30.0
@@ -643,19 +643,67 @@ def join_routes(s, t, side):
         cy = s.y + s.h / 2
         if cx(t) > s.x + s.w and t.y > cy + 10:
             yield [(s.x + s.w, cy), (cx(t), cy), (cx(t), t.y)]
-        gx = s.lane * PITCH + PITCH - 4
+        gx = (s.lane + 1) * PITCH
         yield [(s.x + s.w, cy), (gx, cy), (gx, my), (cx(t), my), (cx(t), t.y)]
     else:
         yield [(cx(s), s.bottom), (cx(s), my), (cx(t), my), (cx(t), t.y)]
 
 
 def loop_back_route(last, loop):
-    gx = loop.lane * PITCH + 6
+    gx = loop.lane * PITCH
     return [(cx(last), last.bottom), (cx(last), last.bottom + 12), (gx, last.bottom + 12),
             (gx, loop.y - 12), (cx(loop), loop.y - 12), (cx(loop), loop.y)]
 
 
 # ── state pagination ─────────────────────────────────────────────────────
+
+
+def best_cut(pc, roots, limit):
+    """Choose one node to move into a continuation so that a too-tall piece
+    fits. Every candidate is tried by laying the piece out again. A cut that
+    makes the piece fit wins, the one moving the fewest symbols first, so
+    the flow stays together; if none fits, the cut that lowers the piece
+    most, and the caller cuts again."""
+    cands = []
+    for n in pc.nodes:
+        for _, c in n.pkids:
+            if c.kind in ("conn_out", "term") or c is pc.root or c.uid in roots:
+                continue
+            if c not in cands:
+                cands.append(c)
+    if not cands:
+        raise RuntimeError(f"{pc.event}: cannot cut to fit a page")
+    base = pc.height
+    best = None
+    for c in cands:
+        trial = Piece(c, pc.event)
+        roots[c.uid] = trial
+        try:
+            if layout_piece(pc, roots):
+                continue  # the cut would leave an unroutable join
+            h1 = pc.height
+            moved = len(pc_nodes_from(c, roots))
+        finally:
+            del roots[c.uid]
+        fits = h1 <= limit
+        score = (0, moved, -h1) if fits else (1, h1, moved)
+        if best is None or score < best[0]:
+            best = (score, c)
+    layout_piece(pc, roots)
+    if best is None or (best[0][0] == 1 and best[0][1] >= base):
+        raise RuntimeError(f"{pc.event}: no cut makes it shorter")
+    return best[1]
+
+
+def pc_nodes_from(c, roots):
+    seen, stack = set(), [c]
+    while stack:
+        n = stack.pop()
+        if n.uid in seen or (n is not c and n.uid in roots):
+            continue
+        seen.add(n.uid)
+        stack += [k for _, k in n.kids] + ([n.body] if n.body is not None else [])
+    return seen
 
 
 def build_state(model):
@@ -677,19 +725,7 @@ def build_state(model):
         for pc in list(pieces):
             cut = layout_piece(pc, roots)
             if not cut and pc.height > limit:
-                edge = limit - CONN_H - GAP_Y
-                cut = []
-                for n in pc.nodes:
-                    for _, c in n.pkids:
-                        if c.kind == "conn_out" or c.bottom <= edge or n.bottom > edge:
-                            continue
-                        # Never strand a lone terminal: cut above its parent.
-                        if c.kind == "term" and n is not pc.root and n.kind != "head":
-                            c = n
-                        if c not in cut:
-                            cut.append(c)
-                if not cut:
-                    raise RuntimeError(f"{pc.event}: cannot cut to fit a page")
+                cut = [best_cut(pc, roots, limit)]
             # A node reached from two pieces must start a piece of its own.
             for n in pc.nodes:
                 if n.kind == "conn_out" or n is pc.root:
@@ -1051,8 +1087,6 @@ def check(model, events, pieces, roots, pages, results):
                 for k, ((x0, y0), (x1, y1)) in enumerate(segs):
                     for m in pc.nodes:
                         if (m is s_ and k == 0) or (m is t_ and k == len(segs) - 1):
-                            continue
-                        if m is t_ and s_ is getattr(m, "loop_back", None):
                             continue
                         sx0, sx1 = sorted((x0, x1))
                         sy0, sy1 = sorted((y0, y1))
