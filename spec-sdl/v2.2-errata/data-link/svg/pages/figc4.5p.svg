@@ -78,7 +78,7 @@
     <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
   </g>
 </g>
-<text x="899" y="178.53" font-size="12" text-anchor="middle">LM-DATA</text>
+<text x="899" y="178.53" font-size="12" text-anchor="middle">LM-DATA.</text>
 <text x="899" y="193.6" font-size="12" text-anchor="middle">Request</text>
 <circle cx="897" cy="258" r="16" fill="#FFFFFF" stroke="#000000"/>
 <text x="897" y="262.2" font-size="12" text-anchor="middle">AH</text>

@@ -30,8 +30,8 @@
 <text x="254" y="313" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
 <path d="M 319 258 L 399 258 L 399 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <text x="325" y="253" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
-<path d="M 249 386 L 249 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 249 472 L 249 502" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 249 391.22 L 249 421.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 249 477.22 L 249 507.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <g transform="translate(184 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
   </g>
@@ -42,22 +42,23 @@
   </g>
 </g>
 <text x="251" y="260.06" font-size="12" text-anchor="middle">F == 1?</text>
-<g transform="translate(184 330) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(184 330) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
   </g>
 </g>
-<text x="251" y="352.53" font-size="12" text-anchor="middle">DL-DISCONNECT</text>
-<text x="251" y="367.6" font-size="12" text-anchor="middle">Confirm</text>
-<g transform="translate(184 416) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="251" y="347.6" font-size="12" text-anchor="middle">DL-</text>
+<text x="251" y="362.67" font-size="12" text-anchor="middle">DISCONNECT.</text>
+<text x="251" y="377.74" font-size="12" text-anchor="middle">Confirm</text>
+<g transform="translate(184 421.22) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" />
   </g>
 </g>
-<text x="251" y="446.06" font-size="12" text-anchor="middle">Stop T1</text>
-<g transform="translate(184 502) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="251" y="451.28" font-size="12" text-anchor="middle">Stop T1</text>
+<g transform="translate(184 507.22) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="251" y="528.06" font-size="12" text-anchor="middle">0 Disconnected</text>
+<text x="251" y="533.28" font-size="12" text-anchor="middle">0 Disconnected</text>
 <g transform="translate(334 330) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>

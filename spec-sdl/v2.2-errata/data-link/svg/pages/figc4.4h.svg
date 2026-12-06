@@ -112,7 +112,7 @@
     <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
   </g>
 </g>
-<text x="551" y="415.74" font-size="12" text-anchor="middle">LM-DATA</text>
+<text x="551" y="415.74" font-size="12" text-anchor="middle">LM-DATA.</text>
 <text x="551" y="430.82" font-size="12" text-anchor="middle">Request</text>
 <g transform="translate(484 479.22) scale(1.1 1.32) translate(-1 -1)" style="stroke-width:0.76"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" />

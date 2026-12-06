@@ -219,11 +219,25 @@ ACTION_SHAPE = {
 }
 
 
+_PRIMITIVE = re.compile(r"\b(DL|LM|PH|MDL)[-_]([A-Z0-9][A-Z0-9-]*) (Request|Indication|Confirm)\b")
+
+
+def display(text):
+    """Label text as the v2.3 draft writes it: primitives in SDL dot
+    notation ("DL-DATA.Request"), and the transcription's v2.2 misspellings
+    ("LM_RELEASE", "SIEZE") normalised."""
+    text = text.replace("SIEZE", "SEIZE")
+    return _PRIMITIVE.sub(lambda m: f"{m[1]}-{m[2]}.{m[3]}", text)
+
+
 def head_shape(on):
-    if on.startswith("DL_") or on.endswith("from_upper_layer"):
-        return "Signal reception from upper layer"
-    if on.startswith("T") and on.endswith("_expiry") or on == "I_frame_pops_off_queue":
+    """Input symbol per Appendix C1.2: notch left for higher layers and
+    timer expiry, notch right for the lower layer, internal reception for
+    a queue pop."""
+    if on == "I_frame_pops_off_queue":
         return "Internal Signal Reception"
+    if on.startswith("DL_") or on.endswith("from_upper_layer") or re.fullmatch(r"T\d+_expiry", on):
+        return "Signal reception from upper layer"
     return "Signal reception from lower layer"
 
 
@@ -234,7 +248,7 @@ def state_label(state):
 
 def step_node(step, decisions):
     if "action" in step:
-        n = N("box", [step["action"]], ACTION_SHAPE[step["kind"]],
+        n = N("box", [display(step["action"])], ACTION_SHAPE[step["kind"]],
               key=("a", step["action"], step["kind"]))
         n.steps = [("a", step["action"], step["kind"])]
         return n
@@ -258,7 +272,7 @@ def build_events(model):
     for t in model["transitions"]:
         on = t["on"]
         if on not in events:
-            h = N("head", [t.get("on_label", on)], head_shape(on), key=("h", on))
+            h = N("head", [display(t.get("on_label", on))], head_shape(on), key=("h", on))
             events[on] = h
         cur, label = events[on], None
         for step in t["path"]:
@@ -381,17 +395,18 @@ def wrap(text, max_w):
         else:
             toks.append(w)
         depth += w.count("(") - w.count(")")
-    words = []
+    # Pieces: (text, glued to the previous piece). A too-wide word splits
+    # after its hyphens and dots, then pieces fill lines greedily.
+    pieces = []
     for w in toks:
-        while rgs.est_width(w, TEXT) > max_w and "-" in w[:-1]:
-            cut = w.index("-") + 1
-            words.append(w[:cut])
-            w = w[cut:]
-        words.append(w)
+        if rgs.est_width(w, TEXT) > max_w:
+            parts = re.split(r"(?<=[-.])(?=[A-Z])", w)
+        else:
+            parts = [w]
+        pieces += [(part, i > 0) for i, part in enumerate(parts)]
     lines, cur = [], ""
-    for w in words:
-        joiner = "" if cur.endswith("-") else " "
-        cand = w if not cur else cur + joiner + w
+    for w, glued in pieces:
+        cand = w if not cur else cur + ("" if glued else " ") + w
         if cur and rgs.est_width(cand, TEXT) > max_w:
             lines.append(cur)
             cur = w

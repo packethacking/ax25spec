@@ -6,7 +6,7 @@
     <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
   </g>
 </g>
-<text x="77" y="238.53" font-size="12" text-anchor="middle">DL-CONNECT</text>
+<text x="77" y="238.53" font-size="12" text-anchor="middle">DL-CONNECT.</text>
 <text x="77" y="253.6" font-size="12" text-anchor="middle">Confirm</text>
 <circle cx="75" cy="318" r="16" fill="#FFFFFF" stroke="#000000"/>
 <text x="75" y="322.2" font-size="12" text-anchor="middle">B</text>
@@ -59,16 +59,13 @@
 <text x="847" y="253" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
 <path d="M 921 386 L 921 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <path d="M 921 477.22 L 921 507.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 921 563.22 L 921 593.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 921 568.43 L 921 598.43" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <path d="M 771 386 L 771 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <path d="M 771 472 L 771 502" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <path d="M 771 558 L 771 588" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <path d="M 771 644 L 771 674" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<g transform="translate(706 130) scale(3.92 2.78) translate(-3.32 -2.47)" style="stroke-width:0.26"><g>
-    <g transform="translate(-5.2697856,-6.7661445)">
-      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l -3.252955,10.4094525 3.122838,9.758862 H 8.5877986 Z" />
-    </g>
-    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 7.9372074,2.5373039 V 22.575502" />
+<g transform="translate(706 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
   </g>
 </g>
 <text x="773" y="152.53" font-size="12" text-anchor="middle">Timer T1</text>
@@ -88,20 +85,21 @@
     <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
   </g>
 </g>
-<text x="923" y="433.6" font-size="12" text-anchor="middle">DL-ERROR</text>
+<text x="923" y="433.6" font-size="12" text-anchor="middle">DL-ERROR.</text>
 <text x="923" y="448.67" font-size="12" text-anchor="middle">Indication</text>
 <text x="923" y="463.74" font-size="12" text-anchor="middle">(G)</text>
-<g transform="translate(856 507.22) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(856 507.22) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
   </g>
 </g>
-<text x="923" y="529.74" font-size="12" text-anchor="middle">DL-DISCONNECT</text>
-<text x="923" y="544.82" font-size="12" text-anchor="middle">Indication</text>
-<g transform="translate(856 593.22) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="923" y="524.82" font-size="12" text-anchor="middle">DL-</text>
+<text x="923" y="539.89" font-size="12" text-anchor="middle">DISCONNECT.</text>
+<text x="923" y="554.96" font-size="12" text-anchor="middle">Indication</text>
+<g transform="translate(856 598.43) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="923" y="619.28" font-size="12" text-anchor="middle">0 Disconnected</text>
+<text x="923" y="624.5" font-size="12" text-anchor="middle">0 Disconnected</text>
 <g transform="translate(706 330) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" />
   </g>

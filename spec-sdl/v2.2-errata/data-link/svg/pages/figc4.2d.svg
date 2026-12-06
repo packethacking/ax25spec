@@ -54,7 +54,7 @@
     <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
   </g>
 </g>
-<text x="401" y="233.6" font-size="12" text-anchor="middle">DL-ERROR</text>
+<text x="401" y="233.6" font-size="12" text-anchor="middle">DL-ERROR.</text>
 <text x="401" y="248.67" font-size="12" text-anchor="middle">Indication</text>
 <text x="401" y="263.74" font-size="12" text-anchor="middle">(L)</text>
 <g transform="translate(334 307.22) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
@@ -76,7 +76,7 @@
     <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
   </g>
 </g>
-<text x="575" y="238.82" font-size="12" text-anchor="middle">DL-ERROR</text>
+<text x="575" y="238.82" font-size="12" text-anchor="middle">DL-ERROR.</text>
 <text x="575" y="253.89" font-size="12" text-anchor="middle">Indication</text>
 <text x="575" y="268.96" font-size="12" text-anchor="middle">(M)</text>
 <g transform="translate(508 312.43) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
@@ -97,7 +97,7 @@
     <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
   </g>
 </g>
-<text x="749" y="233.6" font-size="12" text-anchor="middle">DL-ERROR</text>
+<text x="749" y="233.6" font-size="12" text-anchor="middle">DL-ERROR.</text>
 <text x="749" y="248.67" font-size="12" text-anchor="middle">Indication</text>
 <text x="749" y="263.74" font-size="12" text-anchor="middle">(N)</text>
 <g transform="translate(682 307.22) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">

@@ -4,11 +4,8 @@
 <path d="M 75 186 L 75 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <path d="M 75 272 L 75 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <path d="M 75 358 L 75 388" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<g transform="translate(10 130) scale(3.92 2.78) translate(-3.32 -2.47)" style="stroke-width:0.26"><g>
-    <g transform="translate(-5.2697856,-6.7661445)">
-      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l -3.252955,10.4094525 3.122838,9.758862 H 8.5877986 Z" />
-    </g>
-    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 7.9372074,2.5373039 V 22.575502" />
+<g transform="translate(10 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
   </g>
 </g>
 <text x="77" y="152.53" font-size="12" text-anchor="middle">Timer T1</text>
@@ -35,11 +32,8 @@
 <path d="M 249 186 L 249 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <path d="M 249 272 L 249 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <path d="M 249 358 L 249 388" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<g transform="translate(184 130) scale(3.92 2.78) translate(-3.32 -2.47)" style="stroke-width:0.26"><g>
-    <g transform="translate(-5.2697856,-6.7661445)">
-      <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l -3.252955,10.4094525 3.122838,9.758862 H 8.5877986 Z" />
-    </g>
-    <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 7.9372074,2.5373039 V 22.575502" />
+<g transform="translate(184 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
   </g>
 </g>
 <text x="251" y="152.53" font-size="12" text-anchor="middle">Timer T3</text>
@@ -102,7 +96,7 @@
     <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
   </g>
 </g>
-<text x="425" y="496.82" font-size="12" text-anchor="middle">DL-ERROR</text>
+<text x="425" y="496.82" font-size="12" text-anchor="middle">DL-ERROR.</text>
 <text x="425" y="511.89" font-size="12" text-anchor="middle">Indication</text>
 <text x="425" y="526.96" font-size="12" text-anchor="middle">(F)</text>
 <g transform="translate(353 570.43) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
@@ -150,7 +144,7 @@
     <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
   </g>
 </g>
-<text x="923" y="238.53" font-size="12" text-anchor="middle">DL-CONNECT</text>
+<text x="923" y="238.53" font-size="12" text-anchor="middle">DL-CONNECT.</text>
 <text x="923" y="253.6" font-size="12" text-anchor="middle">Indication</text>
 <circle cx="921" cy="318" r="16" fill="#FFFFFF" stroke="#000000"/>
 <text x="921" y="322.2" font-size="12" text-anchor="middle">C</text>
