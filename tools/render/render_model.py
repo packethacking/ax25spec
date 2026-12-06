@@ -74,7 +74,7 @@ STATE_NAMES = {
     "AwaitingRelease": (2, "Awaiting Release"),
     "Connected": (3, "Connected"),
     "TimerRecovery": (4, "Timer Recovery"),
-    "AwaitingV22Connection": (5, "Awaiting v2.2 Connection"),
+    "AwaitingV22Connection": (5, "Awaiting V2.2 Connection"),
 }
 MACHINE_NAMES = {"data_link": "Data Link"}
 

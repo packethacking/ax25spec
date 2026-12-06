@@ -12,12 +12,12 @@
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="77" y="234.53" font-size="12" text-anchor="middle">5 Awaiting v2.2</text>
+<text x="77" y="234.53" font-size="12" text-anchor="middle">5 Awaiting V2.2</text>
 <text x="77" y="249.6" font-size="12" text-anchor="middle">Connection</text>
 <polygon points="40,16 110,16 110,50.72 75,72 40,50.72" fill="#FFFFFF" stroke="#000000"/>
 <text x="75" y="32" font-size="12" text-anchor="middle">Page 5</text>
 <path d="M 75 72 L 75 102" fill="none" stroke="#000000" stroke-width="1"/>
 <path d="M 75 102 L 75 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <path d="M 75 102 L 75 102" fill="none" stroke="#000000" stroke-width="1"/>
-<text x="506" y="54.5" font-size="30" text-anchor="middle">Data Link Awaiting v2.2 Connection State</text>
+<text x="506" y="54.5" font-size="30" text-anchor="middle">Data Link Awaiting V2.2 Connection State</text>
 </svg>

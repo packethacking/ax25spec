@@ -63,7 +63,7 @@
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="527" y="439.74" font-size="12" text-anchor="middle">5 Awaiting v2.2</text>
+<text x="527" y="439.74" font-size="12" text-anchor="middle">5 Awaiting V2.2</text>
 <text x="527" y="454.82" font-size="12" text-anchor="middle">Connection</text>
 <path d="M 699 272 L 699 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <g transform="translate(634 216) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
@@ -114,5 +114,5 @@
 <path d="M 75 102 L 1142 102 L 1142 44 L 1166 44" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <polygon points="1166,9 1200.72,9 1222,44 1200.72,79 1166,79" fill="#FFFFFF" stroke="#000000"/>
 <text x="1188.4" y="44" font-size="12" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 1188.4 44)">Page 4</text>
-<text x="611" y="54.5" font-size="30" text-anchor="middle">Data Link Awaiting v2.2 Connection State</text>
+<text x="611" y="54.5" font-size="30" text-anchor="middle">Data Link Awaiting V2.2 Connection State</text>
 </svg>

@@ -96,7 +96,7 @@
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="251" y="692.53" font-size="12" text-anchor="middle">5 Awaiting v2.2</text>
+<text x="251" y="692.53" font-size="12" text-anchor="middle">5 Awaiting V2.2</text>
 <text x="251" y="707.6" font-size="12" text-anchor="middle">Connection</text>
 <path d="M 573 186 L 573 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <path d="M 573 277.22 L 573 307.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
@@ -157,7 +157,7 @@
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="749" y="406.53" font-size="12" text-anchor="middle">5 Awaiting v2.2</text>
+<text x="749" y="406.53" font-size="12" text-anchor="middle">5 Awaiting V2.2</text>
 <text x="749" y="421.6" font-size="12" text-anchor="middle">Connection</text>
 <path d="M 921 186 L 921 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <path d="M 921 272 L 921 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
@@ -211,7 +211,7 @@
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="1097" y="406.53" font-size="12" text-anchor="middle">5 Awaiting v2.2</text>
+<text x="1097" y="406.53" font-size="12" text-anchor="middle">5 Awaiting V2.2</text>
 <text x="1097" y="421.6" font-size="12" text-anchor="middle">Connection</text>
 <polygon points="214,16 284,16 284,50.72 249,72 214,50.72" fill="#FFFFFF" stroke="#000000"/>
 <text x="249" y="32" font-size="12" text-anchor="middle">Page 4</text>
@@ -224,5 +224,5 @@
 <path d="M 249 102 L 1190 102 L 1190 44 L 1214 44" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <polygon points="1214,9 1248.72,9 1270,44 1248.72,79 1214,79" fill="#FFFFFF" stroke="#000000"/>
 <text x="1236.4" y="44" font-size="12" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 1236.4 44)">Page 5</text>
-<text x="680" y="54.5" font-size="30" text-anchor="middle">Data Link Awaiting v2.2 Connection State</text>
+<text x="680" y="54.5" font-size="30" text-anchor="middle">Data Link Awaiting V2.2 Connection State</text>
 </svg>
