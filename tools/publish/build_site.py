@@ -226,6 +226,13 @@ JS = r"""
       e.preventDefault(); v.zoom(Math.exp(-e.deltaY * 0.0025), e.clientX, e.clientY);
     }, { passive: false });
     box.addEventListener("dblclick", function (e) { v.zoom(2, e.clientX, e.clientY); });
+    // iOS browsers ignore touch-action for pinches and zoom the whole page:
+    // keep touch moves and pinch gestures that start in the figure for the
+    // figure. Taps are untouched, so links still work.
+    box.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
+    ["gesturestart", "gesturechange", "gestureend"].forEach(function (t) {
+      box.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false });
+    });
     box.addEventListener("keydown", function (e) {
       var s = v.scale() * 60, vb = v.vb;
       if (e.key === "+" || e.key === "=") v.zoom(1.4);
