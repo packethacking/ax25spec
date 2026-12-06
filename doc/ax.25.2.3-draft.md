@@ -2196,17 +2196,9 @@ Queues:
 
 **Figure C4.2b Data Link Awaiting Connection State. (Continued)**
 
-![Figure C4.2c Data Link Awaiting Connection State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.2c.svg)
-
-**Figure C4.2c Data Link Awaiting Connection State. (Continued)**
-
 ![Figure C4.3a Data Link Awaiting Release State](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.3a.svg)
 
 **Figure C4.3a Data Link Awaiting Release State.**
-
-![Figure C4.3b Data Link Awaiting Release State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.3b.svg)
-
-**Figure C4.3b Data Link Awaiting Release State. (Continued)**
 
 ![Figure C4.4a Data Link Connected State](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.4a.svg)
 
@@ -2231,10 +2223,6 @@ Queues:
 ![Figure C4.4f Data Link Connected State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.4f.svg)
 
 **Figure C4.4f Data Link Connected State. (Continued)**
-
-![Figure C4.4g Data Link Connected State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.4g.svg)
-
-**Figure C4.4g Data Link Connected State. (Continued)**
 
 ![Figure C4.5a Data Link Timer Recovery State](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.5a.svg)
 
@@ -2264,10 +2252,6 @@ Queues:
 
 **Figure C4.5g Data Link Timer Recovery State. (Continued)**
 
-![Figure C4.5h Data Link Timer Recovery State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.5h.svg)
-
-**Figure C4.5h Data Link Timer Recovery State. (Continued)**
-
 ![Figure C4.6a Data Link Awaiting V2.2 Connection State](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.6a.svg)
 
 **Figure C4.6a Data Link Awaiting V2.2 Connection State.**
@@ -2275,10 +2259,6 @@ Queues:
 ![Figure C4.6b Data Link Awaiting V2.2 Connection State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.6b.svg)
 
 **Figure C4.6b Data Link Awaiting V2.2 Connection State. (Continued)**
-
-![Figure C4.6c Data Link Awaiting V2.2 Connection State (Continued)](../spec-sdl/v2.2-errata/data-link/svg/pages/figc4.6c.svg)
-
-**Figure C4.6c Data Link Awaiting V2.2 Connection State. (Continued)**
 
 ![Figure C4.7a Data Link Subroutines](media/ax.25.2.3-draft/figc4.7a.png)
 

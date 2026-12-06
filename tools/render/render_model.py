@@ -55,7 +55,10 @@ AREA_W = (PAGE_W_MM - 2 * PAGE_MARGIN_MM) / MM_PER_UNIT
 AREA_H = (PAGE_H_MM - 2 * PAGE_MARGIN_MM) / MM_PER_UNIT
 
 # Layout, in units.
-PITCH = 160.0  # lane width; lane boundaries are the gutters
+PITCH = 160.0  # nominal lane width
+LANE_GAP = 26.0  # between the widest symbols of neighbouring lanes; the gutter
+TERM_W = 112.0
+SHARE_MIN = 3  # symbols a tail needs before two events share it
 BOX_W, BOX_H = 130.0, 56.0
 DEC_W, DEC_H = 140.0, 84.0
 GAP_Y = 30.0
@@ -64,6 +67,7 @@ HEADER_H = 130.0  # title, state symbol and bus above the event heads
 PIECE_GAP = 24.0
 MAX_GROUP_LINES = 5
 TITLE_SIZE = 30.0
+BAND_GAP = 60.0  # above a second row of event heads, for its bus
 LINE = TEXT * rgs.LINE_PITCH
 
 # Data Link state numbers and names, as the figures print them. The model
@@ -254,7 +258,10 @@ def step_node(step, decisions):
         return n
     if "decision" in step:
         q = decisions[step["decision"]]["question"]
-        n = N("decision", [" ".join(q.split())], "Test or decision", key=("d", step["decision"]))
+        # Keyed by what the decision tests, not its id: the transcription
+        # gives each event's copy of a test its own id (rr_..., rnr_...).
+        n = N("decision", [" ".join(q.split())], "Test or decision",
+              key=("d", decisions[step["decision"]]["predicate"]))
         return n
     if "loop_while" in step:
         q = decisions[step["loop_while"]]["question"]
@@ -306,38 +313,19 @@ def loop_body(steps, decisions, loop):
     return first
 
 
-def share_tails(head):
-    """Merge identical subtrees into one (joins). Terminals stay separate,
-    as the printed figures repeat them."""
-    canon = {}
-    memo = {}
-
-    def key(n):
-        if n.uid in memo:
-            return memo[n.uid]
-        n.kids = [(lb, visit(c)) for lb, c in n.kids]
-        k = (n.kind, n.shape, tuple(n.lines), n.key,
-             tuple((lb, key(c)) for lb, c in n.kids))
-        memo[n.uid] = k
-        return k
-
-    def visit(n):
-        k = key(n)
-        if n.kind == "term":
-            return n
-        return canon.setdefault(k, n)
-
-    key(head)
-    return head
-
-
-def group_boxes(head):
+def group_boxes(heads):
     """Merge chains of processing boxes into one multi-line box."""
+    everything, seen = [], set()
+    for h in heads:
+        for n in walk(h):
+            if n.uid not in seen:
+                seen.add(n.uid)
+                everything.append(n)
     parents = {}
-    for n in walk(head):
+    for n in everything:
         for _, c in n.kids:
             parents[c.uid] = parents.get(c.uid, 0) + 1
-    for n in walk(head):
+    for n in everything:
         while (n.kind == "box" and n.shape == ACTION_SHAPE["processing"]
                and len(n.kids) == 1 and not getattr(n, "loop_back", None)):
             c = n.kids[0][1]
@@ -349,7 +337,6 @@ def group_boxes(head):
             n.kids = c.kids
             if getattr(c, "loop_back", None):
                 n.loop_back = c.loop_back
-    return head
 
 
 def walk(head):
@@ -430,7 +417,7 @@ def size(n):
     elif n.kind == "conn_out":
         n.w, n.h = CONN_W, CONN_H
     elif n.kind == "term":
-        n.w, n.h = BOX_W, 48.0
+        n.w, n.h = TERM_W, 48.0
     else:
         n.w = BOX_W
         n.h = max(BOX_H, len(wrapped(n)) * LINE + 16)
@@ -440,15 +427,19 @@ def size(n):
 
 
 class Piece:
-    """An event column, or a continuation cut off one."""
+    """An event column (or a group of events sharing symbols, each with its
+    own head under the bus), or a continuation cut off one."""
 
-    def __init__(self, root, event):
-        self.root, self.event = root, event
-        self.cont = root.kind != "head"
+    def __init__(self, heads, event):
+        self.heads = heads if isinstance(heads, list) else [heads]
+        self.root, self.event = self.heads[0], event
+        self.cont = self.root.kind != "head"
         self.nodes = []
         self.edges = []  # (src, dst, label, route points)
         self.lanes = 1
+        self.width = PITCH
         self.height = 0.0
+        self.px = self.py = 0.0  # position on its page
         self.letter = None
         self.page = None
 
@@ -468,7 +459,7 @@ def layout_piece(p, roots):
     must be cut into continuations (unroutable joins), or []."""
     top0 = CONN_H + GAP_Y if p.cont else 0.0
     # Collect this piece's nodes; replace edges into other pieces.
-    nodes, seen, stack = [], set(), [p.root]
+    nodes, seen, stack = [], set(), list(reversed(p.heads))
     out_of = {}
     while stack:
         n = stack.pop()
@@ -478,7 +469,7 @@ def layout_piece(p, roots):
         nodes.append(n)
         kids = []
         for lb, c in n.kids:
-            if c is not p.root and c.uid in roots:
+            if c.uid in roots and roots[c.uid] is not p:
                 stub = out_of.get((n.uid, lb))
                 if stub is None:
                     stub = N("conn_out", [], None)
@@ -512,8 +503,9 @@ def layout_piece(p, roots):
     indeg = {n.uid: len(parents[n.uid]) for n in nodes}
     for n in nodes:
         n.top = 0.0
-    ready = [p.root]
-    p.root.top = top0
+    ready = list(p.heads)
+    for h in p.heads:
+        h.top = top0
     while ready:
         n = ready.pop(0)
         for _, c in order_kids_p(n, sz):
@@ -561,14 +553,37 @@ def layout_piece(p, roots):
             members += sub_members
         return entries, members
 
-    entries, members = fp(p.root)
+    entries, members = fp(p.heads[0])
+    last = 0
+    for h in p.heads[1:]:
+        # Further heads of a group go to the right, in order, as close as
+        # their symbols allow.
+        sub_entries, sub_members = fp(h)
+        k = last + 1
+        while not free(entries, [(la + k, a0, a1) for la, a0, a1 in sub_entries]):
+            k += 1
+        for m in sub_members:
+            m.rel += k
+        entries += [(la + k, a0, a1) for la, a0, a1 in sub_entries]
+        members += sub_members
+        last = k
     lo = min(m.rel for m in members)
     for m in nodes:
         m.lane = m.rel - lo
-        m.x = m.lane * PITCH + (PITCH - m.w) / 2
+    p.lanes = max(m.lane for m in nodes) + 1
+    # Each lane is as wide as its widest symbol, so a lane of terminals is
+    # narrower than one with a decision in it.
+    lane_w = [LANE_GAP + max((m.w for m in nodes if m.lane == la), default=BOX_W)
+              for la in range(p.lanes)]
+    lane_x = [0.0]
+    for w_ in lane_w:
+        lane_x.append(lane_x[-1] + w_)
+    for m in nodes:
+        m.lane_l, m.lane_r = lane_x[m.lane], lane_x[m.lane + 1]
+        m.x = m.lane_l + (lane_w[m.lane] - m.w) / 2
         m.y = m.top
     p.nodes = nodes
-    p.lanes = max(m.lane for m in nodes) + 1
+    p.width = lane_x[-1]
     p.height = max(m.bottom for m in nodes)
 
     # Edges.
@@ -643,14 +658,20 @@ def join_routes(s, t, side):
         cy = s.y + s.h / 2
         if cx(t) > s.x + s.w and t.y > cy + 10:
             yield [(s.x + s.w, cy), (cx(t), cy), (cx(t), t.y)]
-        gx = (s.lane + 1) * PITCH
+        gx = s.lane_r
         yield [(s.x + s.w, cy), (gx, cy), (gx, my), (cx(t), my), (cx(t), t.y)]
     else:
         yield [(cx(s), s.bottom), (cx(s), my), (cx(t), my), (cx(t), t.y)]
+    # Round the obstacles: out to a gutter beside the target, down it, and
+    # in along a merge line just above the target.
+    y0 = (s.y + s.h / 2) if side else s.bottom + 12
+    start = [(s.x + s.w, y0)] if side else [(cx(s), s.bottom), (cx(s), y0)]
+    for g in sorted((t.lane_l, t.lane_r), key=lambda g: abs(g - cx(s))):
+        yield start + [(g, y0), (g, my), (cx(t), my), (cx(t), t.y)]
 
 
 def loop_back_route(last, loop):
-    gx = loop.lane * PITCH
+    gx = loop.lane_l
     return [(cx(last), last.bottom), (cx(last), last.bottom + 12), (gx, last.bottom + 12),
             (gx, loop.y - 12), (cx(loop), loop.y - 12), (cx(loop), loop.y)]
 
@@ -667,7 +688,7 @@ def best_cut(pc, roots, limit):
     cands = []
     for n in pc.nodes:
         for _, c in n.pkids:
-            if c.kind in ("conn_out", "term") or c is pc.root or c.uid in roots:
+            if c.kind in ("conn_out", "term") or c in pc.heads or c.uid in roots:
                 continue
             if c not in cands:
                 cands.append(c)
@@ -706,16 +727,73 @@ def pc_nodes_from(c, roots):
     return seen
 
 
+def share_events(events):
+    """Share identical tails: any size within one event, and SHARE_MIN
+    symbols or more between neighbouring events (a run of consecutive
+    events in model order), as the printed figures merge e.g. RR and RNR.
+    Returns the events grouped by what they share, in model order."""
+    memo = {}
+
+    def skey(n):
+        """Structural key and size of the subtree under n."""
+        if n.uid not in memo:
+            subs = [(lb, skey(c)) for lb, c in n.kids]
+            k = (n.kind, n.shape, tuple(n.lines), n.key, tuple((lb, kk) for lb, (kk, _) in subs))
+            memo[n.uid] = (k, (n.kind != "term") + sum(sz_ for _, (_, sz_) in subs))
+        return memo[n.uid]
+
+    order = {on: i for i, (on, _) in enumerate(events)}
+    where = {}
+    for on, h in events:
+        for n in walk(h):
+            k, size_ = skey(n)
+            if n.kind != "term" and size_ >= SHARE_MIN:
+                where.setdefault(k, set()).add(order[on])
+    shareable = {k for k, idx in where.items() if max(idx) - min(idx) + 1 == len(idx)}
+
+    canon, users, done = {}, {}, set()
+
+    def visit(n, on):
+        k, _ = skey(n)
+        if n.kind == "term":
+            return n
+        c = canon.setdefault(k if k in shareable else (on, k), n)
+        users.setdefault(c.uid, set()).add(on)
+        if c.uid not in done:
+            done.add(c.uid)
+            c.kids = [(lb, visit(x, on)) for lb, x in c.kids]
+        return c
+
+    for on, h in events:
+        visit(h, on)
+    parent = {on: on for on, _ in events}
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    for ons in users.values():
+        ons = sorted(ons)
+        for o in ons[1:]:
+            parent[find(o)] = find(ons[0])
+    groups = {}
+    for on, h in events:
+        groups.setdefault(find(on), []).append((on, h))
+    return list(groups.values())
+
+
 def build_state(model):
     events = build_events(model)
-    for _, h in events:
-        share_tails(h)
-        group_boxes(h)
+    groups = share_events(events)
+    group_boxes([h for _, h in events])
     roots = {}  # uid -> Piece
     pieces = []
-    for on, h in events:
-        pc = Piece(h, on)
-        roots[h.uid] = pc
+    for g in groups:
+        pc = Piece([h for _, h in g], g[0][0])
+        for _, h in g:
+            roots[h.uid] = pc
         pieces.append(pc)
     limit = AREA_H - HEADER_H - 25
     changed = True
@@ -726,12 +804,17 @@ def build_state(model):
             cut = layout_piece(pc, roots)
             if not cut and pc.height > limit:
                 cut = [best_cut(pc, roots, limit)]
-            # A node reached from two pieces must start a piece of its own.
+            # A node reached from two pieces must start a piece of its own;
+            # only the first such node on each path, not everything below it.
+            dup = set()
             for n in pc.nodes:
-                if n.kind == "conn_out" or n is pc.root:
+                if n.kind == "conn_out" or n in pc.heads:
                     continue
                 if owner.setdefault(n.uid, pc) is not pc:
-                    cut.append(n)
+                    dup.add(n.uid)
+            if dup:
+                inner = {c.uid for n in pc.nodes if n.uid in dup for _, c in n.pkids}
+                cut += [n for n in pc.nodes if n.uid in dup and n.uid not in inner]
             for c in cut:
                 if c.uid not in roots:
                     np_ = Piece(c, pc.event)
@@ -742,12 +825,10 @@ def build_state(model):
 
 
 def paginate(events, pieces, roots):
-    """Pack pieces left to right onto pages, each event column followed by
-    its continuations in reading order, so a continuation sits beside its
-    source whenever it fits."""
-    def width(pc):
-        return pc.lanes * PITCH
-
+    """Place pieces on pages. Event columns go along the top row under the
+    bus, in model order. Each continuation follows its source in reading
+    order and goes wherever it fits on the current page, preferring the
+    space under shorter columns, so the top row stays free for events."""
     seq, seen = [], set()
 
     def emit(pc):
@@ -766,16 +847,75 @@ def paginate(events, pieces, roots):
 
     # Room left after the margins and the bus's off-page connector.
     usable = AREA_W - 2 * PIECE_GAP - CONN_H - 50
-    pages, page, used = [], [], 0.0
+    limit = AREA_H - HEADER_H - 25
+
+    def new_page():
+        return {"pieces": [], "sky": [(0.0, usable, 0.0)], "ev_right": 0.0, "band": 0.0}
+
+    def fit(pg, w, h, event):
+        band = pg["band"]
+        best = None
+        for x in sorted({x0 for x0, _, _ in pg["sky"]} | {pg["ev_right"]}):
+            if (event and x < pg["ev_right"]) or x + w > usable + 0.01:
+                continue
+            y = max((sh for x0, x1, sh in pg["sky"] if x0 < x + w - 0.01 and x < x1 - 0.01),
+                    default=0.0)
+            if event:
+                if y > band + 0.01:
+                    continue
+                y = band
+            if y + h > limit:
+                continue
+            # A continuation keeps out of the open part of the event row
+            # when it can.
+            blocks = int(y <= band + 0.01 and x + 0.01 >= pg["ev_right"])
+            score = (0, y, x) if event else (blocks, y, x)
+            if best is None or score < best[0]:
+                best = (score, x, y)
+        return None if best is None else best[1:]
+
+    def new_band(pg, h):
+        """Open a second (third...) row of events below everything on the
+        page, fed by the bus. False if it would not fit."""
+        top = max(sh for _, _, sh in pg["sky"]) + BAND_GAP
+        if not pg["pieces"] or top + h > limit:
+            return False
+        pg["sky"] = [(0.0, usable, top)]
+        pg["band"], pg["ev_right"] = top, 0.0
+        return True
+
+    def occupy(pg, x, w, top):
+        sky = []
+        for x0, x1, sh in pg["sky"]:
+            if x1 <= x or x0 >= x + w:
+                sky.append((x0, x1, sh))
+                continue
+            if x0 < x:
+                sky.append((x0, x, sh))
+            if x1 > x + w:
+                sky.append((x + w, x1, sh))
+        sky.append((x, x + w, top))
+        pg["sky"] = sorted(sky)
+
+    pages, page = [], None
     for pc in seq:
-        w = width(pc)
-        if page and used + PIECE_GAP + w > usable:
+        w, h = pc.width + PIECE_GAP, pc.height
+        spot = fit(page, w, h, not pc.cont) if page else None
+        if spot is None and page and not pc.cont and new_band(page, h):
+            spot = fit(page, w, h, True)
+        if spot is None:
+            page = new_page()
             pages.append(page)
-            page, used = [], 0.0
-        used += (PIECE_GAP if page else 0.0) + w
-        page.append(pc)
-    if page:
-        pages.append(page)
+            spot = fit(page, w, h, not pc.cont) or (0.0, 0.0)
+        x, y = spot
+        pc.px, pc.py = x, y
+        pc.band_top = page["band"]
+        occupy(page, x, w, y + h + 2 * PIECE_GAP)
+        if not pc.cont:
+            page["ev_right"] = x + w
+        page["pieces"].append(pc)
+    pages = [pg["pieces"] for pg in pages]
+
     for i, page in enumerate(pages, 1):
         for pc in page:
             pc.page = i
@@ -785,9 +925,8 @@ def paginate(events, pieces, roots):
             if n.kind == "conn_out":
                 roots[n.ref.uid].src_pages.add(pc.page)
     letter = 0
-    for i, page in enumerate(pages, 1):
-        for pc in page:
-            pc.page = i
+    for page in pages:
+        for pc in sorted(page, key=lambda q: (q.px, q.py)):
             if pc.cont:
                 pc.letter = chr(ord("A") + letter) if letter < 26 else f"A{chr(ord('A') + letter - 26)}"
                 letter += 1
@@ -905,17 +1044,11 @@ def render_page(pal, model, pages, idx, roots):
     title = f"{machine} {state_name} State"
     events_page = any(not pc.cont for pc in page)
 
-    # Place pieces.
-    x = 0.0
-    oy = HEADER_H if events_page else 70.0
-    offs = {}
-    for pc in page:
-        offs[id(pc)] = x
-        x += pc.lanes * PITCH + PIECE_GAP
-    right = x - PIECE_GAP
+    oy0 = HEADER_H if events_page else 70.0
+    right = max(pc.px + pc.width for pc in page)
 
     for pc in page:
-        ox = offs[id(pc)]
+        ox, oy = pc.px, oy0 + pc.py
         for s, t, lb, pts in pc.edges:
             q = [(a + ox, b + oy) for a, b in pts]
             path(out, q)
@@ -939,10 +1072,16 @@ def render_page(pal, model, pages, idx, roots):
                 connector(out, cx(r) + ox, oy, [f"Page {idx}", pc.letter], sizes)
                 path(out, [(cx(r) + ox, oy + CONN_H), (cx(r) + ox, r.y + oy)])
 
+    oy = oy0
     head_top = oy - 46.0
     if events_page:
         bus_y = oy - 28.0
-        heads = [cx(pc.root) + offs[id(pc)] for pc in page if not pc.cont]
+        bands = {}
+        for pc in page:
+            if not pc.cont:
+                bands.setdefault(pc.py, []).extend(cx(h) + pc.px for h in pc.heads)
+        band_tops = sorted(bands)
+        heads = sorted(bands[band_tops[0]])
         first = heads[0]
 
         def has_events(i):
@@ -962,23 +1101,32 @@ def render_page(pal, model, pages, idx, roots):
             connector(out, first, sym_y - 8, [f"Page {idx}"], sizes)
             path(out, [(first, sym_y - 8 + CONN_H), (first, bus_y)], arrow=False)
             sym_cy = sym_y + 20
-        for hx in heads:
-            path(out, [(hx, bus_y), (hx, oy)])
-        left_x = min(offs[id(pc)] for pc in page)
-        if next_ev is not None:
-            end = right + 20
-            path(out, [(first, bus_y), (end, bus_y), (end, sym_cy), (end + 24, sym_cy)])
-            connector_right(out, end + 24, sym_cy, f"Page {next_ev}", sizes)
-            right = end + 24 + CONN_H
-        else:
-            path(out, [(first, bus_y), (heads[-1], bus_y)], arrow=False)
-        head_top = sym_cy - TITLE_SIZE
+        for bt in band_tops:
+            by = bus_y + bt
+            for hx in bands[bt]:
+                path(out, [(hx, by), (hx, oy + bt)])
+        left_x = min(pc.px for pc in page)
         tw = rgs.est_width(title, TITLE_SIZE)
         if first - CONN_W / 2 - left_x > tw + 40:
             # Continuations on the left leave room above them.
             title_x = left_x + tw / 2
         else:
             title_x = max((left_x + right) / 2, first + BOX_W / 2 + 30 + tw / 2)
+        end = max(right + 20, title_x + tw / 2 + 20)
+        if len(band_tops) > 1:
+            # Further rows hang off a trunk down the right-hand side.
+            path(out, [(first, bus_y), (end, bus_y), (end, bus_y + band_tops[-1])], arrow=False)
+            for bt in band_tops[1:]:
+                path(out, [(end, bus_y + bt), (min(bands[bt]), bus_y + bt)], arrow=False)
+        if next_ev is not None:
+            path(out, [(first, bus_y), (end, bus_y), (end, sym_cy), (end + 24, sym_cy)])
+            connector_right(out, end + 24, sym_cy, f"Page {next_ev}", sizes)
+            right = end + 24 + CONN_H
+        elif len(band_tops) > 1:
+            right = end
+        else:
+            path(out, [(first, bus_y), (heads[-1], bus_y)], arrow=False)
+        head_top = sym_cy - TITLE_SIZE
         title_y = sym_cy + TITLE_SIZE * 0.35
     else:
         title_x = max(right / 2, rgs.est_width(title, TITLE_SIZE) / 2)
@@ -991,17 +1139,19 @@ def render_page(pal, model, pages, idx, roots):
     sizes.append(TITLE_SIZE)
     right = max(right, title_x + rgs.est_width(title, TITLE_SIZE) / 2)
 
-    bottom = max(pc.height for pc in page) + oy
+    bottom = max(pc.py + pc.height for pc in page) + oy
     min_x, min_y = -PIECE_GAP, head_top - 20
     w = max(right + PIECE_GAP - min_x, 1.0)
     h = bottom + 20 - min_y
-    # Fixed scale: every page at MM_PER_UNIT, top-left aligned in the margin.
-    vb_w, vb_h = PAGE_W_MM / MM_PER_UNIT, PAGE_H_MM / MM_PER_UNIT
-    vb_x = min_x - (PAGE_MARGIN_MM / MM_PER_UNIT)
-    vb_y = min_y - (PAGE_MARGIN_MM / MM_PER_UNIT)
+    # Fixed scale and the full A4 width, so text is the same size in every
+    # figure however it is displayed; the height is trimmed to the content.
+    margin = PAGE_MARGIN_MM / MM_PER_UNIT
+    vb_w = PAGE_W_MM / MM_PER_UNIT
+    vb_h = h + 2 * margin
+    vb_x, vb_y = min_x - margin, min_y - margin
     overflow = w > AREA_W + 1 or h > AREA_H + 1
     svg = [
-        f'<svg xmlns="{rgs.SVGNS}" width="{fnum(PAGE_W_MM)}mm" height="{fnum(PAGE_H_MM)}mm" '
+        f'<svg xmlns="{rgs.SVGNS}" width="{fnum(PAGE_W_MM)}mm" height="{fnum(vb_h * MM_PER_UNIT)}mm" '
         f'viewBox="{fnum(vb_x)} {fnum(vb_y)} {fnum(vb_w)} {fnum(vb_h)}" '
         f'font-family="{rgs.FONT_FAMILY}">',
         rgs.ARROW_DEFS,
@@ -1015,14 +1165,17 @@ def render_page(pal, model, pages, idx, roots):
 
 
 def model_paths(model):
-    """The transcription's paths, as comparable tuples."""
+    """The transcription's paths, as comparable tuples. Decisions compare by
+    what they test, as they are drawn."""
+    pred = {k: d["predicate"] for k, d in model["decisions"].items()}
+
     def steps(path):
         out = []
         for s in path:
             if "action" in s:
                 out.append(("a", s["action"], s["kind"]))
             elif "decision" in s:
-                out.append(("d", s["decision"], s["branch"]))
+                out.append(("d", pred[s["decision"]], s["branch"]))
             else:
                 out.append(("l", s["loop_while"], tuple(steps(s["body"]))))
         return out
