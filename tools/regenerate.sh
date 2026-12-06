@@ -4,7 +4,8 @@
 #   graphml -> spec-sdl/**/svg/    (tools/render/render_all.py)
 #   doc/figure-src/*.seq -> the v2.3 draft's sequence diagrams
 #              (tools/render/render_sequence.py)
-#   yaml    -> the v2.3 draft's SDL figures and figure entries, and the
+#   yaml    -> the v2.3 draft's SDL figures and figure entries, its state
+#              tables (between the GENERATED state-tables markers), and the
 #              whole-state figures the site's viewer shows (ax25sdl
 #              Packet.Sdl.Render, into doc/media/ax.25.2.3-draft/ and its whole/)
 #
@@ -42,4 +43,4 @@ dotnet run --no-build --project "$tooling/codegen/src/Packet.Sdl.Render" --confi
   --spec-sdl spec-sdl -o doc/media/ax.25.2.3-draft --doc doc/ax.25.2.3-draft.md \
   --whole doc/media/ax.25.2.3-draft/whole >/dev/null
 
-echo "regenerated: yaml, graphml renders, draft figures, sequence diagrams"
+echo "regenerated: yaml, graphml renders, draft figures, state tables, sequence diagrams"
