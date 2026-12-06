@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="114.87mm" viewBox="-94.87 -76.87 2104.72 814.02" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/></marker></defs>
+<rect x="-94.87" y="-76.87" width="2104.72" height="814.02" fill="#FFFFFF"/>
+<path d="M 78 292.29 L 78 322.29" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<g transform="translate(13 216) scale(1.1 1.32) translate(-1 -1)" style="stroke-width:0.76"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="80" y="233.6" font-size="12" text-anchor="middle">Stop T3</text>
+<text x="80" y="248.67" font-size="12" text-anchor="middle">Start T1</text>
+<text x="80" y="263.74" font-size="12" text-anchor="middle">Clear Acknowledge</text>
+<text x="80" y="278.82" font-size="12" text-anchor="middle">Pending</text>
+<g transform="translate(22 322.29) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="80" y="340.82" font-size="12" text-anchor="middle">4 Timer</text>
+<text x="80" y="355.89" font-size="12" text-anchor="middle">Recovery</text>
+<polygon points="43,130 113,130 113,164.72 78,186 43,164.72" fill="#FFFFFF" stroke="#000000"/>
+<text x="78" y="146" font-size="12" text-anchor="middle">Page 7</text>
+<text x="78" y="161.07" font-size="12" text-anchor="middle">E</text>
+<path d="M 78 186 L 78 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 78 560.29 L 78 590.29" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<g transform="translate(13 504.29) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
+  </g>
+</g>
+<text x="80" y="526.82" font-size="12" text-anchor="middle">LM-DATA.</text>
+<text x="80" y="541.89" font-size="12" text-anchor="middle">Request</text>
+<circle cx="78" cy="606.29" r="16" fill="#FFFFFF" stroke="#000000"/>
+<text x="78" y="610.49" font-size="12" text-anchor="middle">E</text>
+<polygon points="43,418.29 113,418.29 113,453.01 78,474.29 43,453.01" fill="#FFFFFF" stroke="#000000"/>
+<text x="78" y="434.29" font-size="12" text-anchor="middle">Page 7</text>
+<text x="78" y="449.36" font-size="12" text-anchor="middle">F</text>
+<path d="M 78 474.29 L 78 504.29" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 258 186 L 258 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<g transform="translate(193 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
+  </g>
+</g>
+<text x="260" y="152.53" font-size="12" text-anchor="middle">All Other</text>
+<text x="260" y="167.6" font-size="12" text-anchor="middle">Primitives</text>
+<g transform="translate(202 216) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="260" y="234.53" font-size="12" text-anchor="middle">4 Timer</text>
+<text x="260" y="249.6" font-size="12" text-anchor="middle">Recovery</text>
+<path d="M 438 186 L 438 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<g transform="translate(373 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
+  </g>
+</g>
+<text x="440" y="152.53" font-size="12" text-anchor="middle">All Other</text>
+<text x="440" y="167.6" font-size="12" text-anchor="middle">Primitives</text>
+<g transform="translate(382 216) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="440" y="234.53" font-size="12" text-anchor="middle">4 Timer</text>
+<text x="440" y="249.6" font-size="12" text-anchor="middle">Recovery</text>
+<polygon points="223,16 293,16 293,50.72 258,72 223,50.72" fill="#FFFFFF" stroke="#000000"/>
+<text x="258" y="32" font-size="12" text-anchor="middle">Page 7</text>
+<path d="M 258 72 L 258 102" fill="none" stroke="#000000" stroke-width="1"/>
+<path d="M 258 102 L 258 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 438 102 L 438 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 258 102 L 438 102" fill="none" stroke="#000000" stroke-width="1"/>
+<text x="605" y="54.5" font-size="30" text-anchor="middle">Data Link Timer Recovery State</text>
+</svg>

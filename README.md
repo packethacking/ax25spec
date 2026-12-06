@@ -29,6 +29,8 @@ The source documents are in [/src](src).
 
 The derived-artifact chain: **graphml → yaml happens here** — CI's `transcribe-drift` job regenerates the yaml with the [packet-net/ax25sdl](https://github.com/packet-net/ax25sdl) tooling commit pinned in [.github/ax25sdl-tooling-ref](.github/ax25sdl-tooling-ref) and fails on drift. **yaml → generated code happens downstream** in packet-net/ax25sdl, which consumes this repo as a pinned git submodule and emits ready-to-use state tables for C#, TypeScript, Go, Rust, C, Python and JSON. Figure/spec changes are made **here**; a pin-bump PR in ax25sdl then regenerates the language backends.
 
+The v2.3 draft's SDL figures (C1.1 and C4.1 to C4.7, in `doc/media/ax.25.2.3-draft/figc*.svg`) are drawn from the transcriptions by ax25sdl's `Packet.Sdl.Render`, and CI's `pages-drift` job regenerates them, with the draft's figure entries, at the pinned tooling commit. After a transcription change, regenerate them from an ax25sdl checkout: `dotnet run --project codegen/src/Packet.Sdl.Render -- --spec-sdl <this-repo>/spec-sdl -o <this-repo>/doc/media/ax.25.2.3-draft --doc <this-repo>/doc/ax.25.2.3-draft.md`.
+
 The transcription discipline (shape classes, encode-then-verify, revision provenance) is documented in ax25sdl's [docs/](https://github.com/packet-net/ax25sdl/tree/main/docs) (`sdl-primer.md`, `sdl-transcription-runbook.md`).
 
 ### Reviewing a figure change — `tools/svgdiff/`

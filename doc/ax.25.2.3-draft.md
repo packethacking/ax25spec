@@ -29,6 +29,7 @@ Copyright (c) 1997 by Tucson Amateur Packet Radio Corporation. Portions Copyrigh
 | Appendix C1.2, Figure C1.1 | The "Signal reception from Lower Layer" / "Signal Reception from Upper Layer" labels on the two input-symbol examples were swapped in the published v2.2 figure, contradicting the notch convention described in the C1.2 text. The figure carried in this draft is corrected, with a clarifying footer added ("Upper layer left, lower layer right; signal generation = outwards point, reception = inwards point"). The v2.2.4 transcription retains the original figure verbatim. | Tom Fanning, M0LTE | 1 June 2026 | groups.io: [Fig C1.1 labels](https://groups.io/g/ax25/topic/119518085); issue [#37](https://github.com/packethacking/ax25spec/issues/37) |
 | Title page, revision history | Renumbered from "Version 2.3 Revision 1" (v2.3.1) to "Version 2.3 Revision 0" (v2.3.0): the working group's first v2.3 release will be v2.3.0, and iterations of this draft are tagged `ax25-v2.3.0.N`. | Tom Fanning, M0LTE | 16 July 2026 | PR [#75](https://github.com/packethacking/ax25spec/pull/75) |
 | §4.4.2, §6.4.4.1, §6.4.4.2, Figures C4.4 and C4.5 | Out-of-window duplicate-discard guard added to the I-frame receive path. Figures C4.4 (Connected) and C4.5 (Timer Recovery) gain a "V(r) < N(s) < V(r) + k?" decision on the out-of-sequence arm: an N(S) outside the receive window is a duplicate of an already-acknowledged I frame and is discarded without raising a REJ/SREJ exception, with a response (RR F=1) only to a poll — the bound is the window size k granted by the receiver, never a constant. §4.4.2 now states this disposal explicitly and §6.4.4.1/§6.4.4.2 carry the matching window qualifier (previously §6.4.4.2 read literally ordered an SREJ for *any* N(S) ≠ V(R), letting a stale duplicate raise an unsatisfiable SREJ exception that §4.4.4 then re-sends on every poll — observed on air, 2026-09-09). Matches X.25 §2.4.6.4(a). | Tom Fanning, M0LTE | 9 September 2026 | issue [#40](https://github.com/packethacking/ax25spec/issues/40) |
+| Appendix C1.2, Figures C1.1 and C4.1 to C4.7 | The Data Link state and subroutine figures are redrawn from the machine-readable transcription of each state that the working group's code generators use, with automatic layout, so the printed figures and the reference implementations follow one model. Each state is paginated afresh on A4 at the v2.2 figures' text size, so some figures run to more pages than in v2.2 and long sequences continue through connectors, now defined in Appendix C1.2. Primitives in the figures use SDL dot notation, as in the text. Figure C1.1 is redrawn by the same tool, so its symbols match the figures exactly; it adds timer expiry and the two connectors, and corrects its examples for signal generation to the upper and lower layers, which were swapped. | Tom Fanning, M0LTE | 6 December 2026 | spec-sdl/v2.2-errata/data-link/yaml; packet-net/ax25sdl PR [#142](https://github.com/packet-net/ax25sdl/pull/142) |
 
 Original: 1993 Version 1
 
@@ -1753,7 +1754,9 @@ The test symbol is used for branching. The text written within the symbol is pos
 The subroutine symbol is used to encapsulate frequently used sequences of steps; the name of the subroutine is written within the symbol. The expansion of the subroutine is listed at the end of the SDL machine description. Subroutine expansions begin with a subroutine start symbol,
 flow down the page through the specified sequence of operations, and end with the return-from-subroutine symbol. Note that subroutines are not permitted to contain states, nor are they permitted to branch into different return legs. Each subroutine has a single point of return.
 
-![Figure C1.1 SDL Symbol Definitions](media/ax.25.2.3-draft/figc1.1.png)
+Where a sequence of operations does not fit on one page, it continues through a connector. A small circle containing a letter joins two points on the same page. A connector labelled with a page number and a letter joins a point to the page where the sequence continues, and the same label marks the place it resumes. A connector at the right-hand end of the line below the state symbol shows the page where further input signals for that state begin. Page numbers count the pages of one figure: page 2 of Figure C4.5 is Figure C4.5b.
+
+![Figure C1.1 SDL Symbol Definitions](media/ax.25.2.3-draft/figc1.1.svg)
 
 **Figure C1.1 SDL Symbol Definitions**
 
@@ -2177,63 +2180,91 @@ Timers:
 Queues:
 - I Frame Queue — queue of information to be transmitted in I frames.
 
-![Figure C4.1 Data Link Disconnected State](media/ax.25.2.3-draft/figc4.1.png)
+![Figure C4.1a Data Link Disconnected State](media/ax.25.2.3-draft/figc4.1a.svg)
 
-**Figure C4.1 Data Link Disconnected State.**
+**Figure C4.1a Data Link Disconnected State.**
 
-![Figure C4.2 Data Link Awaiting Connection State](media/ax.25.2.3-draft/figc4.2.jpeg)
+![Figure C4.1b Data Link Disconnected State (Continued)](media/ax.25.2.3-draft/figc4.1b.svg)
 
-**Figure C4.2 Data Link Awaiting Connection State.**
+**Figure C4.1b Data Link Disconnected State. (Continued)**
 
-![Figure C4.3 Data Link Awaiting Release State](media/ax.25.2.3-draft/figc4.3.png)
+![Figure C4.2a Data Link Awaiting Connection State](media/ax.25.2.3-draft/figc4.2a.svg)
 
-**Figure C4.3 Data Link Awaiting Release State.**
+**Figure C4.2a Data Link Awaiting Connection State.**
 
-![Figure C4.4a Data Link Connected State](media/ax.25.2.3-draft/figc4.4a.png)
+![Figure C4.2b Data Link Awaiting Connection State (Continued)](media/ax.25.2.3-draft/figc4.2b.svg)
+
+**Figure C4.2b Data Link Awaiting Connection State. (Continued)**
+
+![Figure C4.3a Data Link Awaiting Release State](media/ax.25.2.3-draft/figc4.3a.svg)
+
+**Figure C4.3a Data Link Awaiting Release State.**
+
+![Figure C4.4a Data Link Connected State](media/ax.25.2.3-draft/figc4.4a.svg)
 
 **Figure C4.4a Data Link Connected State.**
 
-![Figure C4.4b Data Link Connected State. (Continued)](media/ax.25.2.3-draft/figc4.4b.png)
+![Figure C4.4b Data Link Connected State (Continued)](media/ax.25.2.3-draft/figc4.4b.svg)
 
 **Figure C4.4b Data Link Connected State. (Continued)**
 
-![Figure C4.4c Data Link Connected State. (Continued)](media/ax.25.2.3-draft/figc4.4c.png)
+![Figure C4.4c Data Link Connected State (Continued)](media/ax.25.2.3-draft/figc4.4c.svg)
 
 **Figure C4.4c Data Link Connected State. (Continued)**
 
-![Figure C4.5a Data Link Timer Recovery State](media/ax.25.2.3-draft/figc4.5a.png)
+![Figure C4.4d Data Link Connected State (Continued)](media/ax.25.2.3-draft/figc4.4d.svg)
+
+**Figure C4.4d Data Link Connected State. (Continued)**
+
+![Figure C4.4e Data Link Connected State (Continued)](media/ax.25.2.3-draft/figc4.4e.svg)
+
+**Figure C4.4e Data Link Connected State. (Continued)**
+
+![Figure C4.4f Data Link Connected State (Continued)](media/ax.25.2.3-draft/figc4.4f.svg)
+
+**Figure C4.4f Data Link Connected State. (Continued)**
+
+![Figure C4.5a Data Link Timer Recovery State](media/ax.25.2.3-draft/figc4.5a.svg)
 
 **Figure C4.5a Data Link Timer Recovery State.**
 
-![Figure C4.5b Data Link Timer Recovery State. (Continued)](media/ax.25.2.3-draft/figc4.5b.png)
+![Figure C4.5b Data Link Timer Recovery State (Continued)](media/ax.25.2.3-draft/figc4.5b.svg)
 
 **Figure C4.5b Data Link Timer Recovery State. (Continued)**
 
-![Figure C4.5c Data Link Timer Recovery State. (Continued)](media/ax.25.2.3-draft/figc4.5c.png)
+![Figure C4.5c Data Link Timer Recovery State (Continued)](media/ax.25.2.3-draft/figc4.5c.svg)
 
 **Figure C4.5c Data Link Timer Recovery State. (Continued)**
 
-![Figure C4.5d Data Link Timer Recovery State. (Continued)](media/ax.25.2.3-draft/figc4.5d.png)
+![Figure C4.5d Data Link Timer Recovery State (Continued)](media/ax.25.2.3-draft/figc4.5d.svg)
 
 **Figure C4.5d Data Link Timer Recovery State. (Continued)**
 
-![Figure C4.5e Data Link Timer Recovery State. (Continued)](media/ax.25.2.3-draft/figc4.5e.png)
+![Figure C4.5e Data Link Timer Recovery State (Continued)](media/ax.25.2.3-draft/figc4.5e.svg)
 
 **Figure C4.5e Data Link Timer Recovery State. (Continued)**
 
-![Figure C4.6a Data Link Awaiting V2.2 Connection State](media/ax.25.2.3-draft/figc4.6a.jpeg)
+![Figure C4.5f Data Link Timer Recovery State (Continued)](media/ax.25.2.3-draft/figc4.5f.svg)
+
+**Figure C4.5f Data Link Timer Recovery State. (Continued)**
+
+![Figure C4.5g Data Link Timer Recovery State (Continued)](media/ax.25.2.3-draft/figc4.5g.svg)
+
+**Figure C4.5g Data Link Timer Recovery State. (Continued)**
+
+![Figure C4.6a Data Link Awaiting V2.2 Connection State](media/ax.25.2.3-draft/figc4.6a.svg)
 
 **Figure C4.6a Data Link Awaiting V2.2 Connection State.**
 
-![Figure C4.6b Data Link Awaiting V2.2 Connection State (Continued)](media/ax.25.2.3-draft/figc4.6b.png)
+![Figure C4.6b Data Link Awaiting V2.2 Connection State (Continued)](media/ax.25.2.3-draft/figc4.6b.svg)
 
-**Figure C4.6b Data Link Awaiting V2.2 Connection State (Continued)**
+**Figure C4.6b Data Link Awaiting V2.2 Connection State. (Continued)**
 
-![Figure C4.7a Data Link Subroutines](media/ax.25.2.3-draft/figc4.7a.png)
+![Figure C4.7a Data Link Subroutines](media/ax.25.2.3-draft/figc4.7a.svg)
 
 **Figure C4.7a Data Link Subroutines.**
 
-![Figure C4.7b Data Link Subroutines. (Continued)](media/ax.25.2.3-draft/figc4.7b.png)
+![Figure C4.7b Data Link Subroutines (Continued)](media/ax.25.2.3-draft/figc4.7b.svg)
 
 **Figure C4.7b Data Link Subroutines. (Continued)**
 
