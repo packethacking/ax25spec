@@ -75,7 +75,7 @@ jobs:
           if [ -n "$changes" ]; then
             echo "$changes"
             git diff -- 'spec-sdl/*/yaml/*.sdl.yaml'
-            echo "::error::*.sdl.yaml files are out of sync with their *.graphml sources. From a packet-net/ax25sdl checkout at the ref in .github/ax25sdl-tooling-ref, run \`dotnet run --project codegen/src/Packet.Sdl.Transcribe -- -i <this-repo>/spec-sdl/<revision>/<machine>/sdl/ -o <this-repo>/spec-sdl/<revision>/<machine>/yaml/\` for each machine and commit the result."
+            echo "::error::Derived files are out of date. On a branch in this repo the regenerate job pushes the fix; otherwise run tools/regenerate.sh with a packet-net/ax25sdl checkout at the ref in .github/ax25sdl-tooling-ref, and commit the result."
             exit 1
           fi
 
@@ -162,7 +162,7 @@ jobs:
       - name: assert no diff
         run: |
           if ! git diff --exit-code -- 'spec-sdl/**/svg/*'; then
-            echo "::error::Committed SVG renders are out of sync with the graphml sources. Run \`python3 tools/render/render_all.py\` locally and commit the diff."
+            echo "::error::Derived files are out of date. On a branch in this repo the regenerate job pushes the fix; otherwise run tools/regenerate.sh with a packet-net/ax25sdl checkout at the ref in .github/ax25sdl-tooling-ref, and commit the result."
             exit 1
           fi
 
@@ -199,6 +199,6 @@ jobs:
           if [ -n "$changes" ]; then
             echo "$changes"
             git diff --stat -- doc/media/ax.25.2.3-draft doc/ax.25.2.3-draft.md
-            echo "::error::SDL pages are out of date. From a packet-net/ax25sdl checkout at the ref in .github/ax25sdl-tooling-ref, run Packet.Sdl.Render with --spec-sdl, -o and --doc as in this job, and commit the result."
+            echo "::error::Derived files are out of date. On a branch in this repo the regenerate job pushes the fix; otherwise run tools/regenerate.sh with a packet-net/ax25sdl checkout at the ref in .github/ax25sdl-tooling-ref, and commit the result."
             exit 1
           fi
