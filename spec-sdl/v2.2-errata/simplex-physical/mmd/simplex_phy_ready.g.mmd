@@ -22,5 +22,5 @@ stateDiagram-v2
     Ready --> Ready: t04_ph_data_request<br/>on: PH_DATA_request<br/>/ · Discard: Erroneous Primitive
     Ready --> Ready: t05_all_other_primitives__from_upper_layer<br/>on: all_other_primitives__from_upper_layer<br/>/ ⇢ Add to Normal Queue
     Ready --> Ready: t06_t102_expiry<br/>on: T102_expiry<br/>/ · Clear Repeater Up
-    Ready --> Receiving: t07_hw_aos_indication<br/>on: HW_AOS_indication<br/>/ →() Acuisition
+    Ready --> Receiving: t07_hw_aos_indication<br/>on: HW_AOS_indication<br/>/ →() Acquisition
     Ready --> Ready: t08_all_other_primitives__from_lower_layer<br/>on: all_other_primitives__from_lower_layer<br/>/ · Discard: Erroneous Primitive
