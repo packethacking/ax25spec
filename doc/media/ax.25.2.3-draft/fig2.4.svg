@@ -1,28 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="468" height="426" viewBox="0 0 467.9 426.0" font-family="Helvetica, Arial, sans-serif" font-size="13">
-<!-- Generated from doc/figure-src/fig2.4.seq by tools/render/render_sequence.py; edit the source, not this file. -->
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/></marker></defs>
-<rect x="0" y="0" width="467.9" height="426.0" fill="#FFFFFF"/>
-<text x="53.9" y="33.0" text-anchor="middle" font-weight="bold">Station A</text>
-<text x="173.9" y="33.0" text-anchor="middle" font-weight="bold">DLSAP</text>
-<text x="293.9" y="33.0" text-anchor="middle" font-weight="bold">DLSAP</text>
-<text x="413.9" y="33.0" text-anchor="middle" font-weight="bold">Station B</text>
-<line x1="53.9" y1="44.0" x2="53.9" y2="406.0" stroke="#000000" stroke-width="1"/>
-<line x1="173.9" y1="44.0" x2="173.9" y2="406.0" stroke="#000000" stroke-width="1"/>
-<line x1="293.9" y1="44.0" x2="293.9" y2="406.0" stroke="#000000" stroke-width="1"/>
-<line x1="413.9" y1="44.0" x2="413.9" y2="406.0" stroke="#000000" stroke-width="1"/>
-<text x="113.9" y="63.0" text-anchor="middle">DL-CONNECT</text>
-<text x="113.9" y="80.0" text-anchor="middle">.Request</text>
-<path d="M 53.9 88.0 L 171.9 88.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
-<text x="233.9" y="126.0" text-anchor="middle">SABM Frame</text>
-<path d="M 173.9 134.0 L 291.9 134.0" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="2 4" marker-end="url(#arrow)"/>
-<text x="353.9" y="172.0" text-anchor="middle">DL-CONNECT</text>
-<text x="353.9" y="189.0" text-anchor="middle">.Indication</text>
-<path d="M 293.9 197.0 L 411.9 197.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
-<text x="353.9" y="264.0" text-anchor="middle">UA</text>
-<path d="M 413.9 272.0 L 295.9 272.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
-<text x="233.9" y="310.0" text-anchor="middle">UA Frame</text>
-<path d="M 293.9 318.0 L 175.9 318.0" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="2 4" marker-end="url(#arrow)"/>
-<text x="113.9" y="356.0" text-anchor="middle">DL-CONNECT</text>
-<text x="113.9" y="373.0" text-anchor="middle">.Confirm</text>
-<path d="M 173.9 381.0 L 55.9 381.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="942" height="373" viewBox="0 0 942 373" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<!-- Figure 2.4 AX.25 Finite State Machine Model (Multiple Stream, Multiple Radio Ports). Drawn after Bill Beech's drawings (ax25 list, 6 December 2026). -->
+<rect x="0" y="0" width="942" height="373" fill="#FFFFFF"/>
+<g fill="none" stroke="#000000" stroke-width="1.5">
+<rect x="10" y="10" width="922" height="344.0"/>
+<line x1="122.0" y1="10" x2="122.0" y2="354.0"/>
+<line x1="392.0" y1="10.0" x2="392.0" y2="50.0"/>
+<line x1="662.0" y1="10.0" x2="662.0" y2="50.0"/>
+<line x1="122.0" y1="50.0" x2="932.0" y2="50.0" stroke-dasharray="10 7"/>
+<line x1="10.0" y1="50.0" x2="122.0" y2="50.0"/>
+<line x1="392.0" y1="50.0" x2="392.0" y2="90.0"/>
+<line x1="662.0" y1="50.0" x2="662.0" y2="90.0"/>
+<line x1="122.0" y1="90.0" x2="932.0" y2="90.0"/>
+<line x1="10.0" y1="90.0" x2="122.0" y2="90.0"/>
+<line x1="257.0" y1="90.0" x2="257.0" y2="154.0"/>
+<line x1="392.0" y1="90.0" x2="392.0" y2="154.0"/>
+<line x1="527.0" y1="90.0" x2="527.0" y2="154.0"/>
+<line x1="662.0" y1="90.0" x2="662.0" y2="154.0"/>
+<line x1="797.0" y1="90.0" x2="797.0" y2="154.0"/>
+<line x1="122.0" y1="154.0" x2="932.0" y2="154.0" stroke-dasharray="10 7"/>
+<line x1="392.0" y1="154.0" x2="392.0" y2="194.0"/>
+<line x1="662.0" y1="154.0" x2="662.0" y2="194.0"/>
+<line x1="122.0" y1="194.0" x2="932.0" y2="194.0"/>
+<line x1="122.0" y1="234.0" x2="932.0" y2="234.0"/>
+<line x1="527.0" y1="234.0" x2="527.0" y2="274.0"/>
+<line x1="122.0" y1="274.0" x2="932.0" y2="274.0"/>
+<line x1="10.0" y1="274.0" x2="122.0" y2="274.0"/>
+<line x1="527.0" y1="274.0" x2="527.0" y2="314.0"/>
+<line x1="122.0" y1="314.0" x2="932.0" y2="314.0"/>
+<line x1="527.0" y1="314.0" x2="527.0" y2="354.0"/>
+</g>
+<rect x="137.5" y="82.0" width="104.0" height="16" fill="#FFFFFF"/>
+<rect x="268.7" y="82.0" width="111.6" height="16" fill="#FFFFFF"/>
+<rect x="407.5" y="82.0" width="104.0" height="16" fill="#FFFFFF"/>
+<rect x="538.7" y="82.0" width="111.6" height="16" fill="#FFFFFF"/>
+<rect x="670.0" y="82.0" width="119.1" height="16" fill="#FFFFFF"/>
+<rect x="801.2" y="82.0" width="126.6" height="16" fill="#FFFFFF"/>
+<rect x="205.0" y="186.0" width="104.0" height="16" fill="#FFFFFF"/>
+<rect x="475.0" y="186.0" width="104.0" height="16" fill="#FFFFFF"/>
+<rect x="737.5" y="186.0" width="119.1" height="16" fill="#FFFFFF"/>
+<rect x="264.9" y="226.0" width="119.1" height="16" fill="#FFFFFF"/>
+<rect x="662.4" y="226.0" width="134.2" height="16" fill="#FFFFFF"/>
+<rect x="272.5" y="266.0" width="104.0" height="16" fill="#FFFFFF"/>
+<rect x="670.0" y="266.0" width="119.1" height="16" fill="#FFFFFF"/>
+<rect x="261.2" y="306.0" width="126.6" height="16" fill="#FFFFFF"/>
+<rect x="658.6" y="306.0" width="141.7" height="16" fill="#FFFFFF"/>
+<rect x="261.2" y="346.0" width="126.6" height="16" fill="#FFFFFF"/>
+<rect x="658.6" y="346.0" width="141.7" height="16" fill="#FFFFFF"/>
+<g fill="#000000" text-anchor="middle">
+<text x="257.0" y="34.5">User App[0]</text>
+<text x="527.0" y="34.5">User App[1]</text>
+<text x="797.0" y="34.5">User App[...]</text>
+<text x="257.0" y="74.5">Null</text>
+<text x="527.0" y="74.5">Null</text>
+<text x="797.0" y="74.5">Null</text>
+<text x="189.5" y="94.5">( DL SAP[0] )</text>
+<text x="324.5" y="94.5">( MDL SAP[0] )</text>
+<text x="459.5" y="94.5">( DL SAP[1] )</text>
+<text x="594.5" y="94.5">( MDL SAP[1] )</text>
+<text x="729.5" y="94.5">( DL SAP[...] )</text>
+<text x="864.5" y="94.5">( MDL SAP[...] )</text>
+<text x="189.5" y="118.5">Segmenter/</text>
+<text x="189.5" y="134.5">Reassembler SM[0]</text>
+<text x="324.5" y="118.5">Management</text>
+<text x="324.5" y="134.5">Data-Link SM[0]</text>
+<text x="459.5" y="118.5">Segmenter/</text>
+<text x="459.5" y="134.5">Reassembler SM[1]</text>
+<text x="594.5" y="118.5">Management</text>
+<text x="594.5" y="134.5">Data-Link SM[1]</text>
+<text x="729.5" y="118.5">Segmenter/</text>
+<text x="729.5" y="134.5">Reassembler SM[...]</text>
+<text x="864.5" y="118.5">Management</text>
+<text x="864.5" y="134.5">Data-Link SM[...]</text>
+<text x="257.0" y="178.5">Data Link SM[0]</text>
+<text x="527.0" y="178.5">Data Link SM[1]</text>
+<text x="797.0" y="178.5">Data Link SM[...]</text>
+<text x="257.0" y="198.5">( LM SAP[0] )</text>
+<text x="527.0" y="198.5">( LM SAP[1] )</text>
+<text x="797.0" y="198.5">( LM SAP[...] )</text>
+<text x="527.0" y="218.5">Link Multiplexer SM</text>
+<text x="324.5" y="238.5">( HDLC SAP[0] )</text>
+<text x="729.5" y="238.5">( HDLC SAP[...] )</text>
+<text x="324.5" y="258.5">HDLC SM/Hardware[0]</text>
+<text x="729.5" y="258.5">HDLC SM/Hardware[...]</text>
+<text x="324.5" y="278.5">( PH SAP[0] )</text>
+<text x="729.5" y="278.5">( PH SAP[...] )</text>
+<text x="324.5" y="298.5">Physical SM[0]</text>
+<text x="729.5" y="298.5">Physical SM[...]</text>
+<text x="324.5" y="318.5">( MODEM SAP[0] )</text>
+<text x="729.5" y="318.5">( MODEM SAP[...] )</text>
+<text x="324.5" y="338.5">MODEM Software/Hardware[0]</text>
+<text x="729.5" y="338.5">MODEM Software/Hardware[...]</text>
+<text x="324.5" y="358.5">( RADIO SAP[0] )</text>
+<text x="729.5" y="358.5">( RADIO SAP[...] )</text>
+<text x="66.0" y="26.5">Application</text>
+<text x="66.0" y="42.5">Layer 7</text>
+<text x="66.0" y="74.5">Layer 3-6</text>
+<text x="66.0" y="178.5">Data Link</text>
+<text x="66.0" y="194.5">Layer 2</text>
+<text x="66.0" y="310.5">Physical</text>
+<text x="66.0" y="326.5">Layer 1</text>
+</g>
 </svg>

@@ -31,10 +31,11 @@ Copyright (c) 1997 by Tucson Amateur Packet Radio Corporation. Portions Copyrigh
 | §4.4.2, §6.4.4.1, §6.4.4.2, Figures C4.4 and C4.5 | Out-of-window duplicate-discard guard added to the I-frame receive path. Figures C4.4 (Connected) and C4.5 (Timer Recovery) gain a "V(r) < N(s) < V(r) + k?" decision on the out-of-sequence arm: an N(S) outside the receive window is a duplicate of an already-acknowledged I frame and is discarded without raising a REJ/SREJ exception, with a response (RR F=1) only to a poll — the bound is the window size k granted by the receiver, never a constant. §4.4.2 now states this disposal explicitly and §6.4.4.1/§6.4.4.2 carry the matching window qualifier (previously §6.4.4.2 read literally ordered an SREJ for *any* N(S) ≠ V(R), letting a stale duplicate raise an unsatisfiable SREJ exception that §4.4.4 then re-sends on every poll — observed on air, 2026-09-09). Matches X.25 §2.4.6.4(a). | Tom Fanning, M0LTE | 9 September 2026 | issue [#40](https://github.com/packethacking/ax25spec/issues/40) |
 | Appendix C1.2, all SDL figures (C1.1, C2a, C2b, C3, C4, C5, C6) | Every SDL figure (Appendices C2a to C6) is redrawn from the machine-readable transcription of each state that the working group's code generators use, with automatic layout, so the printed figures and the reference implementations follow one model. Each state is paginated afresh on A4 at the v2.2 figures' text size, so some figures run to more pages than in v2.2 and long sequences continue through connectors, now defined in Appendix C1.2. Primitives in the figures use SDL dot notation, as in the text. Figure C1.1 is redrawn by the same tool, so its symbols match the figures exactly; it adds timer expiry and the two connectors, and corrects its examples for signal generation to the upper and lower layers, which were swapped. The redrawn figures carry two label corrections made in the figure sources: figures C3.2 and C3.3 now read "2 Seized" where the 2017 redraw had "1 Sieze Pending", "1 Siezed" and "2 Sized" (July 1998 draws "2 seized"), and figures C4.2, C4.4 and C4.5 read "5 Awaiting V2.2 Connection" throughout. | Tom Fanning, M0LTE | 6 December 2026 | spec-sdl/v2.2-errata/*/yaml; packet-net/ax25sdl PR [#142](https://github.com/packet-net/ax25sdl/pull/142); issues [#121](https://github.com/packethacking/ax25spec/issues/121), [#191](https://github.com/packethacking/ax25spec/issues/191) |
 | Title page | Tom Fanning added to the v2.3 editors, and a Contributors line added crediting John Langner, WB2OSZ (raised the T2 timer gap) and Thomas Habets (the SREJ wording fix in PR #153, and reports against the text and figures). | Tom Fanning, M0LTE | 6 December 2026 | issue [#23](https://github.com/packethacking/ax25spec/issues/23); PR [#153](https://github.com/packethacking/ax25spec/pull/153) |
-| Figures 2.2, 2.3, 2.4, 3.3, 4.1a to 4.4, D.1, D.3 | The figures drawn as ASCII art are now tables (3.3, 4.1a to 4.4) and drawings (2.2, 2.3, 2.4, D.1, D.3), so they keep their alignment in every font, fit narrow screens and can be read by screen readers. Their content is unchanged. The captions of D.1 and D.3 move below their figures, as elsewhere. | Tom Fanning, M0LTE | 6 December 2026 | issue [#190](https://github.com/packethacking/ax25spec/issues/190); PR [#201](https://github.com/packethacking/ax25spec/pull/201) |
-| Figure 2.4 | The right-hand station is labelled Station B. The 2017 revision of v2.2 labelled both stations Station A; the July 1998 edition has Station B. | Tom Fanning, M0LTE | 6 December 2026 | issue [#190](https://github.com/packethacking/ax25spec/issues/190); PR [#202](https://github.com/packethacking/ax25spec/pull/202) |
+| Figures 2.2, 2.3, 2.5, 3.3, 4.1a to 4.4, D.1, D.3 | The figures drawn as ASCII art are now tables (3.3, 4.1a to 4.4) and drawings (2.2, 2.3, 2.5, D.1, D.3), so they keep their alignment in every font, fit narrow screens and can be read by screen readers. Their content is unchanged. The captions of D.1 and D.3 move below their figures, as elsewhere. | Tom Fanning, M0LTE | 6 December 2026 | issue [#190](https://github.com/packethacking/ax25spec/issues/190); PR [#201](https://github.com/packethacking/ax25spec/pull/201) |
+| Figure 2.5 (2.4 in v2.2) | The right-hand station is labelled Station B. The 2017 revision of v2.2 labelled both stations Station A; the July 1998 edition has Station B. | Tom Fanning, M0LTE | 6 December 2026 | issue [#190](https://github.com/packethacking/ax25spec/issues/190); PR [#202](https://github.com/packethacking/ax25spec/pull/202) |
 | Figures 3.4 to 3.8 and 4.6, §3.12 | The example frames use the call signs M0LTE (source), M0PYL (destination) and GB7RDG-1 (repeater) in place of the v2.2 authors' N7LEM, NJ7P and N7OO-1; the address octets are recomputed to match. | Tom Fanning, M0LTE (suggested by Bill Beech, NJ7P) | 6 December 2026 | PR [#210](https://github.com/packethacking/ax25spec/pull/210) |
 | §3.12.1 to §3.12.4, Figures 3.5, 3.6 and 4.6 | Slips in the address examples are corrected. From the July 1998 edition: Figure 4.6 labelled the destination octets (A1 to A7) "From Address" and the source octets (A8 to A14) "To Address"; the §3.12.3 text placed the source call sign in the destination subfield; its notes read "an LA PA frame" for "an AX.25 frame"; the text after Figure 3.8 compared it with Figure 3.3 instead of Figure 3.4; and §3.12.1 sent the reader to §3.12.3 for the H bit, which §3.12.4 describes. From the 2017 revision: Figure 3.5's SSID Encoding row carried a stray hex value 0x98; and Figure 3.6's source SSID octet read 0x00, with its reserved bits clear. It is now 0x60, keeping the 2017 binary column (`01100000`) and correcting the hex, which reverses the earlier correction of the binary column for that one octet; the reserved bits are set as the figure's notes require, as in Figure 3.8. The conversion note under Figure 3.6 is removed, since the call signs in it have changed. | Tom Fanning, M0LTE | 6 December 2026 | PR [#212](https://github.com/packethacking/ax25spec/pull/212) |
+| §2.2, Figures 2.2 to 2.4 | Figures 2.2 and 2.3 are redrawn to show each Service Access Point as the line between the two machines that use it (DL, MDL, LM, HDLC, PH, MODEM and RADIO SAPs), with the segmenter/reassembler and management data-link machines side by side above the data-link machine. A new Figure 2.4 shows multiple streams over more than one radio port, so the example of primitive types becomes Figure 2.5. | Bill Beech, NJ7P | 6 December 2026 | PR [#209](https://github.com/packethacking/ax25spec/pull/209) |
 | Title page | The TAPR logo is redrawn as a vector drawing, replacing the low-resolution scan, so it stays sharp on screen and in print. | Tom Fanning, M0LTE | 6 December 2026 | |
 
 Original: 1993 Version 1
@@ -302,7 +303,7 @@ ISO has developed a reference model for Open Systems Interconnection (OSI) to be
 
 ## 2.2 AX.25 Model
 
-The two lower layers, data link and physical, can be further subdivided into several distinct finite state machines as shown in Figure 2.2. This example shows a single link to the radio port.
+The two lower layers, data link and physical, can be further subdivided into several distinct finite state machines as shown in Figure 2.2. This example shows a single link to the radio port. Each line between two machines is the Service Access Point (SAP) through which the upper machine uses the lower one.
 
 ![Figure 2.2 AX.25 Finite State Machine Model (Single Link)](media/ax.25.2.3-draft/fig2.2.svg)
 
@@ -314,6 +315,12 @@ Figure 2.3 shows an example of multiple links to the radio port. The link multip
 
 **Figure 2.3 AX.25 Finite State Machine Model (Multiple Stream).**
 
+Figure 2.4 shows the same multiple links shared between more than one radio port. Each radio port has its own HDLC, physical and modem machines.
+
+![Figure 2.4 AX.25 Finite State Machine Model (Multiple Stream, Multiple Radio Ports)](media/ax.25.2.3-draft/fig2.4.svg)
+
+**Figure 2.4 AX.25 Finite State Machine Model (Multiple Stream, Multiple Radio Ports).**
+
 ## 2.3 Data-Link Service Access Point
 
 Figures 2.2 and 2.3 indicate a Data-Link Service Access Point (DLSAP) at the upper boundary of Layer 2. This DLSAP is the point at which the data-link layer provides services to Layer 3. Associated with each DLSAP is one or more data-link connection endpoint(s).
@@ -324,9 +331,9 @@ Cooperation between data-link layer entities is governed by a peer-to-peer proto
 
 Layer 3 requests services from the data-link layer via command/response interactions known as service "primitives." (Similarly, the interaction between the data-link layer and the physical layer also occurs via service primitives.) Primitives are discussed in greater detail in Section 5.
 
-![Figure 2.4 Example Use Of AX.25 Primitive Types](media/ax.25.2.3-draft/fig2.4.svg)
+![Figure 2.5 Example Use Of AX.25 Primitive Types](media/ax.25.2.3-draft/fig2.5.svg)
 
-**Figure 2.4 Example Use Of AX.25 Primitive Types.**
+**Figure 2.5 Example Use Of AX.25 Primitive Types.**
 
 The primitives that are exchanged between the data-link layer and adjacent layers are of the following four types:
 - REQUEST primitive type: used by a higher layer to request a service from the next lower layer.
@@ -334,7 +341,7 @@ The primitives that are exchanged between the data-link layer and adjacent layer
 - RESPONSE primitive type: used by a layer to acknowledge receipt from a lower layer of the primitive type INDICATION. AX.25 does not use the RESPONSE primitive. Actual frames will be sent as shown in the example below with the UA frame.
 - CONFIRM primitive type: used by the upper layer to provide the requested service to confirm that the activity has been completed by the lower layer.
 
-Figure 2.4 illustrates the use of the four primitive types in conjunction with the Connect primitive.
+Figure 2.5 illustrates the use of the four primitive types in conjunction with the Connect primitive.
 
 ## 2.4 Segmenter/Reassembler
 
