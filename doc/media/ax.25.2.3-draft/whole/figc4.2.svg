@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="4008" height="1027.65" viewBox="-24 -2 4008 1027.65" font-family="Helvetica, Arial, sans-serif" data-figure="figc4.2">
+<svg xmlns="http://www.w3.org/2000/svg" width="4023.16" height="1027.65" viewBox="-24 -2 4023.16 1027.65" font-family="Helvetica, Arial, sans-serif" data-figure="figc4.2">
 <defs><marker id="figc4.2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/></marker></defs>
-<rect x="-24" y="-2" width="4008" height="1027.65" fill="#FFFFFF"/>
+<rect x="-24" y="-2" width="4023.16" height="1027.65" fill="#FFFFFF"/>
 <path d="M 78 191.22 L 78 221.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
 <path d="M 78 277.22 L 78 307.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
 <g id="figc4.2-ev-save_DL_DISCONNECT_request">
@@ -105,542 +105,542 @@
 <text x="597" y="348.53" font-size="12" text-anchor="middle">1 Awaiting</text>
 <text x="597" y="363.6" font-size="12" text-anchor="middle">Connection</text>
 </a>
-<path d="M 771 186 L 771 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 771 300 L 771 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<text x="776" y="313" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
-<path d="M 841 258 L 932 258 L 932 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<text x="847" y="253" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
-<path d="M 771 414 L 771 444" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<text x="776" y="427" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
-<path d="M 771 720.29 L 771 750.29" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 771 841.65 L 771 871.65" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 771 927.65 L 771 957.65" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 771 528 L 771 558" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<text x="776" y="541" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
-<path d="M 771 634.29 L 771 664.29" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 932 391.22 L 932 421.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 841 486 L 854 486 L 854 736.29 L 771 736.29 L 771 750.29" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<text x="847" y="481" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
-<path d="M 841 372 L 854 372 L 854 650.29 L 771 650.29 L 771 664.29" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<text x="847" y="367" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 786.16 186 L 786.16 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 786.16 300 L 786.16 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<text x="791.16" y="313" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 856.16 258 L 947.16 258 L 947.16 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<text x="862.16" y="253" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 786.16 414 L 786.16 444" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<text x="791.16" y="427" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 786.16 720.29 L 786.16 750.29" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 786.16 841.65 L 786.16 871.65" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 786.16 927.65 L 786.16 957.65" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 786.16 528 L 786.16 558" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<text x="791.16" y="541" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 786.16 634.29 L 786.16 664.29" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 947.16 391.22 L 947.16 421.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 856.16 486 L 869.16 486 L 869.16 736.29 L 786.16 736.29 L 786.16 750.29" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<text x="862.16" y="481" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 716.16 372 L 703.16 372 L 703.16 650.29 L 786.16 650.29 L 786.16 664.29" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<text x="710.16" y="367" font-size="12" text-anchor="end" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
 <g id="figc4.2-ev-UA_received">
-<g transform="translate(706 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(721.16 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
   </g>
 </g>
-<text x="773" y="160.06" font-size="12" text-anchor="middle">UA</text>
+<text x="788.16" y="160.06" font-size="12" text-anchor="middle">UA</text>
 </g>
-<g transform="translate(701 216) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(716.16 216) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
   </g>
 </g>
-<text x="773" y="260.06" font-size="12" text-anchor="middle">F == 1?</text>
-<g transform="translate(701 330) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="788.16" y="260.06" font-size="12" text-anchor="middle">F == 1?</text>
+<g transform="translate(716.16 330) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
   </g>
 </g>
-<text x="773" y="366.53" font-size="12" text-anchor="middle">Layer 3</text>
-<text x="773" y="381.6" font-size="12" text-anchor="middle">Initiated?</text>
-<g transform="translate(706 664.29) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="788.16" y="366.53" font-size="12" text-anchor="middle">Layer 3</text>
+<text x="788.16" y="381.6" font-size="12" text-anchor="middle">Initiated?</text>
+<g transform="translate(721.16 664.29) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
   </g>
 </g>
-<text x="773" y="686.82" font-size="12" text-anchor="middle">DL-CONNECT.</text>
-<text x="773" y="701.89" font-size="12" text-anchor="middle">Confirm</text>
-<g transform="translate(706 750.29) scale(1.1 1.58) translate(-1 -1)" style="stroke-width:0.63"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="788.16" y="686.82" font-size="12" text-anchor="middle">DL-CONNECT.</text>
+<text x="788.16" y="701.89" font-size="12" text-anchor="middle">Confirm</text>
+<g transform="translate(721.16 750.29) scale(1.1 1.58) translate(-1 -1)" style="stroke-width:0.63"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" />
   </g>
 </g>
-<text x="773" y="767.89" font-size="12" text-anchor="middle">Stop T1</text>
-<text x="773" y="782.96" font-size="12" text-anchor="middle">Start T3</text>
-<text x="773" y="798.03" font-size="12" text-anchor="middle">V(s) := 0</text>
-<text x="773" y="813.1" font-size="12" text-anchor="middle">V(a) := 0</text>
-<text x="773" y="828.18" font-size="12" text-anchor="middle">V(r) := 0</text>
-<g transform="translate(706 871.65) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="788.16" y="767.89" font-size="12" text-anchor="middle">Stop T1</text>
+<text x="788.16" y="782.96" font-size="12" text-anchor="middle">Start T3</text>
+<text x="788.16" y="798.03" font-size="12" text-anchor="middle">V(s) := 0</text>
+<text x="788.16" y="813.1" font-size="12" text-anchor="middle">V(a) := 0</text>
+<text x="788.16" y="828.18" font-size="12" text-anchor="middle">V(r) := 0</text>
+<g transform="translate(721.16 871.65) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" />
     <line x1="10" y1="1.0" x2="10" y2="59.0" />
     <line x1="110" y1="1.0" x2="110" y2="59.0" />
   </g>
 </g>
-<text x="773" y="894.18" font-size="12" text-anchor="middle">Select T1</text>
-<text x="773" y="909.25" font-size="12" text-anchor="middle">Value</text>
+<text x="788.16" y="894.18" font-size="12" text-anchor="middle">Select T1</text>
+<text x="788.16" y="909.25" font-size="12" text-anchor="middle">Value</text>
 <a href="#sdl-figc4.4"><title>Data Link Connected State</title>
-<g transform="translate(715 957.65) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(730.16 957.65) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="773" y="983.71" font-size="12" text-anchor="middle">3 Connected</text>
+<text x="788.16" y="983.71" font-size="12" text-anchor="middle">3 Connected</text>
 </a>
-<g transform="translate(701 444) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(716.16 444) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
   </g>
 </g>
-<text x="773" y="480.53" font-size="12" text-anchor="middle">V(s) ==</text>
-<text x="773" y="495.6" font-size="12" text-anchor="middle">V(a)?</text>
-<g transform="translate(706 558) scale(1.1 1.32) translate(-1 -1)" style="stroke-width:0.76"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="788.16" y="480.53" font-size="12" text-anchor="middle">V(s) ==</text>
+<text x="788.16" y="495.6" font-size="12" text-anchor="middle">V(a)?</text>
+<g transform="translate(721.16 558) scale(1.1 1.32) translate(-1 -1)" style="stroke-width:0.76"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" />
   </g>
 </g>
-<text x="773" y="575.6" font-size="12" text-anchor="middle">SRT := Initial</text>
-<text x="773" y="590.67" font-size="12" text-anchor="middle">Default</text>
-<text x="773" y="605.74" font-size="12" text-anchor="middle">T1V := 2 * SRT</text>
-<text x="773" y="620.82" font-size="12" text-anchor="middle">Start T1</text>
-<g transform="translate(867 330) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="788.16" y="575.6" font-size="12" text-anchor="middle">SRT := Initial</text>
+<text x="788.16" y="590.67" font-size="12" text-anchor="middle">Default</text>
+<text x="788.16" y="605.74" font-size="12" text-anchor="middle">T1V := 2 * SRT</text>
+<text x="788.16" y="620.82" font-size="12" text-anchor="middle">Start T1</text>
+<g transform="translate(882.16 330) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
   </g>
 </g>
-<text x="934" y="347.6" font-size="12" text-anchor="middle">DL-ERROR.</text>
-<text x="934" y="362.67" font-size="12" text-anchor="middle">Indication</text>
-<text x="934" y="377.74" font-size="12" text-anchor="middle">(D)</text>
+<text x="949.16" y="347.6" font-size="12" text-anchor="middle">DL-ERROR.</text>
+<text x="949.16" y="362.67" font-size="12" text-anchor="middle">Indication</text>
+<text x="949.16" y="377.74" font-size="12" text-anchor="middle">(D)</text>
 <a href="#sdl-figc4.2"><title>Data Link Awaiting Connection State</title>
-<g transform="translate(876 421.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(891.16 421.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="934" y="439.74" font-size="12" text-anchor="middle">1 Awaiting</text>
-<text x="934" y="454.82" font-size="12" text-anchor="middle">Connection</text>
+<text x="949.16" y="439.74" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="949.16" y="454.82" font-size="12" text-anchor="middle">Connection</text>
 </a>
-<path d="M 1117 186 L 1117 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 1117 300 L 1117 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<text x="1122" y="313" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
-<path d="M 1187 258 L 1278 258 L 1278 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<text x="1193" y="253" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
-<path d="M 1278 386 L 1278 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 1278 477.22 L 1278 507.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 1278 568.43 L 1278 598.43" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 1117 386 L 1117 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 1117 472 L 1117 502" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 1117 558 L 1117 588" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 1117 644 L 1117 674" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 1132.16 186 L 1132.16 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 1132.16 300 L 1132.16 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<text x="1137.16" y="313" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 1202.16 258 L 1293.16 258 L 1293.16 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<text x="1208.16" y="253" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 1293.16 386 L 1293.16 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 1293.16 477.22 L 1293.16 507.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 1293.16 568.43 L 1293.16 598.43" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 1132.16 386 L 1132.16 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 1132.16 472 L 1132.16 502" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 1132.16 558 L 1132.16 588" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 1132.16 644 L 1132.16 674" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
 <g id="figc4.2-ev-T1_expiry">
-<g transform="translate(1052 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1067.16 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
   </g>
 </g>
-<text x="1119" y="152.53" font-size="12" text-anchor="middle">Timer T1</text>
-<text x="1119" y="167.6" font-size="12" text-anchor="middle">Expiry</text>
+<text x="1134.16" y="152.53" font-size="12" text-anchor="middle">Timer T1</text>
+<text x="1134.16" y="167.6" font-size="12" text-anchor="middle">Expiry</text>
 </g>
-<g transform="translate(1047 216) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1062.16 216) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
   </g>
 </g>
-<text x="1119" y="260.06" font-size="12" text-anchor="middle">RC == N2?</text>
-<g transform="translate(1213 330) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="1134.16" y="260.06" font-size="12" text-anchor="middle">RC == N2?</text>
+<g transform="translate(1228.16 330) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" />
   </g>
 </g>
-<text x="1280" y="352.53" font-size="12" text-anchor="middle">Discard Frame</text>
-<text x="1280" y="367.6" font-size="12" text-anchor="middle">Queue</text>
-<g transform="translate(1213 416) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="1295.16" y="352.53" font-size="12" text-anchor="middle">Discard Frame</text>
+<text x="1295.16" y="367.6" font-size="12" text-anchor="middle">Queue</text>
+<g transform="translate(1228.16 416) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
   </g>
 </g>
-<text x="1280" y="433.6" font-size="12" text-anchor="middle">DL-ERROR.</text>
-<text x="1280" y="448.67" font-size="12" text-anchor="middle">Indication</text>
-<text x="1280" y="463.74" font-size="12" text-anchor="middle">(G)</text>
-<g transform="translate(1213 507.22) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="1295.16" y="433.6" font-size="12" text-anchor="middle">DL-ERROR.</text>
+<text x="1295.16" y="448.67" font-size="12" text-anchor="middle">Indication</text>
+<text x="1295.16" y="463.74" font-size="12" text-anchor="middle">(G)</text>
+<g transform="translate(1228.16 507.22) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
   </g>
 </g>
-<text x="1280" y="524.82" font-size="12" text-anchor="middle">DL-</text>
-<text x="1280" y="539.89" font-size="12" text-anchor="middle">DISCONNECT.</text>
-<text x="1280" y="554.96" font-size="12" text-anchor="middle">Indication</text>
+<text x="1295.16" y="524.82" font-size="12" text-anchor="middle">DL-</text>
+<text x="1295.16" y="539.89" font-size="12" text-anchor="middle">DISCONNECT.</text>
+<text x="1295.16" y="554.96" font-size="12" text-anchor="middle">Indication</text>
 <a href="#sdl-figc4.1"><title>Data Link Disconnected State</title>
-<g transform="translate(1222 598.43) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1237.16 598.43) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="1280" y="616.96" font-size="12" text-anchor="middle">0</text>
-<text x="1280" y="632.03" font-size="12" text-anchor="middle">Disconnected</text>
+<text x="1295.16" y="616.96" font-size="12" text-anchor="middle">0</text>
+<text x="1295.16" y="632.03" font-size="12" text-anchor="middle">Disconnected</text>
 </a>
-<g transform="translate(1052 330) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1067.16 330) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" />
   </g>
 </g>
-<text x="1119" y="360.06" font-size="12" text-anchor="middle">RC := RC + 1</text>
-<g transform="translate(1052 416) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="1134.16" y="360.06" font-size="12" text-anchor="middle">RC := RC + 1</text>
+<g transform="translate(1067.16 416) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
   </g>
 </g>
-<text x="1119" y="446.06" font-size="12" text-anchor="middle">SABM (P == 1)</text>
-<g transform="translate(1052 502) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="1134.16" y="446.06" font-size="12" text-anchor="middle">SABM (P == 1)</text>
+<g transform="translate(1067.16 502) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" />
     <line x1="10" y1="1.0" x2="10" y2="59.0" />
     <line x1="110" y1="1.0" x2="110" y2="59.0" />
   </g>
 </g>
-<text x="1119" y="524.53" font-size="12" text-anchor="middle">Select T1</text>
-<text x="1119" y="539.6" font-size="12" text-anchor="middle">Value</text>
-<g transform="translate(1052 588) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="1134.16" y="524.53" font-size="12" text-anchor="middle">Select T1</text>
+<text x="1134.16" y="539.6" font-size="12" text-anchor="middle">Value</text>
+<g transform="translate(1067.16 588) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" />
   </g>
 </g>
-<text x="1119" y="618.06" font-size="12" text-anchor="middle">Start T1</text>
+<text x="1134.16" y="618.06" font-size="12" text-anchor="middle">Start T1</text>
 <a href="#sdl-figc4.2"><title>Data Link Awaiting Connection State</title>
-<g transform="translate(1061 674) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1076.16 674) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="1119" y="692.53" font-size="12" text-anchor="middle">1 Awaiting</text>
-<text x="1119" y="707.6" font-size="12" text-anchor="middle">Connection</text>
+<text x="1134.16" y="692.53" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="1134.16" y="707.6" font-size="12" text-anchor="middle">Connection</text>
 </a>
-<path d="M 1458 186 L 1458 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 1473.16 186 L 1473.16 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
 <g id="figc4.2-ev-all_other_primitives__from_lower_layer">
-<g transform="translate(1393 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1408.16 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
   </g>
 </g>
-<text x="1460" y="152.53" font-size="12" text-anchor="middle">All Other</text>
-<text x="1460" y="167.6" font-size="12" text-anchor="middle">Primitives</text>
+<text x="1475.16" y="152.53" font-size="12" text-anchor="middle">All Other</text>
+<text x="1475.16" y="167.6" font-size="12" text-anchor="middle">Primitives</text>
 </g>
 <a href="#sdl-figc4.2"><title>Data Link Awaiting Connection State</title>
-<g transform="translate(1402 216) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1417.16 216) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="1460" y="234.53" font-size="12" text-anchor="middle">1 Awaiting</text>
-<text x="1460" y="249.6" font-size="12" text-anchor="middle">Connection</text>
+<text x="1475.16" y="234.53" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="1475.16" y="249.6" font-size="12" text-anchor="middle">Connection</text>
 </a>
-<path d="M 1638 186 L 1638 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 1638 277.22 L 1638 307.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 1653.16 186 L 1653.16 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 1653.16 277.22 L 1653.16 307.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
 <g id="figc4.2-ev-DL_CONNECT_request">
-<g transform="translate(1573 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1588.16 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
   </g>
 </g>
-<text x="1640" y="152.53" font-size="12" text-anchor="middle">DL-CONNECT.</text>
-<text x="1640" y="167.6" font-size="12" text-anchor="middle">Request</text>
+<text x="1655.16" y="152.53" font-size="12" text-anchor="middle">DL-CONNECT.</text>
+<text x="1655.16" y="167.6" font-size="12" text-anchor="middle">Request</text>
 </g>
-<g transform="translate(1573 216) scale(1.1 1.06) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1588.16 216) scale(1.1 1.06) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" />
   </g>
 </g>
-<text x="1640" y="233.6" font-size="12" text-anchor="middle">Discard Queue</text>
-<text x="1640" y="248.67" font-size="12" text-anchor="middle">Set Layer 3</text>
-<text x="1640" y="263.74" font-size="12" text-anchor="middle">Initiated</text>
+<text x="1655.16" y="233.6" font-size="12" text-anchor="middle">Discard Queue</text>
+<text x="1655.16" y="248.67" font-size="12" text-anchor="middle">Set Layer 3</text>
+<text x="1655.16" y="263.74" font-size="12" text-anchor="middle">Initiated</text>
 <a href="#sdl-figc4.2"><title>Data Link Awaiting Connection State</title>
-<g transform="translate(1582 307.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1597.16 307.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="1640" y="325.74" font-size="12" text-anchor="middle">1 Awaiting</text>
-<text x="1640" y="340.82" font-size="12" text-anchor="middle">Connection</text>
+<text x="1655.16" y="325.74" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="1655.16" y="340.82" font-size="12" text-anchor="middle">Connection</text>
 </a>
-<path d="M 1818 186 L 1818 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 1818 272 L 1818 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 1833.16 186 L 1833.16 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 1833.16 272 L 1833.16 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
 <g id="figc4.2-ev-DL_UNIT_DATA_request">
-<g transform="translate(1753 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1768.16 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
   </g>
 </g>
-<text x="1820" y="152.53" font-size="12" text-anchor="middle">DL-UNIT-DATA.</text>
-<text x="1820" y="167.6" font-size="12" text-anchor="middle">Request</text>
+<text x="1835.16" y="152.53" font-size="12" text-anchor="middle">DL-UNIT-DATA.</text>
+<text x="1835.16" y="167.6" font-size="12" text-anchor="middle">Request</text>
 </g>
-<g transform="translate(1753 216) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1768.16 216) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
   </g>
 </g>
-<text x="1820" y="246.06" font-size="12" text-anchor="middle">UI Command</text>
+<text x="1835.16" y="246.06" font-size="12" text-anchor="middle">UI Command</text>
 <a href="#sdl-figc4.2"><title>Data Link Awaiting Connection State</title>
-<g transform="translate(1762 302) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1777.16 302) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="1820" y="320.53" font-size="12" text-anchor="middle">1 Awaiting</text>
-<text x="1820" y="335.6" font-size="12" text-anchor="middle">Connection</text>
+<text x="1835.16" y="320.53" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="1835.16" y="335.6" font-size="12" text-anchor="middle">Connection</text>
 </a>
-<path d="M 2003 186 L 2003 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 2003 300 L 2003 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<text x="2008" y="313" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
-<path d="M 2073 258 L 2155 258 L 2155 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<text x="2079" y="253" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
-<path d="M 2003 386 L 2003 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 2018.16 186 L 2018.16 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 2018.16 300 L 2018.16 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<text x="2023.16" y="313" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 2088.16 258 L 2170.16 258 L 2170.16 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<text x="2094.16" y="253" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 2018.16 386 L 2018.16 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
 <g id="figc4.2-ev-DL_DATA_request">
-<g transform="translate(1938 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1953.16 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
   </g>
 </g>
-<text x="2005" y="152.53" font-size="12" text-anchor="middle">DL-DATA.</text>
-<text x="2005" y="167.6" font-size="12" text-anchor="middle">Request</text>
+<text x="2020.16" y="152.53" font-size="12" text-anchor="middle">DL-DATA.</text>
+<text x="2020.16" y="167.6" font-size="12" text-anchor="middle">Request</text>
 </g>
-<g transform="translate(1933 216) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1948.16 216) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
   </g>
 </g>
-<text x="2005" y="252.53" font-size="12" text-anchor="middle">Layer 3</text>
-<text x="2005" y="267.6" font-size="12" text-anchor="middle">Initiated?</text>
+<text x="2020.16" y="252.53" font-size="12" text-anchor="middle">Layer 3</text>
+<text x="2020.16" y="267.6" font-size="12" text-anchor="middle">Initiated?</text>
 <a href="#sdl-figc4.2"><title>Data Link Awaiting Connection State</title>
-<g transform="translate(2099 330) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(2114.16 330) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="2157" y="348.53" font-size="12" text-anchor="middle">1 Awaiting</text>
-<text x="2157" y="363.6" font-size="12" text-anchor="middle">Connection</text>
+<text x="2172.16" y="348.53" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="2172.16" y="363.6" font-size="12" text-anchor="middle">Connection</text>
 </a>
-<g transform="translate(1938 330) scale(3.59 2.78) translate(-29.09 -2.47)" style="stroke-width:0.28"><g>
+<g transform="translate(1953.16 330) scale(3.59 2.78) translate(-29.09 -2.47)" style="stroke-width:0.28"><g>
     <g transform="matrix(-1,0,0,1,73.847429,-6.7661445)">
       <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l 2.992717,10.2142755 -3.122834,9.954039 H 8.5877986 Z" />
     </g>
     <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 60.640436,2.5373039 V 22.575502" />
   </g>
 </g>
-<text x="2005" y="352.53" font-size="12" text-anchor="middle">Push Frame</text>
-<text x="2005" y="367.6" font-size="12" text-anchor="middle">on Queue</text>
+<text x="2020.16" y="352.53" font-size="12" text-anchor="middle">Push Frame</text>
+<text x="2020.16" y="367.6" font-size="12" text-anchor="middle">on Queue</text>
 <a href="#sdl-figc4.2"><title>Data Link Awaiting Connection State</title>
-<g transform="translate(1947 416) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1962.16 416) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="2005" y="434.53" font-size="12" text-anchor="middle">1 Awaiting</text>
-<text x="2005" y="449.6" font-size="12" text-anchor="middle">Connection</text>
+<text x="2020.16" y="434.53" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="2020.16" y="449.6" font-size="12" text-anchor="middle">Connection</text>
 </a>
-<path d="M 2331 191.22 L 2331 221.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 2331 305.22 L 2331 335.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<text x="2336" y="318.22" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
-<path d="M 2401 263.22 L 2483 263.22 L 2483 335.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<text x="2407" y="258.22" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
-<path d="M 2331 391.22 L 2331 421.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 2346.16 191.22 L 2346.16 221.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 2346.16 305.22 L 2346.16 335.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<text x="2351.16" y="318.22" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 2416.16 263.22 L 2498.16 263.22 L 2498.16 335.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<text x="2422.16" y="258.22" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 2346.16 391.22 L 2346.16 421.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
 <g id="figc4.2-ev-I_frame_pops_off_queue">
-<g transform="translate(2266 130) scale(3.92 3.04) translate(-3.32 -2.47)" style="stroke-width:0.26"><g>
+<g transform="translate(2281.16 130) scale(3.92 3.04) translate(-3.32 -2.47)" style="stroke-width:0.26"><g>
     <g transform="translate(-5.2697856,-6.7661445)">
       <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l -3.252955,10.4094525 3.122838,9.758862 H 8.5877986 Z" />
     </g>
     <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 7.9372074,2.5373039 V 22.575502" />
   </g>
 </g>
-<text x="2333" y="147.6" font-size="12" text-anchor="middle">I Frame</text>
-<text x="2333" y="162.67" font-size="12" text-anchor="middle">Pops Off I</text>
-<text x="2333" y="177.74" font-size="12" text-anchor="middle">Frame Queue</text>
+<text x="2348.16" y="147.6" font-size="12" text-anchor="middle">I Frame</text>
+<text x="2348.16" y="162.67" font-size="12" text-anchor="middle">Pops Off I</text>
+<text x="2348.16" y="177.74" font-size="12" text-anchor="middle">Frame Queue</text>
 </g>
-<g transform="translate(2261 221.22) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(2276.16 221.22) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
   </g>
 </g>
-<text x="2333" y="257.74" font-size="12" text-anchor="middle">Layer 3</text>
-<text x="2333" y="272.82" font-size="12" text-anchor="middle">Initiated?</text>
+<text x="2348.16" y="257.74" font-size="12" text-anchor="middle">Layer 3</text>
+<text x="2348.16" y="272.82" font-size="12" text-anchor="middle">Initiated?</text>
 <a href="#sdl-figc4.2"><title>Data Link Awaiting Connection State</title>
-<g transform="translate(2427 335.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(2442.16 335.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="2485" y="353.74" font-size="12" text-anchor="middle">1 Awaiting</text>
-<text x="2485" y="368.82" font-size="12" text-anchor="middle">Connection</text>
+<text x="2500.16" y="353.74" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="2500.16" y="368.82" font-size="12" text-anchor="middle">Connection</text>
 </a>
-<g transform="translate(2266 335.22) scale(3.59 2.78) translate(-29.09 -2.47)" style="stroke-width:0.28"><g>
+<g transform="translate(2281.16 335.22) scale(3.59 2.78) translate(-29.09 -2.47)" style="stroke-width:0.28"><g>
     <g transform="matrix(-1,0,0,1,73.847429,-6.7661445)">
       <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l 2.992717,10.2142755 -3.122834,9.954039 H 8.5877986 Z" />
     </g>
     <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 60.640436,2.5373039 V 22.575502" />
   </g>
 </g>
-<text x="2333" y="357.74" font-size="12" text-anchor="middle">Push Frame</text>
-<text x="2333" y="372.82" font-size="12" text-anchor="middle">on Queue</text>
+<text x="2348.16" y="357.74" font-size="12" text-anchor="middle">Push Frame</text>
+<text x="2348.16" y="372.82" font-size="12" text-anchor="middle">on Queue</text>
 <a href="#sdl-figc4.2"><title>Data Link Awaiting Connection State</title>
-<g transform="translate(2275 421.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(2290.16 421.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="2333" y="439.74" font-size="12" text-anchor="middle">1 Awaiting</text>
-<text x="2333" y="454.82" font-size="12" text-anchor="middle">Connection</text>
+<text x="2348.16" y="439.74" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="2348.16" y="454.82" font-size="12" text-anchor="middle">Connection</text>
 </a>
-<path d="M 2654 186 L 2654 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 2669.16 186 L 2669.16 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
 <g id="figc4.2-ev-all_other_primitives__from_upper_layer">
-<g transform="translate(2589 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(2604.16 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
   </g>
 </g>
-<text x="2656" y="152.53" font-size="12" text-anchor="middle">All Other</text>
-<text x="2656" y="167.6" font-size="12" text-anchor="middle">Primitives</text>
+<text x="2671.16" y="152.53" font-size="12" text-anchor="middle">All Other</text>
+<text x="2671.16" y="167.6" font-size="12" text-anchor="middle">Primitives</text>
 </g>
 <a href="#sdl-figc4.2"><title>Data Link Awaiting Connection State</title>
-<g transform="translate(2598 216) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(2613.16 216) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="2656" y="234.53" font-size="12" text-anchor="middle">1 Awaiting</text>
-<text x="2656" y="249.6" font-size="12" text-anchor="middle">Connection</text>
+<text x="2671.16" y="234.53" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="2671.16" y="249.6" font-size="12" text-anchor="middle">Connection</text>
 </a>
-<path d="M 2839 186 L 2839 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 2839 272 L 2839 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 2839 386 L 2839 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<text x="2844" y="399" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
-<path d="M 2909 344 L 2991 344 L 2991 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<text x="2915" y="339" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
-<path d="M 2839 472 L 2839 502" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 2854.16 186 L 2854.16 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 2854.16 272 L 2854.16 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 2854.16 386 L 2854.16 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<text x="2859.16" y="399" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 2924.16 344 L 3006.16 344 L 3006.16 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<text x="2930.16" y="339" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 2854.16 472 L 2854.16 502" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
 <g id="figc4.2-ev-UI_received">
-<g transform="translate(2774 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(2789.16 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
   </g>
 </g>
-<text x="2841" y="160.06" font-size="12" text-anchor="middle">UI</text>
+<text x="2856.16" y="160.06" font-size="12" text-anchor="middle">UI</text>
 </g>
 <a href="#sdl-figc4.7-sub-UI_Check"><title>UI Check</title>
-<g transform="translate(2774 216) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(2789.16 216) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" />
     <line x1="10" y1="1.0" x2="10" y2="59.0" />
     <line x1="110" y1="1.0" x2="110" y2="59.0" />
   </g>
 </g>
-<text x="2841" y="246.06" font-size="12" text-anchor="middle">UI Check</text>
+<text x="2856.16" y="246.06" font-size="12" text-anchor="middle">UI Check</text>
 </a>
-<g transform="translate(2769 302) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(2784.16 302) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
   </g>
 </g>
-<text x="2841" y="346.06" font-size="12" text-anchor="middle">P == 1?</text>
-<g transform="translate(2774 416) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="2856.16" y="346.06" font-size="12" text-anchor="middle">P == 1?</text>
+<g transform="translate(2789.16 416) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
   </g>
 </g>
-<text x="2841" y="446.06" font-size="12" text-anchor="middle">DM F=1</text>
+<text x="2856.16" y="446.06" font-size="12" text-anchor="middle">DM F=1</text>
 <a href="#sdl-figc4.2"><title>Data Link Awaiting Connection State</title>
-<g transform="translate(2783 502) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(2798.16 502) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="2841" y="520.53" font-size="12" text-anchor="middle">1 Awaiting</text>
-<text x="2841" y="535.6" font-size="12" text-anchor="middle">Connection</text>
+<text x="2856.16" y="520.53" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="2856.16" y="535.6" font-size="12" text-anchor="middle">Connection</text>
 </a>
 <a href="#sdl-figc4.2"><title>Data Link Awaiting Connection State</title>
-<g transform="translate(2935 416) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(2950.16 416) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="2993" y="434.53" font-size="12" text-anchor="middle">1 Awaiting</text>
-<text x="2993" y="449.6" font-size="12" text-anchor="middle">Connection</text>
+<text x="3008.16" y="434.53" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="3008.16" y="449.6" font-size="12" text-anchor="middle">Connection</text>
 </a>
-<path d="M 3162 186 L 3162 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 3162 277.22 L 3162 307.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 3177.16 186 L 3177.16 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 3177.16 277.22 L 3177.16 307.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
 <g id="figc4.2-ev-control_field_error">
-<g transform="translate(3097 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(3112.16 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
   </g>
 </g>
-<text x="3164" y="152.53" font-size="12" text-anchor="middle">Control Field</text>
-<text x="3164" y="167.6" font-size="12" text-anchor="middle">Error</text>
+<text x="3179.16" y="152.53" font-size="12" text-anchor="middle">Control Field</text>
+<text x="3179.16" y="167.6" font-size="12" text-anchor="middle">Error</text>
 </g>
-<g transform="translate(3097 216) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(3112.16 216) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
   </g>
 </g>
-<text x="3164" y="233.6" font-size="12" text-anchor="middle">DL-ERROR.</text>
-<text x="3164" y="248.67" font-size="12" text-anchor="middle">Indication</text>
-<text x="3164" y="263.74" font-size="12" text-anchor="middle">(L)</text>
+<text x="3179.16" y="233.6" font-size="12" text-anchor="middle">DL-ERROR.</text>
+<text x="3179.16" y="248.67" font-size="12" text-anchor="middle">Indication</text>
+<text x="3179.16" y="263.74" font-size="12" text-anchor="middle">(L)</text>
 <a href="#sdl-figc4.2"><title>Data Link Awaiting Connection State</title>
-<g transform="translate(3106 307.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(3121.16 307.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="3164" y="325.74" font-size="12" text-anchor="middle">1 Awaiting</text>
-<text x="3164" y="340.82" font-size="12" text-anchor="middle">Connection</text>
+<text x="3179.16" y="325.74" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="3179.16" y="340.82" font-size="12" text-anchor="middle">Connection</text>
 </a>
-<path d="M 3342 191.22 L 3342 221.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 3342 282.43 L 3342 312.43" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 3357.16 191.22 L 3357.16 221.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 3357.16 282.43 L 3357.16 312.43" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
 <g id="figc4.2-ev-info_not_permitted_in_frame">
-<g transform="translate(3277 130) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(3292.16 130) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
   </g>
 </g>
-<text x="3344" y="147.6" font-size="12" text-anchor="middle">Info Not</text>
-<text x="3344" y="162.67" font-size="12" text-anchor="middle">Permitted in</text>
-<text x="3344" y="177.74" font-size="12" text-anchor="middle">Frame</text>
+<text x="3359.16" y="147.6" font-size="12" text-anchor="middle">Info Not</text>
+<text x="3359.16" y="162.67" font-size="12" text-anchor="middle">Permitted in</text>
+<text x="3359.16" y="177.74" font-size="12" text-anchor="middle">Frame</text>
 </g>
-<g transform="translate(3277 221.22) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(3292.16 221.22) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
   </g>
 </g>
-<text x="3344" y="238.82" font-size="12" text-anchor="middle">DL-ERROR.</text>
-<text x="3344" y="253.89" font-size="12" text-anchor="middle">Indication</text>
-<text x="3344" y="268.96" font-size="12" text-anchor="middle">(M)</text>
+<text x="3359.16" y="238.82" font-size="12" text-anchor="middle">DL-ERROR.</text>
+<text x="3359.16" y="253.89" font-size="12" text-anchor="middle">Indication</text>
+<text x="3359.16" y="268.96" font-size="12" text-anchor="middle">(M)</text>
 <a href="#sdl-figc4.2"><title>Data Link Awaiting Connection State</title>
-<g transform="translate(3286 312.43) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(3301.16 312.43) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="3344" y="330.96" font-size="12" text-anchor="middle">1 Awaiting</text>
-<text x="3344" y="346.03" font-size="12" text-anchor="middle">Connection</text>
+<text x="3359.16" y="330.96" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="3359.16" y="346.03" font-size="12" text-anchor="middle">Connection</text>
 </a>
-<path d="M 3522 186 L 3522 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 3522 277.22 L 3522 307.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 3537.16 186 L 3537.16 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 3537.16 277.22 L 3537.16 307.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
 <g id="figc4.2-ev-u_or_s_frame_length_error">
-<g transform="translate(3457 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(3472.16 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
   </g>
 </g>
-<text x="3524" y="152.53" font-size="12" text-anchor="middle">U or S Frame</text>
-<text x="3524" y="167.6" font-size="12" text-anchor="middle">Length Error</text>
+<text x="3539.16" y="152.53" font-size="12" text-anchor="middle">U or S Frame</text>
+<text x="3539.16" y="167.6" font-size="12" text-anchor="middle">Length Error</text>
 </g>
-<g transform="translate(3457 216) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(3472.16 216) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
   </g>
 </g>
-<text x="3524" y="233.6" font-size="12" text-anchor="middle">DL-ERROR.</text>
-<text x="3524" y="248.67" font-size="12" text-anchor="middle">Indication</text>
-<text x="3524" y="263.74" font-size="12" text-anchor="middle">(N)</text>
+<text x="3539.16" y="233.6" font-size="12" text-anchor="middle">DL-ERROR.</text>
+<text x="3539.16" y="248.67" font-size="12" text-anchor="middle">Indication</text>
+<text x="3539.16" y="263.74" font-size="12" text-anchor="middle">(N)</text>
 <a href="#sdl-figc4.2"><title>Data Link Awaiting Connection State</title>
-<g transform="translate(3466 307.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(3481.16 307.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="3524" y="325.74" font-size="12" text-anchor="middle">1 Awaiting</text>
-<text x="3524" y="340.82" font-size="12" text-anchor="middle">Connection</text>
+<text x="3539.16" y="325.74" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="3539.16" y="340.82" font-size="12" text-anchor="middle">Connection</text>
 </a>
-<path d="M 3702 186 L 3702 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 3702 272 L 3702 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 3702 358 L 3702 388" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 3717.16 186 L 3717.16 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 3717.16 272 L 3717.16 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 3717.16 358 L 3717.16 388" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
 <g id="figc4.2-ev-SABM_received">
-<g transform="translate(3637 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(3652.16 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
   </g>
 </g>
-<text x="3704" y="160.06" font-size="12" text-anchor="middle">SABM</text>
+<text x="3719.16" y="160.06" font-size="12" text-anchor="middle">SABM</text>
 </g>
-<g transform="translate(3637 216) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(3652.16 216) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" />
   </g>
 </g>
-<text x="3704" y="246.06" font-size="12" text-anchor="middle">F := P</text>
-<g transform="translate(3637 302) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="3719.16" y="246.06" font-size="12" text-anchor="middle">F := P</text>
+<g transform="translate(3652.16 302) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
   </g>
 </g>
-<text x="3704" y="332.06" font-size="12" text-anchor="middle">UA</text>
+<text x="3719.16" y="332.06" font-size="12" text-anchor="middle">UA</text>
 <a href="#sdl-figc4.2"><title>Data Link Awaiting Connection State</title>
-<g transform="translate(3646 388) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(3661.16 388) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="3704" y="406.53" font-size="12" text-anchor="middle">1 Awaiting</text>
-<text x="3704" y="421.6" font-size="12" text-anchor="middle">Connection</text>
+<text x="3719.16" y="406.53" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="3719.16" y="421.6" font-size="12" text-anchor="middle">Connection</text>
 </a>
-<path d="M 3882 186 L 3882 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 3882 272 L 3882 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 3882 358 L 3882 388" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 3897.16 186 L 3897.16 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 3897.16 272 L 3897.16 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 3897.16 358 L 3897.16 388" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
 <g id="figc4.2-ev-SABME_received">
-<g transform="translate(3817 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(3832.16 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
   </g>
 </g>
-<text x="3884" y="160.06" font-size="12" text-anchor="middle">SABME</text>
+<text x="3899.16" y="160.06" font-size="12" text-anchor="middle">SABME</text>
 </g>
-<g transform="translate(3817 216) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(3832.16 216) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" />
   </g>
 </g>
-<text x="3884" y="246.06" font-size="12" text-anchor="middle">F := P</text>
-<g transform="translate(3817 302) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="3899.16" y="246.06" font-size="12" text-anchor="middle">F := P</text>
+<g transform="translate(3832.16 302) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
   </g>
 </g>
-<text x="3884" y="332.06" font-size="12" text-anchor="middle">DM</text>
+<text x="3899.16" y="332.06" font-size="12" text-anchor="middle">DM</text>
 <a href="#sdl-figc4.6"><title>Data Link Awaiting V2.2 Connection State</title>
-<g transform="translate(3826 388) scale(0.95 1.06) translate(-1 -1)" style="stroke-width:0.95"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(3841.16 388) scale(0.95 1.06) translate(-1 -1)" style="stroke-width:0.95"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="3884" y="405.6" font-size="12" text-anchor="middle">5 Awaiting</text>
-<text x="3884" y="420.67" font-size="12" text-anchor="middle">V2.2</text>
-<text x="3884" y="435.74" font-size="12" text-anchor="middle">Connection</text>
+<text x="3899.16" y="405.6" font-size="12" text-anchor="middle">5 Awaiting</text>
+<text x="3899.16" y="420.67" font-size="12" text-anchor="middle">V2.2</text>
+<text x="3899.16" y="435.74" font-size="12" text-anchor="middle">Connection</text>
 </a>
 <g transform="translate(13 24) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
@@ -652,20 +652,20 @@
 <path d="M 78 102 L 78 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
 <path d="M 258 102 L 258 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
 <path d="M 443 102 L 443 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 771 102 L 771 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 1117 102 L 1117 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 1458 102 L 1458 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 1638 102 L 1638 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 1818 102 L 1818 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 2003 102 L 2003 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 2331 102 L 2331 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 2654 102 L 2654 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 2839 102 L 2839 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 3162 102 L 3162 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 3342 102 L 3342 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 3522 102 L 3522 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 3702 102 L 3702 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 3882 102 L 3882 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
-<path d="M 78 102 L 3882 102" fill="none" stroke="#000000" stroke-width="1"/>
-<text x="1980" y="58.5" font-size="30" text-anchor="middle">Data Link Awaiting Connection State</text>
+<path d="M 786.16 102 L 786.16 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 1132.16 102 L 1132.16 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 1473.16 102 L 1473.16 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 1653.16 102 L 1653.16 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 1833.16 102 L 1833.16 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 2018.16 102 L 2018.16 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 2346.16 102 L 2346.16 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 2669.16 102 L 2669.16 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 2854.16 102 L 2854.16 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 3177.16 102 L 3177.16 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 3357.16 102 L 3357.16 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 3537.16 102 L 3537.16 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 3717.16 102 L 3717.16 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 3897.16 102 L 3897.16 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#figc4.2-arrow)"/>
+<path d="M 78 102 L 3897.16 102" fill="none" stroke="#000000" stroke-width="1"/>
+<text x="1987.58" y="58.5" font-size="30" text-anchor="middle">Data Link Awaiting Connection State</text>
 </svg>

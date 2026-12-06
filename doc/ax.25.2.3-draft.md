@@ -31,9 +31,13 @@ Copyright (c) 1997 by Tucson Amateur Packet Radio Corporation. Portions Copyrigh
 | §4.4.2, §6.4.4.1, §6.4.4.2, Figures C4.4 and C4.5 | Out-of-window duplicate-discard guard added to the I-frame receive path. Figures C4.4 (Connected) and C4.5 (Timer Recovery) gain a "V(r) < N(s) < V(r) + k?" decision on the out-of-sequence arm: an N(S) outside the receive window is a duplicate of an already-acknowledged I frame and is discarded without raising a REJ/SREJ exception, with a response (RR F=1) only to a poll — the bound is the window size k granted by the receiver, never a constant. §4.4.2 now states this disposal explicitly and §6.4.4.1/§6.4.4.2 carry the matching window qualifier (previously §6.4.4.2 read literally ordered an SREJ for *any* N(S) ≠ V(R), letting a stale duplicate raise an unsatisfiable SREJ exception that §4.4.4 then re-sends on every poll — observed on air, 2026-09-09). Matches X.25 §2.4.6.4(a). | Tom Fanning, M0LTE | 9 September 2026 | issue [#40](https://github.com/packethacking/ax25spec/issues/40) |
 | Appendix C1.2, all SDL figures (C1.1, C2a, C2b, C3, C4, C5, C6) | Every SDL figure (Appendices C2a to C6) is redrawn from the machine-readable transcription of each state that the working group's code generators use, with automatic layout, so the printed figures and the reference implementations follow one model. Each state is paginated afresh on A4 at the v2.2 figures' text size, so some figures run to more pages than in v2.2 and long sequences continue through connectors, now defined in Appendix C1.2. Primitives in the figures use SDL dot notation, as in the text. Figure C1.1 is redrawn by the same tool, so its symbols match the figures exactly; it adds timer expiry and the two connectors, and corrects its examples for signal generation to the upper and lower layers, which were swapped. The redrawn figures carry two label corrections made in the figure sources: figures C3.2 and C3.3 now read "2 Seized" where the 2017 redraw had "1 Sieze Pending", "1 Siezed" and "2 Sized" (July 1998 draws "2 seized"), and figures C4.2, C4.4 and C4.5 read "5 Awaiting V2.2 Connection" throughout. | Tom Fanning, M0LTE | 6 December 2026 | spec-sdl/v2.2-errata/*/yaml; packet-net/ax25sdl PR [#142](https://github.com/packet-net/ax25sdl/pull/142); issues [#121](https://github.com/packethacking/ax25spec/issues/121), [#191](https://github.com/packethacking/ax25spec/issues/191) |
 | Title page | Tom Fanning added to the v2.3 editors, and a Contributors line added crediting John Langner, WB2OSZ (raised the T2 timer gap) and Thomas Habets (the SREJ wording fix in PR #153, and reports against the text and figures). | Tom Fanning, M0LTE | 6 December 2026 | issue [#23](https://github.com/packethacking/ax25spec/issues/23); PR [#153](https://github.com/packethacking/ax25spec/pull/153) |
-| Figures 2.2, 2.3, 2.4, 3.3, 4.1a to 4.4, D.1, D.3 | The figures drawn as ASCII art are now tables (3.3, 4.1a to 4.4) and drawings (2.2, 2.3, 2.4, D.1, D.3), so they keep their alignment in every font, fit narrow screens and can be read by screen readers. Their content is unchanged. The captions of D.1 and D.3 move below their figures, as elsewhere. | Tom Fanning, M0LTE | 6 December 2026 | issue [#190](https://github.com/packethacking/ax25spec/issues/190); PR [#201](https://github.com/packethacking/ax25spec/pull/201) |
-| Figure 2.4 | The right-hand station is labelled Station B. The 2017 revision of v2.2 labelled both stations Station A; the July 1998 edition has Station B. | Tom Fanning, M0LTE | 6 December 2026 | issue [#190](https://github.com/packethacking/ax25spec/issues/190); PR [#202](https://github.com/packethacking/ax25spec/pull/202) |
+| Figures 2.2, 2.3, 2.5, 3.3, 4.1a to 4.4, D.1, D.3 | The figures drawn as ASCII art are now tables (3.3, 4.1a to 4.4) and drawings (2.2, 2.3, 2.5, D.1, D.3), so they keep their alignment in every font, fit narrow screens and can be read by screen readers. Their content is unchanged. The captions of D.1 and D.3 move below their figures, as elsewhere. | Tom Fanning, M0LTE | 6 December 2026 | issue [#190](https://github.com/packethacking/ax25spec/issues/190); PR [#201](https://github.com/packethacking/ax25spec/pull/201) |
+| Figure 2.5 (2.4 in v2.2) | The right-hand station is labelled Station B. The 2017 revision of v2.2 labelled both stations Station A; the July 1998 edition has Station B. | Tom Fanning, M0LTE | 6 December 2026 | issue [#190](https://github.com/packethacking/ax25spec/issues/190); PR [#202](https://github.com/packethacking/ax25spec/pull/202) |
+| Figures 3.4 to 3.8 and 4.6, §3.12 | The example frames use the call signs M0LTE (source), M0PYL (destination) and GB7RDG-1 (repeater) in place of the v2.2 authors' N7LEM, NJ7P and N7OO-1; the address octets are recomputed to match. | Tom Fanning, M0LTE (suggested by Bill Beech, NJ7P) | 6 December 2026 | PR [#210](https://github.com/packethacking/ax25spec/pull/210) |
+| §3.12.1 to §3.12.4, Figures 3.5, 3.6 and 4.6 | Slips in the address examples are corrected. From the July 1998 edition: Figure 4.6 labelled the destination octets (A1 to A7) "From Address" and the source octets (A8 to A14) "To Address"; the §3.12.3 text placed the source call sign in the destination subfield; its notes read "an LA PA frame" for "an AX.25 frame"; the text after Figure 3.8 compared it with Figure 3.3 instead of Figure 3.4; and §3.12.1 sent the reader to §3.12.3 for the H bit, which §3.12.4 describes. From the 2017 revision: Figure 3.5's SSID Encoding row carried a stray hex value 0x98; and Figure 3.6's source SSID octet read 0x00, with its reserved bits clear. It is now 0x60, keeping the 2017 binary column (`01100000`) and correcting the hex, which reverses the earlier correction of the binary column for that one octet; the reserved bits are set as the figure's notes require, as in Figure 3.8. The conversion note under Figure 3.6 is removed, since the call signs in it have changed. | Tom Fanning, M0LTE | 6 December 2026 | PR [#212](https://github.com/packethacking/ax25spec/pull/212) |
+| §2.2, Figures 2.2 to 2.4 | Figures 2.2 and 2.3 are redrawn to show each Service Access Point as the line between the two machines that use it (DL, MDL, LM, HDLC, PH, MODEM and RADIO SAPs), with the segmenter/reassembler and management data-link machines side by side above the data-link machine. A new Figure 2.4 shows multiple streams over more than one radio port, so the example of primitive types becomes Figure 2.5. | Bill Beech, NJ7P | 6 December 2026 | PR [#209](https://github.com/packethacking/ax25spec/pull/209) |
 | Title page | The TAPR logo is redrawn as a vector drawing, replacing the low-resolution scan, so it stays sharp on screen and in print. | Tom Fanning, M0LTE | 6 December 2026 | |
+| §2.2, §2.3 | Each SAP drawn in Figures 2.2 to 2.4 is explained in a sentence, with the primitives that cross it, and §2.2 notes that Figure 2.4's single link multiplexer over several ports goes beyond the single-channel link multiplexer of Appendix C3. §2.3 now refers to Figures 2.2 to 2.4. | Tom Fanning, M0LTE | 6 December 2026 | PR [#215](https://github.com/packethacking/ax25spec/pull/215) |
 | Appendix E | New informative appendix, an implementer's guide. E.1 gives a state table for each Data Link state figure and for its subroutines, one row per path through the figure. The tables are generated from the same transcriptions as the figures, by the same step, so they cannot drift from them; where a table and its figure differ, the figure governs. | Tom Fanning, M0LTE | 6 December 2026 | ax25sdl PR [#150](https://github.com/packet-net/ax25sdl/pull/150) |
 
 Original: 1993 Version 1
@@ -303,7 +307,14 @@ ISO has developed a reference model for Open Systems Interconnection (OSI) to be
 
 ## 2.2 AX.25 Model
 
-The two lower layers, data link and physical, can be further subdivided into several distinct finite state machines as shown in Figure 2.2. This example shows a single link to the radio port.
+The two lower layers, data link and physical, can be further subdivided into several distinct finite state machines as shown in Figure 2.2. This example shows a single link to the radio port. Each line between two machines is a Service Access Point (SAP): the boundary at which the upper machine uses the lower one. Where this standard defines primitives for a boundary, Section 5 lists them.
+
+- DL SAP: Layer 3 and the segmenter/reassembler, which may segment or reassemble the data primitives and passes all other DL primitives unchanged between Layer 3 and the data link (DL primitives, Section 5.3).
+- MDL SAP: Layer 3 and the management data link (MDL primitives, Section 5.1).
+- LM SAP: the data link and management data link, and the link multiplexer below them (LM primitives, Sections 5.2 and 5.4).
+- HDLC SAP and PH SAP: the PH primitives (Section 5.5) cross both, between the link multiplexer and the physical machine. The figures place HDLC framing (flags, bit stuffing and FCS; Sections 3.1, 3.6 and 3.7) between the two, but this standard does not specify it as a state machine: Appendix C leaves bit stuffing to the hardware (C2a.2) and has the link multiplexer check the FCS (C3.2).
+- MODEM SAP: the physical machine and the modem (HW primitives, Section 5.6).
+- RADIO SAP: the modem and the radio: audio and transmitter keying. This standard defines no primitives here.
 
 ![Figure 2.2 AX.25 Finite State Machine Model (Single Link)](media/ax.25.2.3-draft/fig2.2.svg)
 
@@ -315,9 +326,15 @@ Figure 2.3 shows an example of multiple links to the radio port. The link multip
 
 **Figure 2.3 AX.25 Finite State Machine Model (Multiple Stream).**
 
+Figure 2.4 shows the same multiple links shared between more than one radio port. Each radio port has its own HDLC, physical and modem machines. Here one link multiplexer serves several ports, but the link multiplexer in Appendix C3 is specified for a single physical channel (Section 2.7), so building it needs one link multiplexer per port, with each data link tied to one of them, or an extension this standard does not yet define.
+
+![Figure 2.4 AX.25 Finite State Machine Model (Multiple Stream, Multiple Radio Ports)](media/ax.25.2.3-draft/fig2.4.svg)
+
+**Figure 2.4 AX.25 Finite State Machine Model (Multiple Stream, Multiple Radio Ports).**
+
 ## 2.3 Data-Link Service Access Point
 
-Figures 2.2 and 2.3 indicate a Data-Link Service Access Point (DLSAP) at the upper boundary of Layer 2. This DLSAP is the point at which the data-link layer provides services to Layer 3. Associated with each DLSAP is one or more data-link connection endpoint(s).
+Figures 2.2 to 2.4 indicate a Data-Link Service Access Point (DLSAP) at the upper boundary of Layer 2. This DLSAP is the point at which the data-link layer provides services to Layer 3. Associated with each DLSAP is one or more data-link connection endpoint(s).
 
 Entities exist in each layer. Entities may be the Link Multiplexer, Data Link, Management Data Link, or Segmenter. Entities in the same layer, but in different systems that must exchange information to achieve a common objective, are called "peer entities." Entities in adjacent layers interact through their common boundary. The services provided by the data-link layer are the combination of the services and functions provided by both the data-link layer and the physical layer.
 
@@ -325,9 +342,9 @@ Cooperation between data-link layer entities is governed by a peer-to-peer proto
 
 Layer 3 requests services from the data-link layer via command/response interactions known as service "primitives." (Similarly, the interaction between the data-link layer and the physical layer also occurs via service primitives.) Primitives are discussed in greater detail in Section 5.
 
-![Figure 2.4 Example Use Of AX.25 Primitive Types](media/ax.25.2.3-draft/fig2.4.svg)
+![Figure 2.5 Example Use Of AX.25 Primitive Types](media/ax.25.2.3-draft/fig2.5.svg)
 
-**Figure 2.4 Example Use Of AX.25 Primitive Types.**
+**Figure 2.5 Example Use Of AX.25 Primitive Types.**
 
 The primitives that are exchanged between the data-link layer and adjacent layers are of the following four types:
 - REQUEST primitive type: used by a higher layer to request a service from the next lower layer.
@@ -335,7 +352,7 @@ The primitives that are exchanged between the data-link layer and adjacent layer
 - RESPONSE primitive type: used by a layer to acknowledge receipt from a lower layer of the primitive type INDICATION. AX.25 does not use the RESPONSE primitive. Actual frames will be sent as shown in the example below with the UA frame.
 - CONFIRM primitive type: used by the upper layer to provide the requested service to confirm that the activity has been completed by the lower layer.
 
-Figure 2.4 illustrates the use of the four primitive types in conjunction with the Connect primitive.
+Figure 2.5 illustrates the use of the four primitive types in conjunction with the Connect primitive.
 
 ## 2.4 Segmenter/Reassembler
 
@@ -505,25 +522,25 @@ If Layer 2 repeaters are not being used, the address field is encoded as shown i
 
 A1 through A14, above, are the fourteen octets that make up the two address subfields of the address field. The destination subfield is seven octets long (A1 through A7), and is sent first, starting with octet A1. This address sequence provides the receivers of frames time to check the destination address subfield to see if the frame is addressed to them while the rest of the frame is being received. The source address subfield is then sent in octets A8 through A14. Both of these subfields are encoded in the same manner, except that the last octet of the address field has the HDLC address extension bit set.
 
-The SSID octet at the end of each address subfield (A7 and A14) contains the SSID and the "C" bit. The C bits identify command and response frames (see Section 6.1.2). The SSID octet at the end of each optional Layer 2 repeater address subfield (A21 and A28) contains the SSID and the "H" bit ("\[H\]as-been-repeated"). The H bits indicate that the Layer 2 repeater station has repeated the frame (see Section 3.12.3). Each SSID octet contains two bits that are reserved for future use.
+The SSID octet at the end of each address subfield (A7 and A14) contains the SSID and the "C" bit. The C bits identify command and response frames (see Section 6.1.2). The SSID octet at the end of each optional Layer 2 repeater address subfield (A21 and A28) contains the SSID and the "H" bit ("\[H\]as-been-repeated"). The H bits indicate that the Layer 2 repeater station has repeated the frame (see Section 3.12.4). Each SSID octet contains two bits that are reserved for future use.
 
 Figure 3.4 shows a typical AX.25 frame in the non-repeater mode of operation.
 
 | Octet        | ASCII | Binary     | Hex   |
 |--------------|-------|------------|-------|
 | Flag         | none  | `01111110` | 0x7E  |
-| A1           | N     | `10011100` | 0x9C  |
-| A2           | J     | `10010100` | 0x94  |
-| A3           | 7     | `01101110` | 0x6E  |
-| A4           | P     | `10100000` | 0xA0  |
-| A5           | space | `01000000` | 0x40  |
+| A1           | M     | `10011010` | 0x9A  |
+| A2           | 0     | `01100000` | 0x60  |
+| A3           | P     | `10100000` | 0xA0  |
+| A4           | Y     | `10110010` | 0xB2  |
+| A5           | L     | `10011000` | 0x98  |
 | A6           | space | `01000000` | 0x40  |
 | A7 (SSID)    | none  | `11100000` | 0xE0  |
-| A8           | N     | `10011100` | 0x9C  |
-| A9           | 7     | `01101110` | 0x6E  |
+| A8           | M     | `10011010` | 0x9A  |
+| A9           | 0     | `01100000` | 0x60  |
 | A10          | L     | `10011000` | 0x98  |
-| A11          | E     | `10001010` | 0x8A  |
-| A12          | M     | `10011010` | 0x9A  |
+| A11          | T     | `10101000` | 0xA8  |
+| A12          | E     | `10001010` | 0x8A  |
 | A13          | space | `01000000` | 0x40  |
 | A14 (SSID)   | none  | `01100001` | 0x61  |
 | Control      | none  | `00111110` | 0x3E  |
@@ -535,7 +552,7 @@ Figure 3.4 shows a typical AX.25 frame in the non-repeater mode of operation.
 
 **Figure 3.4 Non-Repeater AX.25 Frame.**
 
-The frame shown is an I frame, not going through a Layer 2 repeater, from N7LEM (SSID=0) to NJ7P (SSID=0), without a Layer 3 protocol. The P/F bit is set; the receive sequence number \[N(R)\] is 1; the send sequence number \[N(S)\] is 7.
+The frame shown is an I frame, not going through a Layer 2 repeater, from M0LTE (SSID=0) to M0PYL (SSID=0), without a Layer 3 protocol. The P/F bit is set; the receive sequence number \[N(R)\] is 1; the send sequence number \[N(S)\] is 7.
 
 ### 3.12.2 Destination Subfield Encoding
 
@@ -543,14 +560,14 @@ Figure 3.5 shows how an amateur call sign is placed in the destination address s
 
 | Octet         | ASCII | Binary       | Hex  |
 |---------------|-------|--------------|------|
-| A1            | N     | `10011100`   | 0x9C |
-| A2            | J     | `10010100`   | 0x94 |
-| A3            | 7     | `01101110`   | 0x6E |
-| A4            | P     | `10100000`   | 0xA0 |
-| A5            | space | `01000000`   | 0x40 |
+| A1            | M     | `10011010`   | 0x9A |
+| A2            | 0     | `01100000`   | 0x60 |
+| A3            | P     | `10100000`   | 0xA0 |
+| A4            | Y     | `10110010`   | 0xB2 |
+| A5            | L     | `10011000`   | 0x98 |
 | A6            | space | `01000000`   | 0x40 |
 | A7 (SSID)     | none  | `11100000`   | 0xE0 |
-| SSID Encoding |       | `CRRSSSS0`   | 0x98 |
+| SSID Encoding |       | `CRRSSSS0`   |      |
 | Bit Position  |       | `76543210`   |      |
 
 **Figure 3.5 Destination Field Encoding.**
@@ -565,21 +582,19 @@ Where:
 
 ### 3.12.3 Source Subfield Encoding
 
-Figure 3.6 shows how an amateur call sign is placed in the destination address subfield, occupying octets A8 through A14.
+Figure 3.6 shows how an amateur call sign is placed in the source address subfield, occupying octets A8 through A14.
 
 | Octet         | ASCII | Binary       | Hex  |
 |---------------|-------|--------------|------|
-| A8            | N     | `10011100`   | 0x9C |
-| A9            | 7     | `01101110`   | 0x6E |
+| A8            | M     | `10011010`   | 0x9A |
+| A9            | 0     | `01100000`   | 0x60 |
 | A10           | L     | `10011000`   | 0x98 |
-| A11           | E     | `10001010`   | 0x8A |
-| A12           | M     | `10011010`   | 0x9A |
+| A11           | T     | `10101000`   | 0xA8 |
+| A12           | E     | `10001010`   | 0x8A |
 | A13           | space | `01000000`   | 0x40 |
-| A14 (SSID)    | none  | `00000000`   | 0x00 |
+| A14 (SSID)    | none  | `01100000`   | 0x60 |
 | SSID Encoding |       | `CRRSSSS0`   |      |
 | Bit Position  |       | `76543210`   |      |
-
->*Document conversion note: the binary values in Figure 3.6 in the original document appear to be incorrect and have been corrected as per the hex values in the table*
 
 **Figure 3.6 Source Field Encoding.**
 
@@ -587,7 +602,7 @@ Where:
 - The top octet (A8) is the first octet sent, with bit 0 of each octet being the first bit sent, and bit 7 being the last bit sent.
 - The first (low-order or bit 0) bit of each octet is the HDLC address extension bit, set to zero on all but the last octet in the address field, where it is set to one.
 - The bits marked "R" are reserved bits. They may be used in an agreed-upon manner in individual networks. When not implemented, they are set to one.
-- The bit marked "C" is the command/response bit of an LA PA frame, as outlined in Section 6.1.2.
+- The bit marked "C" is the command/response bit of an AX.25 frame, as outlined in Section 6.1.2.
 - The characters of the call sign are standard seven-bit ASCII (upper case only) placed in the left-most seven bits of the octet to make room for the address extension bit. If the call sign contains fewer than six characters, it is padded with ASCII spaces between the last call sign character and the SSID octet.
 - The 0000 SSID is reserved for the first personal AX.25 station. This provision establishes one standard SSID for "normal" stations to use for the first station.
 
@@ -605,12 +620,12 @@ Figure 3.7 shows how the repeater address subfield is encoded. Figure 3.8 is an 
 
 | Octet         | ASCII | Binary       | Hex  |
 |---------------|-------|--------------|------|
-| A15           | N     | `10011100`   | 0x9C |
-| A16           | 7     | `01101110`   | 0x6E |
-| A17           | O     | `10011110`   | 0x9E |
-| A18           | O     | `10011110`   | 0x9E |
-| A19           | space | `01000000`   | 0x40 |
-| A20           | space | `01000000`   | 0x40 |
+| A15           | G     | `10001110`   | 0x8E |
+| A16           | B     | `10000100`   | 0x84 |
+| A17           | 7     | `01101110`   | 0x6E |
+| A18           | R     | `10100100`   | 0xA4 |
+| A19           | D     | `10001000`   | 0x88 |
+| A20           | G     | `10001110`   | 0x8E |
 | A21 (SSID)    | none  | `11100011`   | 0xE3 |
 | SSID Encoding |       | `HRRSSSS1`   |      |
 | Bit Position  |       | `76543210`   |      |
@@ -626,26 +641,26 @@ Where:
 | Octet         | ASCII | Binary       | Hex  |
 |---------------|-------|--------------|------|
 | Flag          | none  | `01111110`   | 0x7E |
-| A1            | N     | `10011100`   | 0x9C |
-| A2            | J     | `10010100`   | 0x94 |
-| A3            | 7     | `01101110`   | 0x6E |
-| A4            | P     | `10100000`   | 0xA0 |
-| A5            | space | `01000000`   | 0x40 |
+| A1            | M     | `10011010`   | 0x9A |
+| A2            | 0     | `01100000`   | 0x60 |
+| A3            | P     | `10100000`   | 0xA0 |
+| A4            | Y     | `10110010`   | 0xB2 |
+| A5            | L     | `10011000`   | 0x98 |
 | A6            | space | `01000000`   | 0x40 |
 | A7 (SSID)     | none  | `11100000`   | 0xE0 |
-| A8            | N     | `10011100`   | 0x9C |
-| A9            | 7     | `01101110`   | 0x6E |
+| A8            | M     | `10011010`   | 0x9A |
+| A9            | 0     | `01100000`   | 0x60 |
 | A10           | L     | `10011000`   | 0x98 |
-| A11           | E     | `10001010`   | 0x8A |
-| A12           | M     | `10011010`   | 0x9A |
+| A11           | T     | `10101000`   | 0xA8 |
+| A12           | E     | `10001010`   | 0x8A |
 | A13           | space | `01000000`   | 0x40 |
 | A14 (SSID)    | none  | `01100000`   | 0x60 |
-| A15           | N     | `10011100`   | 0x9C |
-| A16           | 7     | `01101110`   | 0x6E |
-| A17           | O     | `10011110`   | 0x9E |
-| A18           | O     | `10011110`   | 0x9E |
-| A19           | space | `01000000`   | 0x40 |
-| A20           | space | `01000000`   | 0x40 |
+| A15           | G     | `10001110`   | 0x8E |
+| A16           | B     | `10000100`   | 0x84 |
+| A17           | 7     | `01101110`   | 0x6E |
+| A18           | R     | `10100100`   | 0xA4 |
+| A19           | D     | `10001000`   | 0x88 |
+| A20           | G     | `10001110`   | 0x8E |
 | A21 (SSID)    | none  | `11100011`   | 0xE3 |
 | Control       | none  | `00111110`   | 0x3E |
 | PID           | none  | `11110000`   | 0xF0 |
@@ -656,7 +671,7 @@ Where:
 
 **Figure 3.8 AX.25 Frame In Repeater Mode.**
 
-The above frame is the same as shown in Figure 3.3, except for the addition of a repeater address subfield (N7OO, SSID=1). The H bit is set, indicating this frame is from the output of the repeater.
+The above frame is the same as shown in Figure 3.4, except for the addition of a repeater address subfield (GB7RDG, SSID=1). The H bit is set, indicating this frame is from the output of the repeater.
 
 ### 3.12.5 Multiple Repeater Operation
 
@@ -1025,18 +1040,18 @@ A typical XID frame is shown in Figure 4.6.
 | Octet ID | Hex Value | Meaning |
 |----------|-----------|---------|
 | Flag | 0x7E | Start of frame flag |
-| A1 | 0x9C | From Address (NJ7P-0) |
-| A2 | 0x94 | |
-| A3 | 0x6E | |
-| A4 | 0xA0 |  |
-| A5 | 0x40 | |
+| A1 | 0x9A | To Address (M0PYL-0) |
+| A2 | 0x60 | |
+| A3 | 0xA0 | |
+| A4 | 0xB2 |  |
+| A5 | 0x98 | |
 | A6 | 0x40 | |
 | A7 (SSID) | 0xE0 | |
-| A8 | 0x9C | To Address (N7LEM-0) |
-| A9 | 0x6E | |
+| A8 | 0x9A | From Address (M0LTE-0) |
+| A9 | 0x60 | |
 | A10 | 0x98 | |
-| A11 | 0x8A |  |
-| A12 | 0x9A | |
+| A11 | 0xA8 |  |
+| A12 | 0x8A | |
 | A13 | 0x40 | |
 | A14 (SSID) | 0x61 | |
 | Control | 0xAF | XID |

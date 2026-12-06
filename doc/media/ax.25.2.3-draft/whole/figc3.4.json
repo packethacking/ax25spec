@@ -1,10 +1,10 @@
 {
   "figure": "figc3.4",
   "title": "Link Multiplexer Subroutines",
-  "viewBox": [-24, -20, 1052, 797.13],
+  "viewBox": [-24, -20, 1064, 797.13],
   "anchors": [
-    {"id": "figc3.4-sub-Frame_Received", "label": "Frame Received", "x": 18, "y": 70, "w": 130, "h": 56},
-    {"id": "figc3.4-sub-Finish_Current_Transmission", "label": "Finish Current Transmission", "x": 359, "y": 70, "w": 130, "h": 61.22},
-    {"id": "figc3.4-sub-Queue_Event", "label": "Queue Event", "x": 544, "y": 70, "w": 130, "h": 56}
+    {"id": "figc3.4-sub-Frame_Received", "label": "Frame Received", "x": 30, "y": 70, "w": 130, "h": 56},
+    {"id": "figc3.4-sub-Finish_Current_Transmission", "label": "Finish Current Transmission", "x": 371, "y": 70, "w": 130, "h": 61.22},
+    {"id": "figc3.4-sub-Queue_Event", "label": "Queue Event", "x": 556, "y": 70, "w": 130, "h": 56}
   ]
 }

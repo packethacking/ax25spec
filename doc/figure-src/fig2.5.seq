@@ -1,5 +1,5 @@
-# Figure 2.4 Example Use Of AX.25 Primitive Types.
-# Drawn by tools/render/render_sequence.py into doc/media/ax.25.2.3-draft/fig2.4.svg.
+# Figure 2.5 Example Use Of AX.25 Primitive Types.
+# Drawn by tools/render/render_sequence.py into doc/media/ax.25.2.3-draft/fig2.5.svg.
 lifelines: Station A | DLSAP | DLSAP | Station B
 
 arrow 0 -> 1: DL-CONNECT / .Request
