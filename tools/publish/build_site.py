@@ -141,7 +141,9 @@ JS = r"""
     return this.loading;
   };
   Viewer.prototype.set = function (vb) {
-    var f = this.full, minW = f[2] / 40, maxW = f[2] * 1.5;
+    // Zoom limits relative to the fitted view, so tall figures can fit too.
+    var f = this.full, bw = this.box.clientWidth || 1, bh = this.box.clientHeight || 1;
+    var fitW = Math.max(f[2], f[3] * bw / bh), minW = fitW / 40, maxW = fitW * 1.5;
     var r = vb[3] / vb[2], w = Math.min(Math.max(vb[2], minW), maxW), h = w * r;
     var cx = vb[0] + vb[2] / 2, cy = vb[1] + vb[3] / 2;
     this.vb = [cx - w / 2, cy - h / 2, w, h];
@@ -192,13 +194,17 @@ JS = r"""
       return { x: x / k.length, y: y / k.length }; }
     box.addEventListener("pointerdown", function (e) {
       pts[e.pointerId] = { x: e.clientX, y: e.clientY }; moved = 0; last = { m: mid(), d: dist() };
-      box.setPointerCapture(e.pointerId); box.classList.add("dragging");
     });
     box.addEventListener("pointermove", function (e) {
       if (!pts[e.pointerId]) return;
       pts[e.pointerId] = { x: e.clientX, y: e.clientY };
       var m = mid(), d = dist(), s = v.scale(), vb = v.vb;
       moved += Math.abs(m.x - last.m.x) + Math.abs(m.y - last.m.y);
+      // Capture only once this is a drag: capturing at pointerdown would
+      // send the click to the viewer instead of a link under the pointer.
+      if (moved > 4 && !box.hasPointerCapture(e.pointerId)) {
+        box.setPointerCapture(e.pointerId); box.classList.add("dragging");
+      }
       v.set([vb[0] - (m.x - last.m.x) * s, vb[1] - (m.y - last.m.y) * s, vb[2], vb[3]]);
       if (d && last.d) v.zoom(d / last.d, m.x, m.y);
       last = { m: m, d: d };
@@ -208,6 +214,13 @@ JS = r"""
     box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
     // A drag that ends on a link is a drag, not a click.
     box.addEventListener("click", function (e) { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+    // Links inside the figure: go there even when the address already matches.
+    box.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a"), h = a && a.getAttribute("href");
+      if (!h || h.charAt(0) !== "#") return;
+      e.preventDefault();
+      if (location.hash === h) route(); else location.hash = h;
+    });
     box.addEventListener("wheel", function (e) {
       if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault(); v.zoom(Math.exp(-e.deltaY * 0.0025), e.clientX, e.clientY);
