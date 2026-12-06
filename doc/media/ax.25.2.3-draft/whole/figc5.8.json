@@ -1,10 +1,10 @@
 {
   "figure": "figc5.8",
   "title": "Management Data Link Subroutines",
-  "viewBox": [-24, -20, 906, 665.56],
+  "viewBox": [-24, -20, 922.88, 665.56],
   "anchors": [
     {"id": "figc5.8-sub-Initiate_T1_Negotiation", "label": "Initiate T1 Negotiation", "x": 18, "y": 70, "w": 130, "h": 56},
-    {"id": "figc5.8-sub-T1_Negotiation_Response", "label": "T1 Negotiation Response", "x": 208, "y": 70, "w": 130, "h": 61.22},
-    {"id": "figc5.8-sub-Complete_T1_Negotiation", "label": "Complete T1 Negotiation", "x": 554, "y": 70, "w": 130, "h": 56}
+    {"id": "figc5.8-sub-T1_Negotiation_Response", "label": "T1 Negotiation Response", "x": 216.44, "y": 70, "w": 130, "h": 61.22},
+    {"id": "figc5.8-sub-Complete_T1_Negotiation", "label": "Complete T1 Negotiation", "x": 570.88, "y": 70, "w": 130, "h": 56}
   ]
 }
