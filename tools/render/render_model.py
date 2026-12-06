@@ -553,11 +553,11 @@ def layout_piece(p, roots):
         kids = []
         for lb, c in n.kids:
             if c.uid in roots and roots[c.uid] is not p:
-                stub = out_of.get((n.uid, lb))
+                stub = out_of.get((n.uid, lb, c.uid))
                 if stub is None:
                     stub = N("conn_out", [], None)
                     stub.ref = c
-                    out_of[(n.uid, lb)] = stub
+                    out_of[(n.uid, lb, c.uid)] = stub
                 kids.append((lb, stub))
             else:
                 kids.append((lb, c))
@@ -939,6 +939,8 @@ def paginate(events, pieces, roots):
     for pc in pieces:
         if not pc.cont:
             emit(pc)
+    for pc in pieces:  # anything no event leads to still gets a page
+        emit(pc)
 
     # Room left after the margins and the bus's off-page connector.
     usable = AREA_W - 2 * PIECE_GAP - CONN_H - 50
@@ -1301,7 +1303,7 @@ def drawn_paths(events, roots, model):
             body, b = [], n
             while b is not n.loop_end:
                 body += b.steps
-                b = b.pkids[0][1]
+                b = b.kids[0][1]  # the model's chain, whatever page it is on
             acc = acc + [("l", n.loop_end.loop_test, tuple(body))]
             for lb, c in n.loop_end.pkids:
                 go(c, acc, on)
@@ -1457,7 +1459,7 @@ def main():
     ap.add_argument("--layout-json", type=Path, help="also write each figure's layout as JSON here")
     args = ap.parse_args()
     ydir = REPO / "spec-sdl" / "v2.2-errata" / "data-link" / "yaml"
-    out_dir = args.out or REPO / "spec-sdl" / "v2.2-errata" / "data-link" / "svg" / "pages"
+    out_dir = (args.out or REPO / "spec-sdl" / "v2.2-errata" / "data-link" / "svg" / "pages").resolve()
     stems = args.states or sorted(p.name[:-9] for p in ydir.glob("*.sdl.yaml"))
     pal = Palette()
     rc = 0
