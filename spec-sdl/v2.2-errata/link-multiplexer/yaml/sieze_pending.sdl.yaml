@@ -54,7 +54,7 @@ transitions:
     on_label: PH-SIEZE Confirm
     path:
       - { action: LM-SIEZE Confirm, kind: signal_upper }
-    next: Sized
+    next: Seized
 
   - id: t08_ph_data_indication
     on: PH_DATA_indication
