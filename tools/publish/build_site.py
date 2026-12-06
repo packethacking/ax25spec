@@ -49,6 +49,8 @@ table { border-collapse: collapse; font-size: 14px; margin: 1em 0; }
 th, td { border: 1px solid var(--line); padding: 4px 8px; vertical-align: top; text-align: left; }
 .scroll { overflow-x: auto; }
 code { font-size: 0.9em; }
+/* Text-drawn figures scroll inside their own box rather than widening the page. */
+main pre { overflow-x: auto; max-width: 100%; padding: 8px; background: var(--head); border: 1px solid var(--line); }
 figure.sdl { margin: 1.5em 0; width: min(96vw, 1400px); position: relative; left: 50%; transform: translateX(-50%); }
 figure.sdl img { display: block; width: 100%; background: #fff; border: 1px solid var(--line); }
 figure.sdl figcaption, figure.plain figcaption { font-family: "Liberation Sans", Helvetica, Arial, sans-serif;
@@ -85,6 +87,7 @@ section.sdl-set[data-mode="pages"] .sdl-hint { display: none; }
   h1:first-of-type { break-before: auto; }
   h2, h3, h4 { break-after: avoid; }
   table { font-size: 7.5pt; }
+  main pre { overflow: visible; font-size: 7pt; background: none; border: 0; padding: 0; }
   .scroll { overflow: visible; }
   a { color: inherit; text-decoration: none; }
   figure.plain { break-inside: avoid; }
