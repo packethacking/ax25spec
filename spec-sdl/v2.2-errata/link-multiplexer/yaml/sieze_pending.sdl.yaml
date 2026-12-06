@@ -68,8 +68,8 @@ transitions:
     on_kind: signal_lower
     path:
       - { action: LM-SIEZE Confirm, kind: signal_upper }
-    next: Sized
-    next_label: 2 Sized
+    next: Seized
+    next_label: 2 Seized
 
   - id: t08_ph_data_indication
     on: PH_DATA_indication

@@ -546,7 +546,7 @@ transitions:
       - { action: N(r) Recovery, kind: subroutine }
       - { decision: rr_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t18_rr_received_yes_no_no
     on: RR_received
@@ -590,7 +590,7 @@ transitions:
       - { action: N(r) Recovery, kind: subroutine }
       - { decision: rr_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t18_rr_received_no_yes_no_no
     on: RR_received
@@ -632,7 +632,7 @@ transitions:
       - { action: N(r) Recovery, kind: subroutine }
       - { decision: rr_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t18_rr_received_no_no_no_no
     on: RR_received
@@ -697,7 +697,7 @@ transitions:
       - { action: N(r) Recovery, kind: subroutine }
       - { decision: rnr_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t19_rnr_received_yes_no_no
     on: RNR_received
@@ -741,7 +741,7 @@ transitions:
       - { action: N(r) Recovery, kind: subroutine }
       - { decision: rnr_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t19_rnr_received_no_yes_no_no
     on: RNR_received
@@ -783,7 +783,7 @@ transitions:
       - { action: N(r) Recovery, kind: subroutine }
       - { decision: rnr_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t19_rnr_received_no_no_no_no
     on: RNR_received
@@ -1249,7 +1249,7 @@ transitions:
       - { action: N(r) Recovery, kind: subroutine }
       - { decision: rej_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t23_rej_received_yes_no_no
     on: REJ_received
@@ -1313,7 +1313,7 @@ transitions:
       - { action: N(r) Recovery, kind: subroutine }
       - { decision: rej_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t23_rej_received_no_yes_no_no
     on: REJ_received
@@ -1374,7 +1374,7 @@ transitions:
       - { action: N(r) Recovery, kind: subroutine }
       - { decision: rej_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t23_rej_received_no_no_no_no
     on: REJ_received
@@ -1481,7 +1481,7 @@ transitions:
       - { action: N(r) Recovery, kind: subroutine }
       - { decision: srej_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t24_srej_received_yes_no_no
     on: SREJ_received
@@ -1575,7 +1575,7 @@ transitions:
       - { action: N(r) Recovery, kind: subroutine }
       - { decision: srej_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t24_srej_received_no_no_no
     on: SREJ_received

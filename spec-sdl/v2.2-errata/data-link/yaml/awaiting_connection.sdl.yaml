@@ -302,4 +302,4 @@ transitions:
       - { action: "F := P", kind: processing }
       - { action: DM, kind: signal_lower }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection

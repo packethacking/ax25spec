@@ -285,7 +285,7 @@ transitions:
       - { action: Set Layer 3 Initiated, kind: processing }
       - { decision: dl_connect_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t07_dl_connect_request_no
     on: DL_CONNECT_request
@@ -318,7 +318,7 @@ transitions:
       - { action: Set Layer 3 Initiated, kind: processing }
       - { decision: control_field_error_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t09_control_field_error_no
     on: control_field_error
@@ -344,7 +344,7 @@ transitions:
       - { action: Set Layer 3 Initiated, kind: processing }
       - { decision: info_not_permitted_in_frame_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t10_info_not_permitted_in_frame_no
     on: info_not_permitted_in_frame
@@ -370,7 +370,7 @@ transitions:
       - { action: Set Layer 3 Initiated, kind: processing }
       - { decision: u_or_s_frame_length_error_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t11_u_or_s_frame_length_error_no
     on: u_or_s_frame_length_error
@@ -499,7 +499,7 @@ transitions:
       - { action: Clear Layer 3 Initiated, kind: processing }
       - { decision: frmr_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t16_frmr_received_no
     on: FRMR_received
@@ -523,7 +523,7 @@ transitions:
       - { action: Clear Layer 3 Initiated, kind: processing }
       - { decision: ua_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t17_ua_received_no
     on: UA_received
@@ -608,7 +608,7 @@ transitions:
       - { action: N(r) Error Recovery, kind: subroutine }
       - { decision: rr_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t21_rr_received_no_no
     on: RR_received
@@ -646,7 +646,7 @@ transitions:
       - { action: N(r) Error Recovery, kind: subroutine }
       - { decision: rnr_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t22_rnr_received_no_no
     on: RNR_received
@@ -735,7 +735,7 @@ transitions:
       - { action: N(r) Error Recovery, kind: subroutine }
       - { decision: srej_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t24_srej_received_no_no
     on: SREJ_received
@@ -778,7 +778,7 @@ transitions:
       - { action: N(r) Error Recovery, kind: subroutine }
       - { decision: rej_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t25_rej_received_no_no
     on: REJ_received
@@ -1092,7 +1092,7 @@ transitions:
       - { action: N(r) Error Recovery, kind: subroutine }
       - { decision: i_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t26_i_received_yes_yes_no_no
     on: I_received
@@ -1119,7 +1119,7 @@ transitions:
       - { action: Clear Layer 3 Initiated, kind: processing }
       - { decision: i_version_2_2, branch: Yes }
     next: AwaitingV22Connection
-    next_label: 5 Awaiting 2.2 Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t26_i_received_yes_no_no
     on: I_received
