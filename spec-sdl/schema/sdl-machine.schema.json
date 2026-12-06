@@ -60,13 +60,17 @@
       "description": "Each save column as drawn, so the figure can be redrawn: written by Packet.Sdl.Transcribe whenever `save` is present.",
       "items": {
         "type": "object",
-        "required": ["column", "on", "on_label", "on_kind"],
+        "required": ["column", "on", "on_label", "on_kind", "label"],
+        "dependentRequired": { "next": ["next_label"], "next_label": ["next"] },
         "additionalProperties": false,
         "properties": {
           "column": { "type": "integer", "minimum": 1, "description": "The column's position under the state symbol, left to right, numbered as the two digits of transition ids." },
           "on": { "type": "string", "description": "Event name from /spec-sdl/events.yaml." },
           "on_label": { "type": "string", "description": "The trigger symbol's label exactly as drawn." },
-          "on_kind": { "type": "string", "enum": ["signal_upper", "signal_lower", "internal_in"], "description": "The trigger symbol's shape class, as for transitions." }
+          "on_kind": { "type": "string", "enum": ["signal_upper", "signal_lower", "internal_in"], "description": "The trigger symbol's shape class, as for transitions." },
+          "label": { "type": "string", "description": "The Save symbol's text exactly as drawn (e.g. 'Requeue Request'), line breaks collapsed." },
+          "next": { "type": "string", "description": "This page's own state, present only when the figure draws an arrow from the Save back to it." },
+          "next_label": { "type": "string", "description": "That state symbol's text exactly as drawn, line breaks collapsed." }
         }
       }
     },

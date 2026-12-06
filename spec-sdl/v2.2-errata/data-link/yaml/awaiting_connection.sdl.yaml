@@ -12,7 +12,7 @@ save:
   - DL_DISCONNECT_request
 
 save_columns:
-  - { column: 1, on: DL_DISCONNECT_request, on_label: DL-DISCONNECT Request, on_kind: signal_upper }
+  - { column: 1, on: DL_DISCONNECT_request, on_label: DL-DISCONNECT Request, on_kind: signal_upper, label: Requeue Request, next: AwaitingConnection, next_label: 1 Awaiting Connection }
 
 decisions:
   - id: dm_f_eq_1

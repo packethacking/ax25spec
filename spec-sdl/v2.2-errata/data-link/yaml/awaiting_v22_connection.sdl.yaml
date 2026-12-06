@@ -12,7 +12,7 @@ save:
   - DL_DISCONNECT_request
 
 save_columns:
-  - { column: 1, on: DL_DISCONNECT_request, on_label: DL-DISCONNECT Request, on_kind: signal_upper }
+  - { column: 1, on: DL_DISCONNECT_request, on_label: DL-DISCONNECT Request, on_kind: signal_upper, label: Requeue Request }
 
 decisions:
   - id: dl_data_layer_3_initiated
