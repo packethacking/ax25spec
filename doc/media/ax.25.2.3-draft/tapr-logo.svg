@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="172" height="197" viewBox="0 0 172 197">
+  <title>TAPR</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#aeaaf9"/>
+      <stop offset="52%" stop-color="#7f81cf"/>
+      <stop offset="100%" stop-color="#5d5f9d"/>
+    </linearGradient>
+
+    <filter id="chip-fx" filterUnits="userSpaceOnUse" x="-10" y="-10" width="192" height="217" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.55" result="softAlpha"/>
+
+      <!-- Deep soft drop shadow -->
+      <feGaussianBlur in="softAlpha" stdDeviation="3.0" result="dsBlur"/>
+      <feOffset in="dsBlur" dx="5.2" dy="5.6" result="dsOff"/>
+      <feFlood flood-color="#020212" flood-opacity="0.90" result="dsCol"/>
+      <feComposite in="dsCol" in2="dsOff" operator="in" result="dropShadow"/>
+
+      <!-- Bottom-right dark navy bevel -->
+      <feGaussianBlur in="softAlpha" stdDeviation="2.3" result="bDark"/>
+      <feOffset in="bDark" dx="-2.4" dy="-2.7" result="bDarkOff"/>
+      <feComposite in="softAlpha" in2="bDarkOff" operator="arithmetic" k1="0" k2="1.25" k3="-1.25" k4="0" result="darkMask"/>
+      <feFlood flood-color="#01023a" flood-opacity="0.96" result="darkCol"/>
+      <feComposite in="darkCol" in2="darkMask" operator="in" result="darkRaw"/>
+      <feComposite in="darkRaw" in2="softAlpha" operator="in" result="darkBevel"/>
+
+      <!-- Top-left inset specular highlight -->
+      <feGaussianBlur in="softAlpha" stdDeviation="1.1" result="bHi1"/>
+      <feGaussianBlur in="softAlpha" stdDeviation="2.2" result="bHi2"/>
+      <feOffset in="bHi2" dx="2.0" dy="2.6" result="bHi2Off"/>
+      <feComposite in="bHi1" in2="bHi2Off" operator="arithmetic" k1="0" k2="1.6" k3="-1.45" k4="0" result="hiMask"/>
+      <feFlood flood-color="#dfe2ff" flood-opacity="0.88" result="hiCol"/>
+      <feComposite in="hiCol" in2="hiMask" operator="in" result="hiRaw"/>
+      <feComposite in="hiRaw" in2="softAlpha" operator="in" result="hiBevel"/>
+
+      <feMerge>
+        <feMergeNode in="dropShadow"/>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="darkBevel"/>
+        <feMergeNode in="hiBevel"/>
+      </feMerge>
+    </filter>
+
+    <filter id="cactus-fx" filterUnits="userSpaceOnUse" x="-10" y="-10" width="192" height="217" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.5" result="softAlpha"/>
+
+      <!-- Carved groove top-left dark rim & bottom-right bright lip in the blue chip -->
+      <feGaussianBlur in="softAlpha" stdDeviation="1.5" result="gBlur"/>
+      <feOffset in="gBlur" dx="-1.9" dy="-2.0" result="gTlOff"/>
+      <feFlood flood-color="#02034d" flood-opacity="0.88" result="gTlCol"/>
+      <feComposite in="gTlCol" in2="gTlOff" operator="in" result="grooveDark"/>
+
+      <feOffset in="gBlur" dx="2.7" dy="3.1" result="gBrOff"/>
+      <feFlood flood-color="#9caaff" flood-opacity="0.92" result="gBrCol"/>
+      <feComposite in="gBrCol" in2="gBrOff" operator="in" result="grooveLight"/>
+
+      <!-- Deep dark recessed moat tightly framing cactus -->
+      <feGaussianBlur in="softAlpha" stdDeviation="1.35" result="cBlur"/>
+      <feOffset in="cBlur" dx="0.5" dy="0.7" result="cOff"/>
+      <feFlood flood-color="#020344" flood-opacity="0.96" result="cCol"/>
+      <feComposite in="cCol" in2="cOff" operator="in" result="pocketCrease"/>
+
+      <!-- Warm grey cylindrical shading on cactus -->
+      <feGaussianBlur in="softAlpha" stdDeviation="2.1" result="inDark"/>
+      <feOffset in="inDark" dx="-2.3" dy="-2.0" result="inDarkOff"/>
+      <feComposite in="softAlpha" in2="inDarkOff" operator="arithmetic" k1="0" k2="1.25" k3="-1.2" k4="0" result="inDarkMask"/>
+      <feFlood flood-color="#767674" flood-opacity="0.94" result="inDarkCol"/>
+      <feComposite in="inDarkCol" in2="inDarkMask" operator="in" result="inDarkRaw"/>
+      <feComposite in="inDarkRaw" in2="softAlpha" operator="in" result="pearlShade"/>
+
+      <!-- Bright white top-left highlight on cactus -->
+      <feGaussianBlur in="softAlpha" stdDeviation="0.75" result="inHi1"/>
+      <feGaussianBlur in="softAlpha" stdDeviation="1.9" result="inHi2"/>
+      <feOffset in="inHi2" dx="2.2" dy="2.0" result="inHi2Off"/>
+      <feComposite in="inHi1" in2="inHi2Off" operator="arithmetic" k1="0" k2="1.65" k3="-1.45" k4="0" result="inHiMask"/>
+      <feFlood flood-color="#ffffff" flood-opacity="0.98" result="inHiCol"/>
+      <feComposite in="inHiCol" in2="inHiMask" operator="in" result="inHiRaw"/>
+      <feComposite in="inHiRaw" in2="softAlpha" operator="in" result="pearlHi"/>
+
+      <feMerge>
+        <feMergeNode in="grooveDark"/>
+        <feMergeNode in="grooveLight"/>
+        <feMergeNode in="pocketCrease"/>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="pearlShade"/>
+        <feMergeNode in="pearlHi"/>
+      </feMerge>
+    </filter>
+
+    <filter id="text-fx" filterUnits="userSpaceOnUse" x="-10" y="-10" width="192" height="217" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.55" result="softAlpha"/>
+
+      <!-- Drop shadow -->
+      <feGaussianBlur in="softAlpha" stdDeviation="2.9" result="dsBlur"/>
+      <feOffset in="dsBlur" dx="4.9" dy="5.3" result="dsOff"/>
+      <feFlood flood-color="#020212" flood-opacity="0.90" result="dsCol"/>
+      <feComposite in="dsCol" in2="dsOff" operator="in" result="dropShadow"/>
+
+      <!-- Dark inner bevel -->
+      <feGaussianBlur in="softAlpha" stdDeviation="1.85" result="bDark"/>
+      <feOffset in="bDark" dx="-2.1" dy="-2.2" result="bDarkOff"/>
+      <feComposite in="softAlpha" in2="bDarkOff" operator="arithmetic" k1="0" k2="1.25" k3="-1.25" k4="0" result="darkMask"/>
+      <feFlood flood-color="#01023a" flood-opacity="0.96" result="darkCol"/>
+      <feComposite in="darkCol" in2="darkMask" operator="in" result="darkRaw"/>
+      <feComposite in="darkRaw" in2="softAlpha" operator="in" result="darkBevel"/>
+
+      <!-- Top-left specular highlight -->
+      <feGaussianBlur in="softAlpha" stdDeviation="0.95" result="bHi1"/>
+      <feGaussianBlur in="softAlpha" stdDeviation="1.85" result="bHi2"/>
+      <feOffset in="bHi2" dx="1.7" dy="2.1" result="bHi2Off"/>
+      <feComposite in="bHi1" in2="bHi2Off" operator="arithmetic" k1="0" k2="1.6" k3="-1.45" k4="0" result="hiMask"/>
+      <feFlood flood-color="#b4baff" flood-opacity="0.82" result="hiCol"/>
+      <feComposite in="hiCol" in2="hiMask" operator="in" result="hiRaw"/>
+      <feComposite in="hiRaw" in2="softAlpha" operator="in" result="hiBevel"/>
+
+      <feMerge>
+        <feMergeNode in="dropShadow"/>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="darkBevel"/>
+        <feMergeNode in="hiBevel"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Vertical periwinkle-lavender gradient background -->
+  <rect width="172" height="197" fill="url(#bg)"/>
+
+  <!-- 10-pin royal blue DIP IC package -->
+  <path fill="#1107cc" filter="url(#chip-fx)" d="
+    M 18.2,20.0 A 2.5,2.5 0 0 1 20.7,17.5 H 91.7 A 2.5,2.5 0 0 1 94.2,20.0
+    V 28.2 A 1.0,1.0 0 0 0 95.2,29.2 H 105.4 A 2.4,2.4 0 0 1 107.8,31.6 V 41.4 A 2.4,2.4 0 0 1 105.4,43.8 H 95.2 A 1.0,1.0 0 0 0 94.2,44.8
+    V 58.8 A 1.0,1.0 0 0 0 95.2,59.8 H 105.4 A 2.4,2.4 0 0 1 107.8,62.2 V 72.0 A 2.4,2.4 0 0 1 105.4,74.4 H 95.2 A 1.0,1.0 0 0 0 94.2,75.4
+    V 89.4 A 1.0,1.0 0 0 0 95.2,90.4 H 105.4 A 2.4,2.4 0 0 1 107.8,92.8 V 102.6 A 2.4,2.4 0 0 1 105.4,105.0 H 95.2 A 1.0,1.0 0 0 0 94.2,106.0
+    V 120.0 A 1.0,1.0 0 0 0 95.2,121.0 H 105.4 A 2.4,2.4 0 0 1 107.8,123.4 V 133.2 A 2.4,2.4 0 0 1 105.4,135.6 H 95.2 A 1.0,1.0 0 0 0 94.2,136.6
+    V 150.6 A 1.0,1.0 0 0 0 95.2,151.6 H 105.4 A 2.4,2.4 0 0 1 107.8,154.0 V 163.8 A 2.4,2.4 0 0 1 105.4,166.2 H 95.2 A 1.0,1.0 0 0 0 94.2,167.2
+    V 175.0 A 2.5,2.5 0 0 1 91.7,177.5 H 20.7 A 2.5,2.5 0 0 1 18.2,175.0
+    V 167.2 A 1.0,1.0 0 0 0 17.2,166.2 H 6.9 A 2.4,2.4 0 0 1 4.5,163.8 V 154.0 A 2.4,2.4 0 0 1 6.9,151.6 H 17.2 A 1.0,1.0 0 0 0 18.2,150.6
+    V 136.6 A 1.0,1.0 0 0 0 17.2,135.6 H 6.9 A 2.4,2.4 0 0 1 4.5,133.2 V 123.4 A 2.4,2.4 0 0 1 6.9,121.0 H 17.2 A 1.0,1.0 0 0 0 18.2,120.0
+    V 106.0 A 1.0,1.0 0 0 0 17.2,105.0 H 6.9 A 2.4,2.4 0 0 1 4.5,102.6 V 92.8 A 2.4,2.4 0 0 1 6.9,90.4 H 17.2 A 1.0,1.0 0 0 0 18.2,89.4
+    V 75.4 A 1.0,1.0 0 0 0 17.2,74.4 H 6.9 A 2.4,2.4 0 0 1 4.5,72.0 V 62.2 A 2.4,2.4 0 0 1 6.9,59.8 H 17.2 A 1.0,1.0 0 0 0 18.2,58.8
+    V 44.8 A 1.0,1.0 0 0 0 17.2,43.8 H 6.9 A 2.4,2.4 0 0 1 4.5,41.4 V 31.6 A 2.4,2.4 0 0 1 6.9,29.2 H 17.2 A 1.0,1.0 0 0 0 18.2,28.2
+    Z"/>
+
+  <!-- Saguaro cactus set into carved chip groove -->
+  <path fill="#f8f8f5" filter="url(#cactus-fx)" d="
+    M 50.0,32.1
+    A 5.3,5.3 0 0 1 60.6,32.1
+    V 80.9
+    A 6.35,6.35 0 0 0 73.3,80.9
+    V 49.6
+    A 4.8,4.8 0 0 1 82.9,49.6
+    V 84.0
+    C 82.9,92.5 78.6,95.8 69.8,97.0
+    C 63.0,97.9 60.6,100.8 60.6,106.8
+    V 158.9
+    A 2.6,2.6 0 0 1 58.0,161.5
+    H 52.6
+    A 2.6,2.6 0 0 1 50.0,158.9
+    V 112.2
+    C 50.0,106.0 47.9,103.1 41.6,102.2
+    C 33.0,101.0 29.2,97.6 29.2,88.8
+    V 56.0
+    A 4.8,4.8 0 0 1 38.8,56.0
+    V 87.4
+    A 5.6,5.6 0 0 0 50.0,87.4
+    Z"/>
+
+  <!-- Stacked custom T, A, P, R letterforms -->
+  <g fill="#0800bc" fill-rule="evenodd" filter="url(#text-fx)">
+    <!-- T -->
+    <path d="M 116.6,15.0 H 145.4 Q 146.4,15.0 146.4,16.0 V 22.0 Q 146.4,23.0 145.4,23.0 H 135.5 V 51.6 Q 135.5,52.6 134.5,52.6 H 127.5 Q 126.5,52.6 126.5,51.6 V 23.0 H 116.6 Q 115.6,23.0 115.6,22.0 V 16.0 Q 115.6,15.0 116.6,15.0 Z"/>
+    <!-- A -->
+    <path d="M 120.8,56.4 H 136.4 Q 137.3,56.4 137.7,57.3 L 152.7,94.1 Q 153.1,95.2 151.9,95.2 H 144.2 Q 143.3,95.2 143.0,94.3 L 140.4,87.6 H 126.8 L 124.2,94.3 Q 123.9,95.2 123.0,95.2 H 115.6 Q 114.4,95.2 114.8,94.1 L 126.4,64.0 H 120.8 Q 119.8,64.0 119.8,63.0 V 57.4 Q 119.8,56.4 120.8,56.4 Z M 133.6,69.2 L 137.8,80.2 H 129.4 Z"/>
+    <!-- P -->
+    <path d="M 121.0,98.6 H 137.2 A 15.2,13.7 0 0 1 137.2,126.0 H 129.2 V 135.6 Q 129.2,136.6 128.2,136.6 H 121.0 Q 120.0,136.6 120.0,135.6 V 126.0 H 117.0 Q 116.0,126.0 116.0,125.0 V 119.4 Q 116.0,118.4 117.0,118.4 H 120.0 V 99.6 Q 120.0,98.6 121.0,98.6 Z M 129.2,106.4 H 136.2 A 7.0,6.0 0 0 1 136.2,118.4 H 129.2 Z"/>
+    <!-- R -->
+    <path d="M 121.0,140.2 H 137.2 A 15.0,13.5 0 0 1 144.2,165.6 L 152.9,178.9 Q 153.6,180.0 152.3,180.0 H 144.2 Q 143.3,180.0 142.8,179.1 L 135.2,167.2 H 129.2 V 179.0 Q 129.2,180.0 128.2,180.0 H 121.0 Q 120.0,180.0 120.0,179.0 V 167.2 H 117.0 Q 116.0,167.2 116.0,166.2 V 160.8 Q 116.0,159.8 117.0,159.8 H 120.0 V 141.2 Q 120.0,140.2 121.0,140.2 Z M 129.2,148.0 H 136.2 A 7.0,5.9 0 0 1 136.2,159.8 H 129.2 Z"/>
+  </g>
+</svg>
