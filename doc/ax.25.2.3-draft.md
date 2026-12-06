@@ -33,6 +33,7 @@ Copyright (c) 1997 by Tucson Amateur Packet Radio Corporation. Portions Copyrigh
 | Title page | Tom Fanning added to the v2.3 editors, and a Contributors line added crediting John Langner, WB2OSZ (raised the T2 timer gap) and Thomas Habets (the SREJ wording fix in PR #153, and reports against the text and figures). | Tom Fanning, M0LTE | 6 December 2026 | issue [#23](https://github.com/packethacking/ax25spec/issues/23); PR [#153](https://github.com/packethacking/ax25spec/pull/153) |
 | Figures 2.2, 2.3, 2.4, 3.3, 4.1a to 4.4, D.1, D.3 | The figures drawn as ASCII art are now tables (3.3, 4.1a to 4.4) and drawings (2.2, 2.3, 2.4, D.1, D.3), so they keep their alignment in every font, fit narrow screens and can be read by screen readers. Their content is unchanged. The captions of D.1 and D.3 move below their figures, as elsewhere. | Tom Fanning, M0LTE | 6 December 2026 | issue [#190](https://github.com/packethacking/ax25spec/issues/190); PR [#201](https://github.com/packethacking/ax25spec/pull/201) |
 | Figure 2.4 | The right-hand station is labelled Station B. The 2017 revision of v2.2 labelled both stations Station A; the July 1998 edition has Station B. | Tom Fanning, M0LTE | 6 December 2026 | issue [#190](https://github.com/packethacking/ax25spec/issues/190); PR [#202](https://github.com/packethacking/ax25spec/pull/202) |
+| Figures 3.4 to 3.8 and 4.6, §3.12 | The example frames use the call signs M0LTE (source), M0PYL (destination) and GB7RDG-1 (repeater) in place of the v2.2 authors' N7LEM, NJ7P and N7OO-1; the address octets are recomputed to match. | Tom Fanning, M0LTE (suggested by Bill Beech, NJ7P) | 6 December 2026 | |
 | Title page | The TAPR logo is redrawn as a vector drawing, replacing the low-resolution scan, so it stays sharp on screen and in print. | Tom Fanning, M0LTE | 6 December 2026 | |
 
 Original: 1993 Version 1
@@ -509,18 +510,18 @@ Figure 3.4 shows a typical AX.25 frame in the non-repeater mode of operation.
 | Octet        | ASCII | Binary     | Hex   |
 |--------------|-------|------------|-------|
 | Flag         | none  | `01111110` | 0x7E  |
-| A1           | N     | `10011100` | 0x9C  |
-| A2           | J     | `10010100` | 0x94  |
-| A3           | 7     | `01101110` | 0x6E  |
-| A4           | P     | `10100000` | 0xA0  |
-| A5           | space | `01000000` | 0x40  |
+| A1           | M     | `10011010` | 0x9A  |
+| A2           | 0     | `01100000` | 0x60  |
+| A3           | P     | `10100000` | 0xA0  |
+| A4           | Y     | `10110010` | 0xB2  |
+| A5           | L     | `10011000` | 0x98  |
 | A6           | space | `01000000` | 0x40  |
 | A7 (SSID)    | none  | `11100000` | 0xE0  |
-| A8           | N     | `10011100` | 0x9C  |
-| A9           | 7     | `01101110` | 0x6E  |
+| A8           | M     | `10011010` | 0x9A  |
+| A9           | 0     | `01100000` | 0x60  |
 | A10          | L     | `10011000` | 0x98  |
-| A11          | E     | `10001010` | 0x8A  |
-| A12          | M     | `10011010` | 0x9A  |
+| A11          | T     | `10101000` | 0xA8  |
+| A12          | E     | `10001010` | 0x8A  |
 | A13          | space | `01000000` | 0x40  |
 | A14 (SSID)   | none  | `01100001` | 0x61  |
 | Control      | none  | `00111110` | 0x3E  |
@@ -532,7 +533,7 @@ Figure 3.4 shows a typical AX.25 frame in the non-repeater mode of operation.
 
 **Figure 3.4 Non-Repeater AX.25 Frame.**
 
-The frame shown is an I frame, not going through a Layer 2 repeater, from N7LEM (SSID=0) to NJ7P (SSID=0), without a Layer 3 protocol. The P/F bit is set; the receive sequence number \[N(R)\] is 1; the send sequence number \[N(S)\] is 7.
+The frame shown is an I frame, not going through a Layer 2 repeater, from M0LTE (SSID=0) to M0PYL (SSID=0), without a Layer 3 protocol. The P/F bit is set; the receive sequence number \[N(R)\] is 1; the send sequence number \[N(S)\] is 7.
 
 ### 3.12.2 Destination Subfield Encoding
 
@@ -540,11 +541,11 @@ Figure 3.5 shows how an amateur call sign is placed in the destination address s
 
 | Octet         | ASCII | Binary       | Hex  |
 |---------------|-------|--------------|------|
-| A1            | N     | `10011100`   | 0x9C |
-| A2            | J     | `10010100`   | 0x94 |
-| A3            | 7     | `01101110`   | 0x6E |
-| A4            | P     | `10100000`   | 0xA0 |
-| A5            | space | `01000000`   | 0x40 |
+| A1            | M     | `10011010`   | 0x9A |
+| A2            | 0     | `01100000`   | 0x60 |
+| A3            | P     | `10100000`   | 0xA0 |
+| A4            | Y     | `10110010`   | 0xB2 |
+| A5            | L     | `10011000`   | 0x98 |
 | A6            | space | `01000000`   | 0x40 |
 | A7 (SSID)     | none  | `11100000`   | 0xE0 |
 | SSID Encoding |       | `CRRSSSS0`   | 0x98 |
@@ -566,11 +567,11 @@ Figure 3.6 shows how an amateur call sign is placed in the destination address s
 
 | Octet         | ASCII | Binary       | Hex  |
 |---------------|-------|--------------|------|
-| A8            | N     | `10011100`   | 0x9C |
-| A9            | 7     | `01101110`   | 0x6E |
+| A8            | M     | `10011010`   | 0x9A |
+| A9            | 0     | `01100000`   | 0x60 |
 | A10           | L     | `10011000`   | 0x98 |
-| A11           | E     | `10001010`   | 0x8A |
-| A12           | M     | `10011010`   | 0x9A |
+| A11           | T     | `10101000`   | 0xA8 |
+| A12           | E     | `10001010`   | 0x8A |
 | A13           | space | `01000000`   | 0x40 |
 | A14 (SSID)    | none  | `00000000`   | 0x00 |
 | SSID Encoding |       | `CRRSSSS0`   |      |
@@ -602,12 +603,12 @@ Figure 3.7 shows how the repeater address subfield is encoded. Figure 3.8 is an 
 
 | Octet         | ASCII | Binary       | Hex  |
 |---------------|-------|--------------|------|
-| A15           | N     | `10011100`   | 0x9C |
-| A16           | 7     | `01101110`   | 0x6E |
-| A17           | O     | `10011110`   | 0x9E |
-| A18           | O     | `10011110`   | 0x9E |
-| A19           | space | `01000000`   | 0x40 |
-| A20           | space | `01000000`   | 0x40 |
+| A15           | G     | `10001110`   | 0x8E |
+| A16           | B     | `10000100`   | 0x84 |
+| A17           | 7     | `01101110`   | 0x6E |
+| A18           | R     | `10100100`   | 0xA4 |
+| A19           | D     | `10001000`   | 0x88 |
+| A20           | G     | `10001110`   | 0x8E |
 | A21 (SSID)    | none  | `11100011`   | 0xE3 |
 | SSID Encoding |       | `HRRSSSS1`   |      |
 | Bit Position  |       | `76543210`   |      |
@@ -623,26 +624,26 @@ Where:
 | Octet         | ASCII | Binary       | Hex  |
 |---------------|-------|--------------|------|
 | Flag          | none  | `01111110`   | 0x7E |
-| A1            | N     | `10011100`   | 0x9C |
-| A2            | J     | `10010100`   | 0x94 |
-| A3            | 7     | `01101110`   | 0x6E |
-| A4            | P     | `10100000`   | 0xA0 |
-| A5            | space | `01000000`   | 0x40 |
+| A1            | M     | `10011010`   | 0x9A |
+| A2            | 0     | `01100000`   | 0x60 |
+| A3            | P     | `10100000`   | 0xA0 |
+| A4            | Y     | `10110010`   | 0xB2 |
+| A5            | L     | `10011000`   | 0x98 |
 | A6            | space | `01000000`   | 0x40 |
 | A7 (SSID)     | none  | `11100000`   | 0xE0 |
-| A8            | N     | `10011100`   | 0x9C |
-| A9            | 7     | `01101110`   | 0x6E |
+| A8            | M     | `10011010`   | 0x9A |
+| A9            | 0     | `01100000`   | 0x60 |
 | A10           | L     | `10011000`   | 0x98 |
-| A11           | E     | `10001010`   | 0x8A |
-| A12           | M     | `10011010`   | 0x9A |
+| A11           | T     | `10101000`   | 0xA8 |
+| A12           | E     | `10001010`   | 0x8A |
 | A13           | space | `01000000`   | 0x40 |
 | A14 (SSID)    | none  | `01100000`   | 0x60 |
-| A15           | N     | `10011100`   | 0x9C |
-| A16           | 7     | `01101110`   | 0x6E |
-| A17           | O     | `10011110`   | 0x9E |
-| A18           | O     | `10011110`   | 0x9E |
-| A19           | space | `01000000`   | 0x40 |
-| A20           | space | `01000000`   | 0x40 |
+| A15           | G     | `10001110`   | 0x8E |
+| A16           | B     | `10000100`   | 0x84 |
+| A17           | 7     | `01101110`   | 0x6E |
+| A18           | R     | `10100100`   | 0xA4 |
+| A19           | D     | `10001000`   | 0x88 |
+| A20           | G     | `10001110`   | 0x8E |
 | A21 (SSID)    | none  | `11100011`   | 0xE3 |
 | Control       | none  | `00111110`   | 0x3E |
 | PID           | none  | `11110000`   | 0xF0 |
@@ -653,7 +654,7 @@ Where:
 
 **Figure 3.8 AX.25 Frame In Repeater Mode.**
 
-The above frame is the same as shown in Figure 3.3, except for the addition of a repeater address subfield (N7OO, SSID=1). The H bit is set, indicating this frame is from the output of the repeater.
+The above frame is the same as shown in Figure 3.3, except for the addition of a repeater address subfield (GB7RDG, SSID=1). The H bit is set, indicating this frame is from the output of the repeater.
 
 ### 3.12.5 Multiple Repeater Operation
 
@@ -1022,18 +1023,18 @@ A typical XID frame is shown in Figure 4.6.
 | Octet ID | Hex Value | Meaning |
 |----------|-----------|---------|
 | Flag | 0x7E | Start of frame flag |
-| A1 | 0x9C | From Address (NJ7P-0) |
-| A2 | 0x94 | |
-| A3 | 0x6E | |
-| A4 | 0xA0 |  |
-| A5 | 0x40 | |
+| A1 | 0x9A | From Address (M0PYL-0) |
+| A2 | 0x60 | |
+| A3 | 0xA0 | |
+| A4 | 0xB2 |  |
+| A5 | 0x98 | |
 | A6 | 0x40 | |
 | A7 (SSID) | 0xE0 | |
-| A8 | 0x9C | To Address (N7LEM-0) |
-| A9 | 0x6E | |
+| A8 | 0x9A | To Address (M0LTE-0) |
+| A9 | 0x60 | |
 | A10 | 0x98 | |
-| A11 | 0x8A |  |
-| A12 | 0x9A | |
+| A11 | 0xA8 |  |
+| A12 | 0x8A | |
 | A13 | 0x40 | |
 | A14 (SSID) | 0x61 | |
 | Control | 0xAF | XID |
