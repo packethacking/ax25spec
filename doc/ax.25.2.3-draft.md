@@ -36,6 +36,7 @@ Copyright (c) 1997 by Tucson Amateur Packet Radio Corporation. Portions Copyrigh
 | Figures 3.4 to 3.8 and 4.6, §3.12 | The example frames use the call signs M0LTE (source), M0PYL (destination) and GB7RDG-1 (repeater) in place of the v2.2 authors' N7LEM, NJ7P and N7OO-1; the address octets are recomputed to match. | Tom Fanning, M0LTE (suggested by Bill Beech, NJ7P) | 6 December 2026 | PR [#210](https://github.com/packethacking/ax25spec/pull/210) |
 | §3.12.1 to §3.12.4, Figures 3.5, 3.6 and 4.6 | Slips in the address examples are corrected. From the July 1998 edition: Figure 4.6 labelled the destination octets (A1 to A7) "From Address" and the source octets (A8 to A14) "To Address"; the §3.12.3 text placed the source call sign in the destination subfield; its notes read "an LA PA frame" for "an AX.25 frame"; the text after Figure 3.8 compared it with Figure 3.3 instead of Figure 3.4; and §3.12.1 sent the reader to §3.12.3 for the H bit, which §3.12.4 describes. From the 2017 revision: Figure 3.5's SSID Encoding row carried a stray hex value 0x98; and Figure 3.6's source SSID octet read 0x00, with its reserved bits clear. It is now 0x60, keeping the 2017 binary column (`01100000`) and correcting the hex, which reverses the earlier correction of the binary column for that one octet; the reserved bits are set as the figure's notes require, as in Figure 3.8. The conversion note under Figure 3.6 is removed, since the call signs in it have changed. | Tom Fanning, M0LTE | 6 December 2026 | PR [#212](https://github.com/packethacking/ax25spec/pull/212) |
 | §2.2, Figures 2.2 to 2.4 | Figures 2.2 and 2.3 are redrawn to show each Service Access Point as the line between the two machines that use it (DL, MDL, LM, HDLC, PH, MODEM and RADIO SAPs), with the segmenter/reassembler and management data-link machines side by side above the data-link machine. A new Figure 2.4 shows multiple streams over more than one radio port, so the example of primitive types becomes Figure 2.5. | Bill Beech, NJ7P | 6 December 2026 | PR [#209](https://github.com/packethacking/ax25spec/pull/209) |
+| §2.2, §2.3 | Each SAP drawn in Figures 2.2 to 2.4 is explained in a sentence, with the primitives that cross it, and §2.2 notes that Figure 2.4's single link multiplexer over several ports goes beyond the single-channel link multiplexer of Appendix C3. | Tom Fanning, M0LTE | 6 December 2026 | |
 | Title page | The TAPR logo is redrawn as a vector drawing, replacing the low-resolution scan, so it stays sharp on screen and in print. | Tom Fanning, M0LTE | 6 December 2026 | |
 
 Original: 1993 Version 1
@@ -303,7 +304,14 @@ ISO has developed a reference model for Open Systems Interconnection (OSI) to be
 
 ## 2.2 AX.25 Model
 
-The two lower layers, data link and physical, can be further subdivided into several distinct finite state machines as shown in Figure 2.2. This example shows a single link to the radio port. Each line between two machines is the Service Access Point (SAP) through which the upper machine uses the lower one.
+The two lower layers, data link and physical, can be further subdivided into several distinct finite state machines as shown in Figure 2.2. This example shows a single link to the radio port. Each line between two machines is a Service Access Point (SAP): the boundary at which the upper machine uses the lower one, by exchanging the primitives described in Section 5.
+
+- DL SAP: Layer 3 and the segmenter/reassembler, which passes everything except data straight to the data link (DL primitives, Section 5.3).
+- MDL SAP: Layer 3 and the management data link (MDL primitives, Section 5.1).
+- LM SAP: the data link and management data link, and the link multiplexer below them (LM primitives, Sections 5.2 and 5.4).
+- HDLC SAP and PH SAP: the PH primitives (Section 5.5) cross both, between the link multiplexer and the physical machine. Between the two, the HDLC function adds and removes the flags, bit stuffing and FCS (Sections 3.1, 3.6 and 3.7); this standard does not specify it as a state machine.
+- MODEM SAP: the physical machine and the modem (HW primitives, Section 5.6).
+- RADIO SAP: the modem and the radio: audio, transmitter keying and channel activity. This standard defines no primitives here.
 
 ![Figure 2.2 AX.25 Finite State Machine Model (Single Link)](media/ax.25.2.3-draft/fig2.2.svg)
 
@@ -315,7 +323,7 @@ Figure 2.3 shows an example of multiple links to the radio port. The link multip
 
 **Figure 2.3 AX.25 Finite State Machine Model (Multiple Stream).**
 
-Figure 2.4 shows the same multiple links shared between more than one radio port. Each radio port has its own HDLC, physical and modem machines.
+Figure 2.4 shows the same multiple links shared between more than one radio port. Each radio port has its own HDLC, physical and modem machines. Here one link multiplexer serves several ports, but the link multiplexer in Appendix C3 is specified for a single physical channel (Section 2.7), so this arrangement needs one link multiplexer per port or an extension this standard does not yet define.
 
 ![Figure 2.4 AX.25 Finite State Machine Model (Multiple Stream, Multiple Radio Ports)](media/ax.25.2.3-draft/fig2.4.svg)
 
@@ -323,7 +331,7 @@ Figure 2.4 shows the same multiple links shared between more than one radio port
 
 ## 2.3 Data-Link Service Access Point
 
-Figures 2.2 and 2.3 indicate a Data-Link Service Access Point (DLSAP) at the upper boundary of Layer 2. This DLSAP is the point at which the data-link layer provides services to Layer 3. Associated with each DLSAP is one or more data-link connection endpoint(s).
+Figures 2.2 to 2.4 indicate a Data-Link Service Access Point (DLSAP) at the upper boundary of Layer 2. This DLSAP is the point at which the data-link layer provides services to Layer 3. Associated with each DLSAP is one or more data-link connection endpoint(s).
 
 Entities exist in each layer. Entities may be the Link Multiplexer, Data Link, Management Data Link, or Segmenter. Entities in the same layer, but in different systems that must exchange information to achieve a common objective, are called "peer entities." Entities in adjacent layers interact through their common boundary. The services provided by the data-link layer are the combination of the services and functions provided by both the data-link layer and the physical layer.
 
