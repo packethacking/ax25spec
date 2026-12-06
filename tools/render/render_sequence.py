@@ -22,6 +22,8 @@ The format, one statement per line (a line starting with '#' is a comment):
 
 Lifelines are numbered from 0, left to right. ' / ' splits a label into lines.
 Notes are left-aligned in their gap; arrow labels are centred over the arrow.
+Arrows slope down from sender to receiver, as in the ISO service conventions,
+since time runs down the page.
 A note's optional 'down N' (note 2 down 1: ...) moves it N lines lower.
 """
 from __future__ import annotations
@@ -42,6 +44,7 @@ PAD = 14           # space between text and a lifeline
 MIN_GAP = 120      # narrowest gap between lifelines
 HEAD = 30          # height of the lifeline titles
 ROW_GAP = 12       # space below each row
+DROP = LINE        # an arrow ends this much lower than it starts: time runs down the page
 MARGIN = 20
 
 
@@ -146,13 +149,13 @@ def render(path: Path) -> str:
                 n = len(it["label"])
                 ay = y + n * LINE + 4
                 arrow_y = ay if arrow_y is None else max(arrow_y, ay)
-                lines = max(lines, n + 1)
+                lines = max(lines, n + 2)
                 for i, s in enumerate(it["label"]):
                     out.append(f'<text x="{(a + b) / 2:.1f}" y="{y + (i + 1) * LINE - 4:.1f}" '
                                f'text-anchor="middle">{escape(s)}</text>')
                 dash = ' stroke-dasharray="2 4"' if it["dotted"] else ""
                 end = b - 2 if b > a else b + 2
-                out.append(f'<path d="M {a:.1f} {ay:.1f} L {end:.1f} {ay:.1f}" fill="none" stroke="#000000" '
+                out.append(f'<path d="M {a:.1f} {ay:.1f} L {end:.1f} {ay + DROP:.1f}" fill="none" stroke="#000000" '
                            f'stroke-width="1.2"{dash} marker-end="url(#arrow)"/>')
         for it in r["items"]:
             if it["kind"] == "note":
