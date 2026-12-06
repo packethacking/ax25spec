@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import os
 import re
 import shutil
 import subprocess
@@ -466,7 +467,8 @@ def shape(body: str) -> str:
 
 def stamp(srcs: list[Path]) -> str:
     """The last commit that touched the markdown or any file it shows, with
-    its time, linked to the commit on GitHub. Empty outside a git checkout."""
+    its time, linked to the commit on GitHub. Empty outside a git checkout,
+    except on CI, where that is an error."""
     rel = [str(f.relative_to(REPO)) for f in srcs]
 
     def git(*a: str) -> str:
@@ -477,7 +479,9 @@ def stamp(srcs: list[Path]) -> str:
             sys.exit("shallow clone: the source stamp needs full history (fetch-depth: 0)")
         sha, ts = git("log", "-1", "--format=%H %ct", "--", *rel).split()
         dirty = git("status", "--porcelain", "--", *rel) != ""
-    except (FileNotFoundError, subprocess.CalledProcessError, ValueError):
+    except (FileNotFoundError, subprocess.CalledProcessError, ValueError) as e:
+        if os.environ.get("GITHUB_ACTIONS"):
+            sys.exit(f"source stamp: git failed ({e})")
         return ""
     when = datetime.fromtimestamp(int(ts), timezone.utc).strftime("%d %b %Y %H:%M UTC")
     extra = ", plus uncommitted changes" if dirty else ""
