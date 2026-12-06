@@ -9,6 +9,7 @@ source:
 subroutines:
 
   - name: Initiate_COP_Negotiation
+    label: Initiate COP Negotiation
     decisions:
       - id: initiate_cop_negotiation_cop_negotiation_requested
         question: "COP Negotiation Requested?"
@@ -24,6 +25,7 @@ subroutines:
           - { decision: initiate_cop_negotiation_cop_negotiation_requested, branch: No }
 
   - name: COP_Negotiation_Response
+    label: COP Negotiation Response
     decisions:
       - id: cop_negotiation_response_cop_parameter_field_present
         question: "COP Parameter Field Present?"
@@ -49,6 +51,7 @@ subroutines:
           - { decision: cop_negotiation_response_cop_parameter_field_present, branch: No }
 
   - name: Complete_COP_Negotiation
+    label: Complete COP Negotiation
     decisions:
       - id: complete_cop_negotiation_cop_parameter_field_present
         question: "COP Parameter Field Present?"

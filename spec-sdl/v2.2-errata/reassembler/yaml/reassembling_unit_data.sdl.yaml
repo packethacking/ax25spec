@@ -3,6 +3,7 @@
 
 machine: reassembler
 state: ReassemblingUnitData
+state_label: 2 Reassembling Unit Data
 source:
   spec: ax.25.2.2.4_Oct_25
   figure: figc6.4
@@ -26,15 +27,18 @@ transitions:
   - id: t01_tr210_expiry
     on: TR210_expiry
     on_label: TR210 Expiry
+    on_kind: signal_lower
     path:
       - { action: Discard All Accumulated Segments, kind: processing }
       - { action: Free all Allocated Buffers, kind: processing }
       - { action: DL-ERROR Indication (Z), kind: signal_upper }
     next: Ready
+    next_label: 0 Ready
 
   - id: t02_dl_unit_data_indication_yes_yes_yes_yes
     on: DL_UNIT_DATA_indication
     on_label: DL-UNIT-DATA Indication
+    on_kind: signal_lower
     path:
       - { decision: dl_unit_data_segment_pid_present, branch: Yes }
       - { decision: dl_unit_data_next_segment, branch: Yes }
@@ -44,10 +48,12 @@ transitions:
       - { action: Assemble Last Segment to Previous, kind: processing }
       - { action: DL-UNIT-DATA Indication, kind: signal_upper }
     next: Ready
+    next_label: 0 Ready
 
   - id: t02_dl_unit_data_indication_yes_yes_yes_no
     on: DL_UNIT_DATA_indication
     on_label: DL-UNIT-DATA Indication
+    on_kind: signal_lower
     path:
       - { decision: dl_unit_data_segment_pid_present, branch: Yes }
       - { decision: dl_unit_data_next_segment, branch: Yes }
@@ -56,10 +62,12 @@ transitions:
       - { action: Restart TR210, kind: processing }
       - { action: Assemble This Segment to Previous, kind: processing }
     next: ReassemblingUnitData
+    next_label: 2 Reassembling Unit Data
 
   - id: t02_dl_unit_data_indication_yes_yes_no
     on: DL_UNIT_DATA_indication
     on_label: DL-UNIT-DATA Indication
+    on_kind: signal_lower
     path:
       - { decision: dl_unit_data_segment_pid_present, branch: Yes }
       - { decision: dl_unit_data_next_segment, branch: Yes }
@@ -68,10 +76,12 @@ transitions:
       - { action: Free all Allocated Buffers, kind: processing }
       - { action: DL-ERROR Indication (Z), kind: signal_upper }
     next: Ready
+    next_label: 0 Ready
 
   - id: t02_dl_unit_data_indication_yes_no
     on: DL_UNIT_DATA_indication
     on_label: DL-UNIT-DATA Indication
+    on_kind: signal_lower
     path:
       - { decision: dl_unit_data_segment_pid_present, branch: Yes }
       - { decision: dl_unit_data_next_segment, branch: No }
@@ -79,20 +89,25 @@ transitions:
       - { action: Free all Allocated Buffers, kind: processing }
       - { action: DL-ERROR Indication (Z), kind: signal_upper }
     next: Ready
+    next_label: 0 Ready
 
   - id: t02_dl_unit_data_indication_no
     on: DL_UNIT_DATA_indication
     on_label: DL-UNIT-DATA Indication
+    on_kind: signal_lower
     path:
       - { decision: dl_unit_data_segment_pid_present, branch: No }
       - { action: Discard All Accumulated Segments, kind: processing }
       - { action: Free all Allocated Buffers, kind: processing }
       - { action: DL-ERROR Indication (Z), kind: signal_upper }
     next: Ready
+    next_label: 0 Ready
 
   - id: t03_all_other_dl_primitives__from_lower_layer
     on: all_other_dl_primitives__from_lower_layer
     on_label: All Other DL Primitives
+    on_kind: signal_lower
     path:
       - { action: Send Unmodified Primitive, kind: signal_upper }
     next: ReassemblingUnitData
+    next_label: 2 Reassembling Unit Data

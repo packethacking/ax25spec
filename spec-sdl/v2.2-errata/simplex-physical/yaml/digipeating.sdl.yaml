@@ -3,6 +3,7 @@
 
 machine: simplex_phy
 state: Digipeating
+state_label: 5 Digipeating
 source:
   spec: ax.25.2.2.4_Oct_25
   figure: figc2a.6
@@ -12,20 +13,25 @@ transitions:
   - id: t01_ph_expedited_data_request
     on: PH_EXPEDITED_DATA_request
     on_label: PH-EXPEDITED-DATA Request
+    on_kind: signal_upper
     path:
       - { action: HW-DATA Request, kind: signal_lower }
     next: Digipeating
+    next_label: 5 Digipeating
 
   - id: t02_all_other_primitives__from_upper_layer
     on: all_other_primitives__from_upper_layer
     on_label: All Other Primitives
+    on_kind: signal_upper
     path:
       - { action: Add to Normal Queue, kind: internal_out }
     next: Digipeating
+    next_label: 5 Digipeating
 
   - id: t03_priority_queue_empty
     on: priority_queue_empty
     on_label: Priority Queue Empty
+    on_kind: internal_in
     path:
       - { action: HW-TOFF Request, kind: signal_lower }
       - { action: Clear Digipeating, kind: processing }
@@ -33,10 +39,12 @@ transitions:
       - { action: (Start T108), kind: processing }
       - { action: Suspend Processing Priority Queue, kind: processing }
     next: ReceiverStart
+    next_label: 6 Receiver Start
 
   - id: t04_t106_expiry
     on: T106_expiry
     on_label: T106 Expiry
+    on_kind: internal_in
     path:
       - { action: HW-TOFF Request, kind: signal_lower }
       - { action: Clear Digipeating, kind: processing }
@@ -44,3 +52,4 @@ transitions:
       - { action: (Start T108), kind: processing }
       - { action: Suspend Processing Priority Queue, kind: processing }
     next: ReceiverStart
+    next_label: 6 Receiver Start

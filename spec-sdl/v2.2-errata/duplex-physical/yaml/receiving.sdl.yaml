@@ -3,6 +3,7 @@
 
 machine: duplex_phy
 state: Receiving
+state_label: 1 Receiving
 source:
   spec: ax.25.2.2.4_Oct_25
   figure: figc2b.2
@@ -12,13 +13,17 @@ transitions:
   - id: t01_hw_data_indication
     on: HW_DATA_indication
     on_label: HW-DATA Indication
+    on_kind: signal_lower
     path:
       - { action: PH-DATA Indication, kind: signal_upper }
     next: Receiving
+    next_label: 1 Receiving
 
   - id: t02_hw_los_indication
     on: HW_LOS_indication
     on_label: HW-LOS Indication
+    on_kind: signal_lower
     path:
       - { action: PH-QUIET Indication, kind: signal_upper }
     next: ReceiverReady
+    next_label: 0 Receiver Ready

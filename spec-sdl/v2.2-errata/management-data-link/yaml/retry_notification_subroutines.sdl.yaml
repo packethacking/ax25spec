@@ -9,6 +9,7 @@ source:
 subroutines:
 
   - name: Initiate_Retry_Notification
+    label: Initiate Retry Notification
     decisions:
       - id: initiate_retry_notification_n2_notification_requested
         question: "N2 Notification Requested?"
@@ -23,6 +24,7 @@ subroutines:
           - { decision: initiate_retry_notification_n2_notification_requested, branch: No }
 
   - name: Retry_Notification_Response
+    label: Retry Notification Response
     decisions:
       - id: retry_notification_response_n2_parameter_field_present
         question: "N2 Parameter Field Present?"
@@ -48,6 +50,7 @@ subroutines:
           - { decision: retry_notification_response_n2_parameter_field_present, branch: No }
 
   - name: Complete_Retry_Notification
+    label: Complete Retry Notification
     decisions:
       - id: complete_retry_notification_n2_parameter_field_present
         question: "N2 Parameter Field Present?"

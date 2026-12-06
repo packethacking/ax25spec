@@ -9,6 +9,7 @@ source:
 subroutines:
 
   - name: Initiate_Window_Notification
+    label: Initiate Window Notification
     decisions:
       - id: initiate_window_notification_k_notification_requested
         question: "k Notification Requested?"
@@ -23,6 +24,7 @@ subroutines:
           - { decision: initiate_window_notification_k_notification_requested, branch: No }
 
   - name: Window_Notification_Response
+    label: Window Notification Response
     decisions:
       - id: window_notification_response_k_parameter_field_present
         question: "k Parameter Field Present?"
@@ -48,6 +50,7 @@ subroutines:
           - { decision: window_notification_response_k_parameter_field_present, branch: No }
 
   - name: Complete_Window_Notification
+    label: Complete Window Notification
     decisions:
       - id: complete_window_notification_k_parameter_field_present
         question: "k Parameter Field Present?"

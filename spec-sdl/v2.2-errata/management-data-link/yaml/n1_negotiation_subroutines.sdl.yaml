@@ -9,6 +9,7 @@ source:
 subroutines:
 
   - name: Initiate_N1_Notification
+    label: Initiate N1 Notification
     decisions:
       - id: initiate_n1_notification_n1_notification_requested
         question: "N1 Notification Requested?"
@@ -23,6 +24,7 @@ subroutines:
           - { decision: initiate_n1_notification_n1_notification_requested, branch: No }
 
   - name: N1_Notification_Response
+    label: N1 Notification Response
     decisions:
       - id: n1_notification_response_n1_parameter_field_present
         question: "N1 Parameter Field Present?"
@@ -48,6 +50,7 @@ subroutines:
           - { decision: n1_notification_response_n1_parameter_field_present, branch: No }
 
   - name: Complete_N1_Notification
+    label: Complete N1 Notification
     decisions:
       - id: complete_n1_notification_n1_parameter_field_present
         question: "N1 Parameter Field Present?"

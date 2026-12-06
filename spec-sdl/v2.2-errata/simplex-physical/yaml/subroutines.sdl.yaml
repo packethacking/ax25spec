@@ -9,6 +9,7 @@ source:
 subroutines:
 
   - name: Start_Transmitter
+    label: Start Transmitter
     paths:
       - id: t01_start_transmitter
         path:
@@ -19,6 +20,7 @@ subroutines:
           - { action: HW-TON Request, kind: signal_lower }
 
   - name: Acquisition
+    label: Acquisition
     paths:
       - id: t01_acquisition
         path:

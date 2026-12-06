@@ -3,6 +3,7 @@
 
 machine: segmenter
 state: Ready
+state_label: 0 Ready
 source:
   spec: ax.25.2.2.4_Oct_25
   figure: figc6.1
@@ -32,15 +33,18 @@ transitions:
   - id: t01_dl_data_request_yes_yes
     on: DL_DATA_request
     on_label: DL-DATA Request
+    on_kind: signal_upper
     path:
       - { decision: dl_data_longer_than_n1_octets, branch: Yes }
       - { decision: dl_data_longer_than_n1_128, branch: Yes }
       - { action: DL-ERROR Indication (Y), kind: signal_upper }
     next: Ready
+    next_label: 0 Ready
 
   - id: t01_dl_data_request_yes_no
     on: DL_DATA_request
     on_label: DL-DATA Request
+    on_kind: signal_upper
     path:
       - { decision: dl_data_longer_than_n1_octets, branch: Yes }
       - { decision: dl_data_longer_than_n1_128, branch: No }
@@ -52,27 +56,33 @@ transitions:
         body:
           - { action: DL-DATA Request, kind: signal_lower }
     next: ReassemblingData
+    next_label: 1 Reassembling Data
 
   - id: t01_dl_data_request_no
     on: DL_DATA_request
     on_label: DL-DATA Request
+    on_kind: signal_upper
     path:
       - { decision: dl_data_longer_than_n1_octets, branch: No }
       - { action: DL-DATA Request, kind: signal_lower }
     next: Ready
+    next_label: 0 Ready
 
   - id: t02_dl_unit_data_request_yes_yes
     on: DL_UNIT_DATA_request
     on_label: DL-UNIT-DATA Request
+    on_kind: signal_upper
     path:
       - { decision: dl_unit_data_longer_than_n1_octets, branch: Yes }
       - { decision: dl_unit_data_longer_than_n1_128, branch: Yes }
       - { action: DL-ERROR Indication (Y), kind: signal_upper }
     next: Ready
+    next_label: 0 Ready
 
   - id: t02_dl_unit_data_request_yes_no
     on: DL_UNIT_DATA_request
     on_label: DL-UNIT-DATA Request
+    on_kind: signal_upper
     path:
       - { decision: dl_unit_data_longer_than_n1_octets, branch: Yes }
       - { decision: dl_unit_data_longer_than_n1_128, branch: No }
@@ -84,18 +94,23 @@ transitions:
         body:
           - { action: DL-UNIT-DATA Request, kind: signal_lower }
     next: ReassemblingUnitData
+    next_label: 1 Reassembling Unit Data
 
   - id: t02_dl_unit_data_request_no
     on: DL_UNIT_DATA_request
     on_label: DL-UNIT-DATA Request
+    on_kind: signal_upper
     path:
       - { decision: dl_unit_data_longer_than_n1_octets, branch: No }
       - { action: DL-UNIT-DATA Request, kind: signal_lower }
     next: Ready
+    next_label: 0 Ready
 
   - id: t03_all_other_dl_primitives__from_upper_layer
     on: all_other_dl_primitives__from_upper_layer
     on_label: All Other DL Primitives
+    on_kind: signal_upper
     path:
       - { action: Send Unmodified Primitive, kind: signal_lower }
     next: Ready
+    next_label: 0 Ready

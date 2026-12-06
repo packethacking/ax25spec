@@ -3,12 +3,16 @@
 
 machine: data_link
 state: AwaitingV22Connection
+state_label: 5 Awaiting V2.2 Connection
 source:
   spec: ax.25.2.2.4_Oct_25
   figure: figc4.6
 
 save:
   - DL_DISCONNECT_request
+
+save_columns:
+  - { column: 1, on: DL_DISCONNECT_request, on_label: DL-DISCONNECT Request, on_kind: signal_upper }
 
 decisions:
   - id: dl_data_layer_3_initiated
@@ -41,112 +45,141 @@ transitions:
   - id: t02_dl_connect_request
     on: DL_CONNECT_request
     on_label: DL-CONNECT Request
+    on_kind: signal_upper
     path:
       - { action: Discard Queue, kind: processing }
       - { action: Set Layer 3 Initiated, kind: processing }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t03_dl_unit_data_request
     on: DL_UNIT_DATA_request
     on_label: DL-UNIT-DATA Request
+    on_kind: signal_upper
     path:
       - { action: UI Command, kind: signal_lower }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t04_dl_data_request_yes
     on: DL_DATA_request
     on_label: DL-DATA Request
+    on_kind: signal_upper
     path:
       - { decision: dl_data_layer_3_initiated, branch: Yes }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t04_dl_data_request_no
     on: DL_DATA_request
     on_label: DL-DATA Request
+    on_kind: signal_upper
     path:
       - { decision: dl_data_layer_3_initiated, branch: No }
       - { action: Push Frame Onto Queue, kind: internal_out }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t05_i_frame_pops_off_queue_yes
     on: I_frame_pops_off_queue
     on_label: I Frame Pops Off I Frame Queue
+    on_kind: internal_in
     path:
       - { decision: i_frame_pops_off_queue_layer_3_initiated, branch: Yes }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t05_i_frame_pops_off_queue_no
     on: I_frame_pops_off_queue
     on_label: I Frame Pops Off I Frame Queue
+    on_kind: internal_in
     path:
       - { decision: i_frame_pops_off_queue_layer_3_initiated, branch: No }
       - { action: Push Frame Onto Queue, kind: internal_out }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t06_all_other_primitives__from_upper_layer
     on: all_other_primitives__from_upper_layer
     on_label: All Other Primitives
+    on_kind: signal_upper
     path: []
     next: AwaitingV22Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t07_control_field_error
     on: control_field_error
     on_label: Control Field Error
+    on_kind: signal_lower
     path:
       - { action: DL-ERROR Indication (L), kind: signal_upper }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t08_info_not_permitted_in_frame
     on: info_not_permitted_in_frame
     on_label: Info Not Permitted In Frame
+    on_kind: signal_lower
     path:
       - { action: DL-ERROR Indication (M), kind: signal_upper }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t09_u_or_s_frame_length_error
     on: u_or_s_frame_length_error
     on_label: U or S Frame Length Error
+    on_kind: signal_lower
     path:
       - { action: DL-ERROR Indication (N), kind: signal_upper }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t10_ui_received_yes
     on: UI_received
     on_label: UI
+    on_kind: signal_lower
     path:
       - { action: UI Check, kind: subroutine }
       - { decision: ui_p_eq_1, branch: Yes }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t10_ui_received_no
     on: UI_received
     on_label: UI
+    on_kind: signal_lower
     path:
       - { action: UI Check, kind: subroutine }
       - { decision: ui_p_eq_1, branch: No }
       - { action: DM (F = 1), kind: signal_lower }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t11_dm_received_yes
     on: DM_received
     on_label: DM
+    on_kind: signal_lower
     path:
       - { decision: dm_f_eq_1, branch: Yes }
       - { action: Discard I Frame Queue, kind: processing }
       - { action: DL-DISCONNECT Indication, kind: signal_upper }
       - { action: Stop T1, kind: processing }
     next: Disconnected
+    next_label: 0 Disconnected
 
   - id: t11_dm_received_no
     on: DM_received
     on_label: DM
+    on_kind: signal_lower
     path:
       - { decision: dm_f_eq_1, branch: No }
     next: AwaitingConnection
+    next_label: 1 Awaiting Connection
 
   - id: t12_ua_received_yes_yes
     on: UA_received
     on_label: UA
+    on_kind: signal_lower
     path:
       - { decision: ua_f_eq_1, branch: Yes }
       - { decision: ua_layer_3_initiated, branch: Yes }
@@ -159,10 +192,12 @@ transitions:
       - { action: Select T1 Value, kind: subroutine }
       - { action: MDL-NEGOTIATE Request, kind: internal_out }
     next: Connected
+    next_label: 3 Connected
 
   - id: t12_ua_received_yes_no_yes
     on: UA_received
     on_label: UA
+    on_kind: signal_lower
     path:
       - { decision: ua_f_eq_1, branch: Yes }
       - { decision: ua_layer_3_initiated, branch: No }
@@ -175,10 +210,12 @@ transitions:
       - { action: Select T1 Value, kind: subroutine }
       - { action: MDL-NEGOTIATE Request, kind: internal_out }
     next: Connected
+    next_label: 3 Connected
 
   - id: t12_ua_received_yes_no_no
     on: UA_received
     on_label: UA
+    on_kind: signal_lower
     path:
       - { decision: ua_f_eq_1, branch: Yes }
       - { decision: ua_layer_3_initiated, branch: No }
@@ -195,28 +232,34 @@ transitions:
       - { action: Select T1 Value, kind: subroutine }
       - { action: MDL-NEGOTIATE Request, kind: internal_out }
     next: Connected
+    next_label: 3 Connected
 
   - id: t12_ua_received_no
     on: UA_received
     on_label: UA
+    on_kind: signal_lower
     path:
       - { decision: ua_f_eq_1, branch: No }
       - { action: DL-ERROR Indication (D), kind: signal_upper }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t13_t1_expiry_yes
     on: T1_expiry
     on_label: Timer T1 Expiry
+    on_kind: signal_lower
     path:
       - { decision: t1_expiry_rc_eq_n2, branch: Yes }
       - { action: Discard Frame Queue, kind: processing }
       - { action: DL-ERROR Indication (G), kind: signal_upper }
       - { action: DL-DISCONNECT Indication, kind: signal_upper }
     next: Disconnected
+    next_label: 0 Disconnected
 
   - id: t13_t1_expiry_no
     on: T1_expiry
     on_label: Timer T1 Expiry
+    on_kind: signal_lower
     path:
       - { decision: t1_expiry_rc_eq_n2, branch: No }
       - { action: "RC := RC + 1", kind: processing }
@@ -224,10 +267,12 @@ transitions:
       - { action: Select T1 Value, kind: subroutine }
       - { action: Start T1, kind: processing }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t14_frmr_received
     on: FRMR_received
     on_label: FRMR
+    on_kind: signal_lower
     path:
       - { action: "SRT := Initial Default", kind: processing }
       - { action: "T1V := 2 * SRT", kind: processing }
@@ -235,34 +280,43 @@ transitions:
       - { action: Set Layer 3 Initiated, kind: processing }
       - { action: Set Version 2.0, kind: processing }
     next: AwaitingConnection
+    next_label: 1 Awaiting Connection
 
   - id: t15_sabme_received
     on: SABME_received
     on_label: SABME
+    on_kind: signal_lower
     path:
       - { action: "F := P", kind: processing }
       - { action: UA, kind: signal_lower }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t16_sabm_received
     on: SABM_received
     on_label: SABM
+    on_kind: signal_lower
     path:
       - { action: "F := P", kind: processing }
       - { action: UA, kind: signal_lower }
       - { action: Set Version 2.0, kind: processing }
     next: AwaitingConnection
+    next_label: 1 Awaiting Connection
 
   - id: t17_disc_received
     on: DISC_received
     on_label: DISC
+    on_kind: signal_lower
     path:
       - { action: "F := P", kind: processing }
       - { action: DM, kind: signal_lower }
     next: AwaitingV22Connection
+    next_label: 5 Awaiting V2.2 Connection
 
   - id: t18_all_other_primitives__from_lower_layer
     on: all_other_primitives__from_lower_layer
     on_label: All Other Primitives
+    on_kind: signal_lower
     path: []
     next: AwaitingV22Connection
+    next_label: 5 Awaiting V2.2 Connection

@@ -62,7 +62,7 @@
 <path d="M 443 191.22 L 443 221.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <path d="M 443 307.13 L 443 337.13" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <text x="448" y="320.13" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
-<path d="M 604 507.13 L 604 537.13" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 604 512.34 L 604 542.34" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <path d="M 443 421.13 L 443 451.13" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <text x="448" y="434.13" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
 <path d="M 513 379.13 L 604 379.13 L 604 451.13" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
@@ -84,9 +84,9 @@
     <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 7.9372074,2.5373039 V 22.575502" />
   </g>
 </g>
-<text x="445" y="147.6" font-size="12" text-anchor="middle">I Frame Pops</text>
-<text x="445" y="162.67" font-size="12" text-anchor="middle">Off I Frame</text>
-<text x="445" y="177.74" font-size="12" text-anchor="middle">Queue</text>
+<text x="445" y="147.6" font-size="12" text-anchor="middle">I Frame</text>
+<text x="445" y="162.67" font-size="12" text-anchor="middle">Pops Off I</text>
+<text x="445" y="177.74" font-size="12" text-anchor="middle">Frame Queue</text>
 <g transform="translate(373 221.22) scale(1.17 1.43) translate(0 0)" style="stroke-width:0.7"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
   </g>
@@ -94,21 +94,22 @@
 <text x="445" y="251.16" font-size="12" text-anchor="middle">Peer</text>
 <text x="445" y="266.24" font-size="12" text-anchor="middle">Receiver</text>
 <text x="445" y="281.31" font-size="12" text-anchor="middle">Busy?</text>
-<g transform="translate(539 451.13) scale(3.59 2.78) translate(-29.09 -2.47)" style="stroke-width:0.28"><g>
+<g transform="translate(539 451.13) scale(3.59 3.04) translate(-29.09 -2.47)" style="stroke-width:0.28"><g>
     <g transform="matrix(-1,0,0,1,73.847429,-6.7661445)">
       <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l 2.992717,10.2142755 -3.122834,9.954039 H 8.5877986 Z" />
     </g>
     <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 60.640436,2.5373039 V 22.575502" />
   </g>
 </g>
-<text x="606" y="473.65" font-size="12" text-anchor="middle">Push I Frame</text>
-<text x="606" y="488.73" font-size="12" text-anchor="middle">on I Queue</text>
-<g transform="translate(548 537.13) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="606" y="468.73" font-size="12" text-anchor="middle">Push I</text>
+<text x="606" y="483.8" font-size="12" text-anchor="middle">Frame on I</text>
+<text x="606" y="498.87" font-size="12" text-anchor="middle">Queue</text>
+<g transform="translate(548 542.34) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="606" y="555.65" font-size="12" text-anchor="middle">4 Timer</text>
-<text x="606" y="570.73" font-size="12" text-anchor="middle">Recovery</text>
+<text x="606" y="560.87" font-size="12" text-anchor="middle">4 Timer</text>
+<text x="606" y="575.94" font-size="12" text-anchor="middle">Recovery</text>
 <g transform="translate(373 337.13) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
   </g>

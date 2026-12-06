@@ -66,13 +66,13 @@
   </g>
 </g>
 <text x="85" y="632.06" font-size="12" text-anchor="middle">Version 2.2?</text>
-<g transform="translate(188 702) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(188 702) scale(0.95 1.06) translate(-1 -1)" style="stroke-width:0.95"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="246" y="712.99" font-size="12" text-anchor="middle">5 Awaiting</text>
-<text x="246" y="728.06" font-size="12" text-anchor="middle">V2.2</text>
-<text x="246" y="743.14" font-size="12" text-anchor="middle">Connection</text>
+<text x="246" y="719.6" font-size="12" text-anchor="middle">5 Awaiting</text>
+<text x="246" y="734.67" font-size="12" text-anchor="middle">V2.2</text>
+<text x="246" y="749.74" font-size="12" text-anchor="middle">Connection</text>
 <g transform="translate(27 702) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
@@ -212,8 +212,8 @@
   </g>
 </g>
 <text x="777" y="891.6" font-size="12" text-anchor="middle">Push Old I</text>
-<text x="777" y="906.67" font-size="12" text-anchor="middle">Frame N(r) on</text>
-<text x="777" y="921.74" font-size="12" text-anchor="middle">Queue</text>
+<text x="777" y="906.67" font-size="12" text-anchor="middle">Frame N(r)</text>
+<text x="777" y="921.74" font-size="12" text-anchor="middle">on Queue</text>
 <g transform="translate(710 965.22) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
   </g>
@@ -246,13 +246,13 @@
   </g>
 </g>
 <text x="943" y="632.06" font-size="12" text-anchor="middle">Version 2.2?</text>
-<g transform="translate(1037 702) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1037 702) scale(0.95 1.06) translate(-1 -1)" style="stroke-width:0.95"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="1095" y="712.99" font-size="12" text-anchor="middle">5 Awaiting</text>
-<text x="1095" y="728.06" font-size="12" text-anchor="middle">V2.2</text>
-<text x="1095" y="743.14" font-size="12" text-anchor="middle">Connection</text>
+<text x="1095" y="719.6" font-size="12" text-anchor="middle">5 Awaiting</text>
+<text x="1095" y="734.67" font-size="12" text-anchor="middle">V2.2</text>
+<text x="1095" y="749.74" font-size="12" text-anchor="middle">Connection</text>
 <g transform="translate(885 702) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
@@ -341,13 +341,13 @@
   </g>
 </g>
 <text x="1271" y="632.06" font-size="12" text-anchor="middle">Version 2.2?</text>
-<g transform="translate(1365 702) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(1365 702) scale(0.95 1.06) translate(-1 -1)" style="stroke-width:0.95"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="1423" y="712.99" font-size="12" text-anchor="middle">5 Awaiting</text>
-<text x="1423" y="728.06" font-size="12" text-anchor="middle">V2.2</text>
-<text x="1423" y="743.14" font-size="12" text-anchor="middle">Connection</text>
+<text x="1423" y="719.6" font-size="12" text-anchor="middle">5 Awaiting</text>
+<text x="1423" y="734.67" font-size="12" text-anchor="middle">V2.2</text>
+<text x="1423" y="749.74" font-size="12" text-anchor="middle">Connection</text>
 <g transform="translate(1213 702) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>

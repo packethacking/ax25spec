@@ -3,6 +3,7 @@
 
 machine: duplex_phy
 state: TransmitterStart
+state_label: 1 Transmitter Start
 source:
   spec: ax.25.2.2.4_Oct_25
   figure: figc2b.4
@@ -17,21 +18,27 @@ transitions:
   - id: t01_t105_expiry_yes
     on: T105_expiry
     on_label: T105 Expiry
+    on_kind: internal_in
     path:
       - { decision: t105_expiry_interrupted, branch: Yes }
     next: Transmitting
+    next_label: 2 Transmitting
 
   - id: t01_t105_expiry_no
     on: T105_expiry
     on_label: T105 Expiry
+    on_kind: internal_in
     path:
       - { decision: t105_expiry_interrupted, branch: No }
       - { action: PH-SIEZE Confirm, kind: signal_upper }
     next: Transmitting
+    next_label: 2 Transmitting
 
   - id: t02_all_other_primitives__from_upper_layer
     on: all_other_primitives__from_upper_layer
     on_label: All Other Primitives
+    on_kind: signal_upper
     path:
       - { action: Add to Normal Queue, kind: internal_out }
     next: TransmitterStart
+    next_label: 1 Transmitter Start
