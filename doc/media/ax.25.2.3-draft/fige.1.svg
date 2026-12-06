@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="835" viewBox="0 0 719.7 835.0" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<!-- Generated from doc/figure-src/fige.1.seq by tools/render/render_sequence.py; edit the source, not this file. -->
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/></marker></defs>
+<rect x="0" y="0" width="719.7" height="835.0" fill="#FFFFFF"/>
+<text x="46.4" y="33.0" text-anchor="middle" font-weight="bold">Layer 3</text>
+<text x="232.7" y="33.0" text-anchor="middle" font-weight="bold">M0LTE</text>
+<text x="464.3" y="33.0" text-anchor="middle" font-weight="bold">M0PYL</text>
+<text x="673.3" y="33.0" text-anchor="middle" font-weight="bold">Layer 3</text>
+<line x1="46.4" y1="44.0" x2="46.4" y2="815.0" stroke="#000000" stroke-width="1"/>
+<line x1="232.7" y1="44.0" x2="232.7" y2="815.0" stroke="#000000" stroke-width="1"/>
+<line x1="464.3" y1="44.0" x2="464.3" y2="815.0" stroke="#000000" stroke-width="1"/>
+<line x1="673.3" y1="44.0" x2="673.3" y2="815.0" stroke="#000000" stroke-width="1"/>
+<text x="348.5" y="63.0" text-anchor="middle">SABM P=1</text>
+<path d="M 232.7 71.0 L 462.3 71.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="60.4" y="63.0">DL-CONNECT.Request</text>
+<text x="60.4" y="80.0">1 Awaiting Connection</text>
+<text x="348.5" y="109.0" text-anchor="middle">UA F=1</text>
+<path d="M 464.3 117.0 L 234.7 117.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="478.3" y="109.0">DL-CONNECT.Indication</text>
+<text x="478.3" y="126.0">3 Connected</text>
+<text x="60.4" y="155.0">DL-CONNECT.Confirm</text>
+<text x="60.4" y="172.0">3 Connected</text>
+<text x="348.5" y="201.0" text-anchor="middle">I N(S)=0 N(R)=0 P=0</text>
+<path d="M 232.7 209.0 L 462.3 209.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="60.4" y="201.0">DL-DATA.Request</text>
+<text x="478.3" y="201.0">DL-DATA.Indication</text>
+<text x="348.5" y="247.0" text-anchor="middle">I N(S)=1 N(R)=0 P=0</text>
+<path d="M 232.7 255.0 L 462.3 255.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="60.4" y="247.0">DL-DATA.Request</text>
+<text x="478.3" y="247.0">DL-DATA.Indication</text>
+<text x="348.5" y="293.0" text-anchor="middle">I N(S)=2 N(R)=0 P=0 (lost)</text>
+<path d="M 232.7 301.0 L 462.3 301.0" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="2 4" marker-end="url(#arrow)"/>
+<text x="60.4" y="293.0">DL-DATA.Request</text>
+<text x="348.5" y="339.0" text-anchor="middle">RR response N(R)=2 F=0</text>
+<path d="M 464.3 347.0 L 234.7 347.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="348.5" y="385.0" text-anchor="middle">RR command N(R)=0 P=1</text>
+<path d="M 232.7 393.0 L 462.3 393.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="60.4" y="385.0">T1 expires</text>
+<text x="60.4" y="402.0">4 Timer Recovery</text>
+<text x="348.5" y="431.0" text-anchor="middle">RR response N(R)=2 F=1</text>
+<path d="M 464.3 439.0 L 234.7 439.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="348.5" y="477.0" text-anchor="middle">I N(S)=2 N(R)=0 P=0 (again)</text>
+<path d="M 232.7 485.0 L 462.3 485.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="478.3" y="477.0">DL-DATA.Indication</text>
+<text x="348.5" y="523.0" text-anchor="middle">RR response N(R)=3 F=0</text>
+<path d="M 464.3 531.0 L 234.7 531.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="348.5" y="569.0" text-anchor="middle">RR command N(R)=0 P=1</text>
+<path d="M 232.7 577.0 L 462.3 577.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="60.4" y="569.0">T1 expires</text>
+<text x="348.5" y="615.0" text-anchor="middle">RR response N(R)=3 F=1</text>
+<path d="M 464.3 623.0 L 234.7 623.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="60.4" y="661.0">3 Connected</text>
+<text x="348.5" y="690.0" text-anchor="middle">DISC P=1</text>
+<path d="M 232.7 698.0 L 462.3 698.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="60.4" y="690.0">DL-DISCONNECT.Request</text>
+<text x="60.4" y="707.0">2 Awaiting Release</text>
+<text x="348.5" y="736.0" text-anchor="middle">UA F=1</text>
+<path d="M 464.3 744.0 L 234.7 744.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="478.3" y="736.0">DL-DISCONNECT.Indication</text>
+<text x="478.3" y="753.0">0 Disconnected</text>
+<text x="60.4" y="782.0">DL-DISCONNECT.Confirm</text>
+<text x="60.4" y="799.0">0 Disconnected</text>
+</svg>
