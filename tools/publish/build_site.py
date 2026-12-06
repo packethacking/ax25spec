@@ -32,47 +32,69 @@ PDF_NAME = "ax.25.2.3-draft.pdf"
 BLOB = "https://github.com/packethacking/ax25spec/blob/main/doc/"
 
 CSS = """
-:root { --fg: #1a1c1e; --muted: #5c636b; --line: #d6dadf; --accent: #2f5d8a; --bg: #ffffff; --head: #f4f6f8; }
+/* Tokens: light, then dark (prefers-color-scheme). Figures stay on white. */
+:root { --fg: #1b2129; --muted: #5a6573; --line: #dfe3e8; --rule: #c9d0d8; --accent: #1c5d99;
+  --bg: #fcfcfd; --head: #f2f4f7; --code: #f4f6f9; --paper: #ffffff;
+  --sans: "IBM Plex Sans", "Liberation Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", "Liberation Mono", Menlo, Consolas, monospace; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #dde3ea; --muted: #97a2b0; --line: #2a323c; --rule: #3a4450; --accent: #7fb3e6;
+    --bg: #11161c; --head: #171d24; --code: #1a2129; color-scheme: dark; }
+}
 * { box-sizing: border-box; }
 html { background: var(--bg); color: var(--fg); }
-body { margin: 0; font: 16px/1.55 "Liberation Serif", "Times New Roman", Georgia, serif; }
-h1, h2, h3, h4, .bar { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; line-height: 1.25; }
-.bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline;
-  padding: 10px max(16px, env(safe-area-inset-left)); background: var(--head); border-bottom: 1px solid var(--line); font-size: 14px; }
-.bar strong { font-size: 15px; }
+body { margin: 0; font: 400 16.5px/1.62 var(--sans); font-feature-settings: "kern", "liga"; -webkit-text-size-adjust: 100%; }
+h1, h2, h3, h4 { font-weight: 600; line-height: 1.22; letter-spacing: -0.012em; text-wrap: balance; }
+main h1 { font-size: 1.85rem; margin: 3.2rem 0 1rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+main h1:first-of-type { border-top: 0; padding-top: 0; margin-top: 1.5rem; font-size: 2.2rem; }
+main h2 { font-size: 1.32rem; margin: 2.4rem 0 0.7rem; }
+main h3 { font-size: 1.08rem; margin: 1.8rem 0 0.5rem; }
+main h4 { font-size: 1rem; margin: 1.4rem 0 0.4rem; color: var(--muted); }
+p, li { max-width: 68ch; }
+li + li { margin-top: 0.2em; }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline;
+  padding: 10px max(16px, env(safe-area-inset-left)); background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(8px); -webkit-backdrop-filter: saturate(1.4) blur(8px);
+  border-bottom: 1px solid var(--line); font: 500 14px/1.4 var(--sans); }
+.bar strong { font-weight: 600; font-size: 14.5px; margin-right: auto; }
 .bar a { color: var(--accent); text-decoration: none; }
-.bar .draft { color: var(--muted); }
-main { max-width: 52rem; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-left)) 64px; }
+.bar a:hover { text-decoration: underline; }
+.bar .draft { color: var(--muted); font-weight: 400; }
+main { max-width: 50rem; margin: 0 auto; padding: 28px max(18px, env(safe-area-inset-left)) 80px; }
 main img { max-width: 100%; height: auto; }
-a { color: var(--accent); }
-table { border-collapse: collapse; font-size: 14px; margin: 1em 0; }
-th, td { border: 1px solid var(--line); padding: 4px 8px; vertical-align: top; text-align: left; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+table { border-collapse: collapse; font-size: 14px; line-height: 1.45; margin: 1.2em 0; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid var(--line); padding: 7px 12px 7px 0; vertical-align: top; text-align: left; }
+th { font-weight: 600; border-bottom: 1.5px solid var(--rule); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
 .scroll { overflow-x: auto; }
-code { font-size: 0.9em; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--code); padding: 0.08em 0.3em; border-radius: 3px; }
 /* Text-drawn figures scroll inside their own box rather than widening the page. */
-main pre { overflow-x: auto; max-width: 100%; padding: 8px; background: var(--head); border: 1px solid var(--line); }
+main pre { overflow-x: auto; max-width: 100%; padding: 12px 14px; background: var(--code); border: 1px solid var(--line);
+  border-radius: 4px; font: 13px/1.35 var(--mono); }
+main pre code { background: none; padding: 0; font-size: inherit; }
 figure.sdl { margin: 1.5em 0; width: min(96vw, 1400px); position: relative; left: 50%; transform: translateX(-50%); }
-figure.sdl img { display: block; width: 100%; background: #fff; border: 1px solid var(--line); }
-figure.sdl figcaption, figure.plain figcaption { font-family: "Liberation Sans", Helvetica, Arial, sans-serif;
-  font-weight: bold; font-size: 14px; margin-top: 6px; }
+figure.sdl img { display: block; width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; }
+figure.plain img { background: var(--paper); border-radius: 4px; }
+figure.sdl figcaption, figure.plain figcaption { font: 600 13.5px/1.4 var(--sans); color: var(--muted); margin-top: 8px; }
 figure.plain { margin: 1.5em 0; }
 
 section.sdl-set { margin: 1.5em 0; width: min(96vw, 1400px); position: relative; left: 50%; transform: translateX(-50%); }
 section.sdl-set figure.sdl { width: 100%; left: auto; transform: none; }
-.sdl-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-bottom: 6px;
-  font: 13px "Liberation Sans", Helvetica, Arial, sans-serif; }
-.sdl-bar button, .sdl-bar select { font: inherit; padding: 3px 9px; border: 1px solid var(--line); background: #fff;
-  color: var(--fg); border-radius: 3px; cursor: pointer; }
+.sdl-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-bottom: 8px; font: 500 13px var(--sans); }
+.sdl-bar button, .sdl-bar select { font: inherit; padding: 4px 10px; border: 1px solid var(--rule); background: var(--bg);
+  color: var(--fg); border-radius: 4px; cursor: pointer; }
+.sdl-bar button:hover, .sdl-bar select:hover { border-color: var(--accent); }
 .sdl-bar button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .sdl-mode, .sdl-zoom { display: inline-flex; gap: 4px; }
 .sdl-hint { color: var(--muted); }
-.sdl-whole { height: min(72vh, 820px); min-height: 320px; border: 1px solid var(--line); background: #fff;
+.sdl-whole { height: min(72vh, 820px); min-height: 320px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper);
   overflow: hidden; touch-action: none; cursor: grab; }
 .sdl-whole.dragging { cursor: grabbing; }
 .sdl-whole:focus-visible { outline: 2px solid var(--accent); }
 .sdl-whole svg { display: block; width: 100%; height: 100%; }
 .sdl-whole a:hover rect, .sdl-whole a:hover path, .sdl-whole a:hover polygon { stroke: var(--accent); }
-.sdl-cap { font: bold 14px "Liberation Sans", Helvetica, Arial, sans-serif; margin: 6px 0 0; }
+.sdl-cap { font: 600 13.5px/1.4 var(--sans); color: var(--muted); margin: 8px 0 0; }
 section.sdl-set[data-mode="whole"] .sdl-pages, section.sdl-set[data-mode="pages"] .sdl-whole,
 section.sdl-set[data-mode="pages"] .sdl-cap, section.sdl-set[data-mode="pages"] .sdl-zoom,
 section.sdl-set[data-mode="pages"] .sdl-hint { display: none; }
@@ -80,7 +102,10 @@ section.sdl-set[data-mode="pages"] .sdl-hint { display: none; }
 @page { size: A4 portrait; margin: 18mm 16mm; }
 @page landscape { size: A4 landscape; margin: 0; }
 @media print {
-  body { font-size: 10pt; }
+  :root { --fg: #111; --muted: #444; --line: #ccc; --rule: #999; --bg: #fff; --code: #fff; color-scheme: light; }
+  body { font-size: 9.5pt; line-height: 1.45; }
+  main h1 { border-top: 0; padding-top: 0; margin-top: 0; }
+  code { background: none; padding: 0; }
   .bar { display: none; }
   main { max-width: none; padding: 0; }
   h1 { break-before: page; font-size: 16pt; }
@@ -440,6 +465,9 @@ def page(body: str, title: str) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(title)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>{CSS}</style>
 </head>
 <body>
