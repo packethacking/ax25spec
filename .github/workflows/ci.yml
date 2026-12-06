@@ -153,15 +153,19 @@ jobs:
   #     'spec-sdl/**/svg/' pathspec matches nothing and the check would
   #     be vacuous.
   render-drift:
-    name: render drift — graphml → SVG
+    name: render drift - graphml and sequence sources to SVG
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - name: regenerate SVG renders
         run: python3 tools/render/render_all.py
+      - name: redraw the draft's sequence diagrams
+        # doc/figure-src/*.seq -> doc/media/ax.25.2.3-draft/*.svg
+        run: python3 tools/render/render_sequence.py
       - name: assert no diff
         run: |
-          if ! git diff --exit-code -- 'spec-sdl/**/svg/*'; then
+          if ! git diff --exit-code -- 'spec-sdl/**/svg/*' 'doc/media/ax.25.2.3-draft/fig[0-9d]*.svg' || \
+             [ -n "$(git status --porcelain -- doc/media/ax.25.2.3-draft)" ]; then
             echo "::error::Derived files are out of date. On a branch in this repo the regenerate job pushes the fix; otherwise run tools/regenerate.sh with a packet-net/ax25sdl checkout at the ref in .github/ax25sdl-tooling-ref, and commit the result."
             exit 1
           fi

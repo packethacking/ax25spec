@@ -67,6 +67,7 @@ table { border-collapse: collapse; font-size: 14px; line-height: 1.45; margin: 1
 th, td { border-bottom: 1px solid var(--line); padding: 7px 12px 7px 0; vertical-align: top; text-align: left; }
 th { font-weight: 600; border-bottom: 1.5px solid var(--rule); white-space: nowrap; }
 tr:last-child td { border-bottom: 0; }
+th[colspan], th[align="center"], td[align="center"] { text-align: center; padding-left: 6px; padding-right: 6px; }
 .scroll { overflow-x: auto; }
 code { font-family: var(--mono); font-size: 0.88em; background: var(--code); padding: 0.08em 0.3em; border-radius: 3px; }
 /* Text-drawn figures scroll inside their own box rather than widening the page. */
@@ -356,7 +357,7 @@ FIGURE = re.compile(
 
 
 def figure_id(caption: str) -> str:
-    m = re.match(r"Figure ([A-Z]?\d[\w.]*)", caption)
+    m = re.match(r"Figure ([A-Z]?\.?\d[\w.]*)", caption)
     return "figure-" + re.sub(r"[^0-9a-z]+", "-", m.group(1).lower()).strip("-") if m else ""
 
 

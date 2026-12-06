@@ -31,6 +31,7 @@ Copyright (c) 1997 by Tucson Amateur Packet Radio Corporation. Portions Copyrigh
 | §4.4.2, §6.4.4.1, §6.4.4.2, Figures C4.4 and C4.5 | Out-of-window duplicate-discard guard added to the I-frame receive path. Figures C4.4 (Connected) and C4.5 (Timer Recovery) gain a "V(r) < N(s) < V(r) + k?" decision on the out-of-sequence arm: an N(S) outside the receive window is a duplicate of an already-acknowledged I frame and is discarded without raising a REJ/SREJ exception, with a response (RR F=1) only to a poll — the bound is the window size k granted by the receiver, never a constant. §4.4.2 now states this disposal explicitly and §6.4.4.1/§6.4.4.2 carry the matching window qualifier (previously §6.4.4.2 read literally ordered an SREJ for *any* N(S) ≠ V(R), letting a stale duplicate raise an unsatisfiable SREJ exception that §4.4.4 then re-sends on every poll — observed on air, 2026-09-09). Matches X.25 §2.4.6.4(a). | Tom Fanning, M0LTE | 9 September 2026 | issue [#40](https://github.com/packethacking/ax25spec/issues/40) |
 | Appendix C1.2, all SDL figures (C1.1, C2a, C2b, C3, C4, C5, C6) | Every SDL figure (Appendices C2a to C6) is redrawn from the machine-readable transcription of each state that the working group's code generators use, with automatic layout, so the printed figures and the reference implementations follow one model. Each state is paginated afresh on A4 at the v2.2 figures' text size, so some figures run to more pages than in v2.2 and long sequences continue through connectors, now defined in Appendix C1.2. Primitives in the figures use SDL dot notation, as in the text. Figure C1.1 is redrawn by the same tool, so its symbols match the figures exactly; it adds timer expiry and the two connectors, and corrects its examples for signal generation to the upper and lower layers, which were swapped. The redrawn figures carry two label corrections made in the figure sources: figures C3.2 and C3.3 now read "2 Seized" where the 2017 redraw had "1 Sieze Pending", "1 Siezed" and "2 Sized" (July 1998 draws "2 seized"), and figures C4.2, C4.4 and C4.5 read "5 Awaiting V2.2 Connection" throughout. | Tom Fanning, M0LTE | 6 December 2026 | spec-sdl/v2.2-errata/*/yaml; packet-net/ax25sdl PR [#142](https://github.com/packet-net/ax25sdl/pull/142); issues [#121](https://github.com/packethacking/ax25spec/issues/121), [#191](https://github.com/packethacking/ax25spec/issues/191) |
 | Title page | Tom Fanning added to the v2.3 editors, and a Contributors line added crediting John Langner, WB2OSZ (raised the T2 timer gap) and Thomas Habets (the SREJ wording fix in PR #153, and reports against the text and figures). | Tom Fanning, M0LTE | 6 December 2026 | issue [#23](https://github.com/packethacking/ax25spec/issues/23); PR [#153](https://github.com/packethacking/ax25spec/pull/153) |
+| Figures 2.2, 2.3, 2.4, 3.3, 4.1a to 4.4, D.1, D.3 | The figures drawn as ASCII art are now tables (3.3, 4.1a to 4.4) and drawings (2.2, 2.3, 2.4, D.1, D.3), so they keep their alignment in every font, fit narrow screens and can be read by screen readers. Their content is unchanged. The captions of D.1 and D.3 move below their figures, as elsewhere. | Tom Fanning, M0LTE | 6 December 2026 | issue [#190](https://github.com/packethacking/ax25spec/issues/190); PR [#201](https://github.com/packethacking/ax25spec/pull/201) |
 
 Original: 1993 Version 1
 
@@ -299,57 +300,13 @@ ISO has developed a reference model for Open Systems Interconnection (OSI) to be
 
 The two lower layers, data link and physical, can be further subdivided into several distinct finite state machines as shown in Figure 2.2. This example shows a single link to the radio port.
 
-```
-                          ┌─────────────────────────────────────────────┐
-                          │              (Data Link SAP)                │
-              ┌───────────┼─────────────────────────────────────────────┤
-              │           │  ┌─────────────────┐  ┌───────────────────┐ │
-              │           │  │   Segmenter/    │  │                   │ │
-              │           │  │   Reassembler   │  │    Management     │ │
- Data Link    │           │  └─────────────────┘  │    Data Link      │ │
-    (2)       │           │  ┌─────────────────┐  │                   │ │
-              │           │  │    Data Link    │  │                   │ │
-              │           │  └─────────────────┘  └───────────────────┘ │
-              │           ├─────────────────────────────────────────────┤
-              │           │            Link Multiplexer                 │
-              └───────────┼─────────────────────────────────────────────┤
-                          │              (Physical SAP)                 │
-              ┌───────────┼─────────────────────────────────────────────┤
-              │           │                Physical                     │
- Physical (1) │           ├─────────────────────────────────────────────┤
-              │           │             Silicon/Radio                   │
-              └───────────┼─────────────────────────────────────────────┤
-                          │               (Radio SAP)                   │
-                          └─────────────────────────────────────────────┘
-```
+![Figure 2.2 AX.25 Finite State Machine Model (Single Link)](media/ax.25.2.3-draft/fig2.2.svg)
 
 **Figure 2.2 AX.25 Finite State Machine Model (Single Link).**
 
 Figure 2.3 shows an example of multiple links to the radio port. The link multiplexer described in this standard multiplexes multiple data-link connections into one physical connection. A separate data-link machine must be provided for each connection allowed by the implementation.
 
-```
-                 ┌──────────────────────────────────────────────────────────────────────────┐
-                 │          (Data Link SAP)             │          (Data Link SAP)          │
-     ┌───────────┼──────────────────────────────────────────────────────────────────────────┤
-     │           │  ┌────────────┐  ┌────────────────┐  │  ┌────────────┐  ┌─────────────┐  │
-     │           │  │ Segmenter/ │  │                │  │  │ Segmenter/ │  │             │  │
-     │           │  │ Reassembler│  │  Management    │  │  │ Reassembler│  │ Management  │  │
- Data Link (2)   │  └────────────┘  │  Data Link     │  │  └────────────┘  │ Data Link   │  │
-     │           │  ┌────────────┐  │                │  │  ┌────────────┐  │             │  │
-     │           │  │ Data Link  │  │                │  │  │ Data Link  │  │             │  │
-     │           │  └────────────┘  └────────────────┘  │  └────────────┘  └─────────────┘  │
-     │           ├──────────────────────────────────────────────────────────────────────────┤
-     │           │                           Link Multiplexer                               │
-     └───────────┼──────────────────────────────────────────────────────────────────────────┤
-                 │                            (Physical SAP)                                │
-     ┌───────────┼──────────────────────────────────────────────────────────────────────────┤
-     │           │                               Physical                                   │
- Physical (1)    ├──────────────────────────────────────────────────────────────────────────┤
-     │           │                            Silicon/Radio                                 │
-     └───────────┼──────────────────────────────────────────────────────────────────────────┤
-                 │                             (Radio SAP)                                  │
-                 └──────────────────────────────────────────────────────────────────────────┘
-```
+![Figure 2.3 AX.25 Finite State Machine Model (Multiple Stream)](media/ax.25.2.3-draft/fig2.3.svg)
 
 **Figure 2.3 AX.25 Finite State Machine Model (Multiple Stream).**
 
@@ -363,27 +320,7 @@ Cooperation between data-link layer entities is governed by a peer-to-peer proto
 
 Layer 3 requests services from the data-link layer via command/response interactions known as service "primitives." (Similarly, the interaction between the data-link layer and the physical layer also occurs via service primitives.) Primitives are discussed in greater detail in Section 5.
 
-```
-  Station A           DLSAP                     DLSAP           Station A
-      │                 │                         │                 │
-      │  DL-CONNECT     │                         │                 │
-      │    .Request     │                         │                 │
-      │────────────────>│                         │                 │
-      │                 │       SABM Frame        │                 │
-      │                 │ ·······················>│                 │
-      │                 │                         │   DL-CONNECT    │
-      │                 │                         │     .Indication │
-      │                 │                         │────────────────>│
-      │                 │                         │                 │
-      │                 │                         │       UA        │
-      │                 │                         │<────────────────│
-      │                 │       UA Frame          │                 │
-      │                 │<······················· │                 │
-      │  DL-CONNECT     │                         │                 │
-      │    .Confirm     │                         │                 │
-      │<────────────────│                         │                 │
-      │                 │                         │                 │
-```
+![Figure 2.4 Example Use Of AX.25 Primitive Types](media/ax.25.2.3-draft/fig2.4.svg)
 
 **Figure 2.4 Example Use Of AX.25 Primitive Types.**
 
@@ -549,15 +486,15 @@ The HDLC address field is extended beyond one octet by assigning the least-signi
 
 If Layer 2 repeaters are not being used, the address field is encoded as shown in Figure 3.3. The destination address is the call sign and SSID of the amateur radio station to which the frame is addressed. The source address contains the amateur call sign and SSID of the station that sent the frame. These call signs are the call signs of the two ends of a Layer 2 AX.25 link only.
 
-```text
-┌─────────────────────────────────────────────────────────────┐
-│                    Address Field of Frame                   │
-├────────────────────────────────┬────────────────────────────┤
-│  Destination Address Subfield  │  Source Address Subfield   │
-├────────────────────────────────┼────────────────────────────┤
-│  A1 A2 A3 A4 A5 A6 A7          │  A8 A9 A10 A11 A12 A13 A14 │
-└────────────────────────────────┴────────────────────────────┘
-```
+<table>
+<thead>
+<tr><th colspan="2">Address Field of Frame</th></tr>
+<tr><th>Destination Address Subfield</th><th>Source Address Subfield</th></tr>
+</thead>
+<tbody>
+<tr><td align="center">A1 A2 A3 A4 A5 A6 A7</td><td align="center">A8 A9 A10 A11 A12 A13 A14</td></tr>
+</tbody>
+</table>
 
 **Figure 3.3 Non-Repeater Address-Field Encoding.**
 
@@ -743,33 +680,30 @@ The three formats of control fields used in AX.25 are the:
 
 Figures 4.1a and 4.1b illustrate the basic format of the control field associated with each of these three types of frames. The control field can be one or two octets long and may use sequence numbers to maintain link integrity. These sequence numbers may be three-bit (modulo 8) or seven-bit (modulo 128) integers.
 
-```
-┌───────────────┬───────────────────────────────┐
-│ Control Field │       Control-Field Bits      │
-│     Type      ├───────┬───────┬───────┬───────┤
-│               │ 7 6 5 │   4   │ 3 2 1 │   0   │
-├───────────────┼───────┼───────┼───────┼───────┤
-│    I Frame    │  N(R) │   P   │  N(S) │   0   │
-├───────────────┼───────┼───────┼───────┼───────┤
-│    S Frame    │  N(R) │  P/F  │ S S 0 │   1   │
-├───────────────┼───────┼───────┼───────┼───────┤
-│    U Frame    │ M M M │  P/F  │ M M 1 │   1   │
-└───────────────┴───────┴───────┴───────┴───────┘
-```
+<table>
+<thead>
+<tr><th rowspan="2">Control Field Type</th><th colspan="4">Control-Field Bits</th></tr>
+<tr><th align="center">7 6 5</th><th align="center">4</th><th align="center">3 2 1</th><th align="center">0</th></tr>
+</thead>
+<tbody>
+<tr><td>I Frame</td><td align="center">N(R)</td><td align="center">P</td><td align="center">N(S)</td><td align="center">0</td></tr>
+<tr><td>S Frame</td><td align="center">N(R)</td><td align="center">P/F</td><td align="center">S S 0</td><td align="center">1</td></tr>
+<tr><td>U Frame</td><td align="center">M M M</td><td align="center">P/F</td><td align="center">M M 1</td><td align="center">1</td></tr>
+</tbody>
+</table>
 
 **Figure 4.1a Control-Field Formats (Modulo 8).**
 
-```
-┌───────────────┬───────────────────────────────────────────────────────┐
-│ Control Field │                 Control-Field Bits                    │
-│     Type      ├──────────────────────┬─────┬──────────────────────┬───┤
-│               │ 15 14 13 12 11 10  9 │  8  │  7  6  5  4  3  2  1 │ 0 │
-├───────────────┼──────────────────────┼─────┼──────────────────────┼───┤
-│    I Frame    │         N(R)         │  P  │        N(S)          │ 0 │
-├───────────────┼──────────────────────┼─────┼──────────────────────┼───┤
-│    S Frame    │         N(R)         │ P/F │  0  0  0  0  S  S  0 │ 1 │
-└───────────────┴──────────────────────┴─────┴──────────────────────┴───┘
-```
+<table>
+<thead>
+<tr><th rowspan="2">Control Field Type</th><th colspan="4">Control-Field Bits</th></tr>
+<tr><th align="center">15 14 13 12 11 10 9</th><th align="center">8</th><th align="center">7 6 5 4 3 2 1</th><th align="center">0</th></tr>
+</thead>
+<tbody>
+<tr><td>I Frame</td><td align="center">N(R)</td><td align="center">P</td><td align="center">N(S)</td><td align="center">0</td></tr>
+<tr><td>S Frame</td><td align="center">N(R)</td><td align="center">P/F</td><td align="center">0 0 0 0 S S 0</td><td align="center">1</td></tr>
+</tbody>
+</table>
 
 **Figure 4.1b Control-Field Formats (Modulo 128).**
 
@@ -829,27 +763,27 @@ The information (I) command transfers sequentially numbered frames containing an
 
 The information-frame control field is encoded as shown in Figures 4.2a and 4.2b. These frames are sequentially numbered by the N(S) subfield to maintain control of their passage over the link-layer connection.
 
-```
-┌───────────────────┬───────────────────────────────┐
-│ Control Field     │       Control-Field Bits      │
-│      Type         ├───────┬───────┬───────┬───────┤
-│                   │ 7 6 5 │   4   │ 3 2 1 │   0   │
-├───────────────────┼───────┼───────┼───────┼───────┤
-│      I Frame      │  N(R) │   P   │  N(S) │   0   │
-└───────────────────┴───────┴───────┴───────┴───────┘
-```
+<table>
+<thead>
+<tr><th rowspan="2">Control Field Type</th><th colspan="4">Control-Field Bits</th></tr>
+<tr><th align="center">7 6 5</th><th align="center">4</th><th align="center">3 2 1</th><th align="center">0</th></tr>
+</thead>
+<tbody>
+<tr><td>I Frame</td><td align="center">N(R)</td><td align="center">P</td><td align="center">N(S)</td><td align="center">0</td></tr>
+</tbody>
+</table>
 
 **Figure 4.2a I Frame Control Field (Modulo 8).**
 
-```
-┌───────────────────┬───────────────────────────────────────────────────────┐
-│ Control Field     │                 Control-Field Bits                    │
-│      Type         ├──────────────────────┬─────┬──────────────────────┬───┤
-│                   │ 15 14 13 12 11 10  9 │  8  │  7  6  5  4  3  2  1 │ 0 │
-├───────────────────┼──────────────────────┼─────┼──────────────────────┼───┤
-│      I Frame      │         N(R)         │  P  │        N(S)          │ 0 │
-└───────────────────┴──────────────────────┴─────┴──────────────────────┴───┘
-```
+<table>
+<thead>
+<tr><th rowspan="2">Control Field Type</th><th colspan="4">Control-Field Bits</th></tr>
+<tr><th align="center">15 14 13 12 11 10 9</th><th align="center">8</th><th align="center">7 6 5 4 3 2 1</th><th align="center">0</th></tr>
+</thead>
+<tbody>
+<tr><td>I Frame</td><td align="center">N(R)</td><td align="center">P</td><td align="center">N(S)</td><td align="center">0</td></tr>
+</tbody>
+</table>
 
 **Figure 4.2b I Frame Control Field (Modulo 128).**
 
@@ -857,39 +791,33 @@ The information-frame control field is encoded as shown in Figures 4.2a and 4.2b
 
 The supervisory frame control fields are encoded as shown in Figures 4.3a and 4.3b.
 
-```
-┌────────────────────────┬───────────────────────────────┐
-│   Control-Field Type   │       Control-Field Bits      │
-│                        ├───────┬───────┬───────┬───────┤
-│                        │ 7 6 5 │   4   │  3 2  │  1 0  │
-├────────────────────────┼───────┼───────┼───────┼───────┤
-│   Receive Ready (RR)   │  N(R) │  P/F  │  0 0  │  0 1  │
-├────────────────────────┼───────┼───────┼───────┼───────┤
-│ Receive Not Ready (RNR)│  N(R) │  P/F  │  0 1  │  0 1  │
-├────────────────────────┼───────┼───────┼───────┼───────┤
-│  Implicit Reject (REJ) │  N(R) │  P/F  │  1 0  │  0 1  │
-├────────────────────────┼───────┼───────┼───────┼───────┤
-│ Selective Reject (SREJ)│  N(R) │  P/F  │  1 1  │  0 1  │
-└────────────────────────┴───────┴───────┴───────┴───────┘
-```
+<table>
+<thead>
+<tr><th rowspan="2">Control-Field Type</th><th colspan="4">Control-Field Bits</th></tr>
+<tr><th align="center">7 6 5</th><th align="center">4</th><th align="center">3 2</th><th align="center">1 0</th></tr>
+</thead>
+<tbody>
+<tr><td>Receive Ready (RR)</td><td align="center">N(R)</td><td align="center">P/F</td><td align="center">0 0</td><td align="center">0 1</td></tr>
+<tr><td>Receive Not Ready (RNR)</td><td align="center">N(R)</td><td align="center">P/F</td><td align="center">0 1</td><td align="center">0 1</td></tr>
+<tr><td>Implicit Reject (REJ)</td><td align="center">N(R)</td><td align="center">P/F</td><td align="center">1 0</td><td align="center">0 1</td></tr>
+<tr><td>Selective Reject (SREJ)</td><td align="center">N(R)</td><td align="center">P/F</td><td align="center">1 1</td><td align="center">0 1</td></tr>
+</tbody>
+</table>
 
 **Figure 4.3a S Frame Control Fields (Modulo 8).**
 
-```
-┌────────────────────────┬───────────────────────────────────────────────────────┐
-│   Control-Field Type   │                  Control-Field Bits                   │
-│                        ├──────────────────────┬─────┬──────────────────────────┤
-│                        │ 15 14 13 12 11 10  9 │  8  │  7  6  5  4  3  2  1  0  │
-├────────────────────────┼──────────────────────┼─────┼──────────────────────────┤
-│   Receive Ready (RR)   │         N(R)         │ P/F │  0  0  0  0  0  0  0  1  │
-├────────────────────────┼──────────────────────┼─────┼──────────────────────────┤
-│ Receive Not Ready (RNR)│         N(R)         │ P/F │  0  0  0  0  0  1  0  1  │
-├────────────────────────┼──────────────────────┼─────┼──────────────────────────┤
-│  Implicit Reject (REJ) │         N(R)         │ P/F │  0  0  0  0  1  0  0  1  │
-├────────────────────────┼──────────────────────┼─────┼──────────────────────────┤
-│ Selective Reject (SREJ)│         N(R)         │ P/F │  0  0  0  0  1  1  0  1  │
-└────────────────────────┴──────────────────────┴─────┴──────────────────────────┘
-```
+<table>
+<thead>
+<tr><th rowspan="2">Control-Field Type</th><th colspan="3">Control-Field Bits</th></tr>
+<tr><th align="center">15 14 13 12 11 10 9</th><th align="center">8</th><th align="center">7 6 5 4 3 2 1 0</th></tr>
+</thead>
+<tbody>
+<tr><td>Receive Ready (RR)</td><td align="center">N(R)</td><td align="center">P/F</td><td align="center">0 0 0 0 0 0 0 1</td></tr>
+<tr><td>Receive Not Ready (RNR)</td><td align="center">N(R)</td><td align="center">P/F</td><td align="center">0 0 0 0 0 1 0 1</td></tr>
+<tr><td>Implicit Reject (REJ)</td><td align="center">N(R)</td><td align="center">P/F</td><td align="center">0 0 0 0 1 0 0 1</td></tr>
+<tr><td>Selective Reject (SREJ)</td><td align="center">N(R)</td><td align="center">P/F</td><td align="center">0 0 0 0 1 1 0 1</td></tr>
+</tbody>
+</table>
 
 **Figure 4.3b S Frame Control Fields (Modulo 128).**
 
@@ -927,33 +855,23 @@ I frames transmitted following the I frame indicated by the SREJ frame are not r
 
 Unnumbered frame control fields are either commands or responses. Figure 4.4 shows the layout of U frames implemented within this protocol.
 
-```
-┌─────────────────────────────────────┬──────────┬─────────────────────────────┐
-│        Control Field Type           │   Type   │      Control-Field Bits     │
-│                                     │          ├───────┬─────┬───────┬───────┤
-│                                     │          │ 7 6 5 │  4  │  3 2  │  1 0  │
-├─────────────────────────────────────┼──────────┼───────┼─────┼───────┼───────┤
-│ Set Asynchronous Balanced           │ Command  │ 0 1 1 │  P  │  1 1  │  1 1  │
-│ Mode Extended (SABME)               │          │       │     │       │       │
-├─────────────────────────────────────┼──────────┼───────┼─────┼───────┼───────┤
-│ Set Asynchronous Balanced           │ Command  │ 0 0 1 │  P  │  1 1  │  1 1  │
-│ Mode (SABM)                         │          │       │     │       │       │
-├─────────────────────────────────────┼──────────┼───────┼─────┼───────┼───────┤
-│ Disconnect (DISC)                   │ Command  │ 0 1 0 │  P  │  0 0  │  1 1  │
-├─────────────────────────────────────┼──────────┼───────┼─────┼───────┼───────┤
-│ Disconnect Mode (DM)                │ Response │ 0 0 0 │  F  │  1 1  │  1 1  │
-├─────────────────────────────────────┼──────────┼───────┼─────┼───────┼───────┤
-│ Unnumbered Acknowledge (UA)         │ Response │ 0 1 1 │  F  │  0 0  │  1 1  │
-├─────────────────────────────────────┼──────────┼───────┼─────┼───────┼───────┤
-│ Frame Reject (FRMR)                 │ Response │ 1 0 0 │  F  │  0 1  │  1 1  │
-├─────────────────────────────────────┼──────────┼───────┼─────┼───────┼───────┤
-│ Unnumbered Information (UI)         │  Either  │ 0 0 0 │ P/F │  0 0  │  1 1  │
-├─────────────────────────────────────┼──────────┼───────┼─────┼───────┼───────┤
-│ Exchange Identification (XID)       │  Either  │ 1 0 1 │ P/F │  1 1  │  1 1  │
-├─────────────────────────────────────┼──────────┼───────┼─────┼───────┼───────┤
-│ Test (TEST)                         │  Either  │ 1 1 1 │ P/F │  0 0  │  1 1  │
-└─────────────────────────────────────┴──────────┴───────┴─────┴───────┴───────┘
-```
+<table>
+<thead>
+<tr><th rowspan="2">Control Field Type</th><th rowspan="2">Type</th><th colspan="4">Control-Field Bits</th></tr>
+<tr><th align="center">7 6 5</th><th align="center">4</th><th align="center">3 2</th><th align="center">1 0</th></tr>
+</thead>
+<tbody>
+<tr><td>Set Asynchronous Balanced Mode Extended (SABME)</td><td>Command</td><td align="center">0 1 1</td><td align="center">P</td><td align="center">1 1</td><td align="center">1 1</td></tr>
+<tr><td>Set Asynchronous Balanced Mode (SABM)</td><td>Command</td><td align="center">0 0 1</td><td align="center">P</td><td align="center">1 1</td><td align="center">1 1</td></tr>
+<tr><td>Disconnect (DISC)</td><td>Command</td><td align="center">0 1 0</td><td align="center">P</td><td align="center">0 0</td><td align="center">1 1</td></tr>
+<tr><td>Disconnect Mode (DM)</td><td>Response</td><td align="center">0 0 0</td><td align="center">F</td><td align="center">1 1</td><td align="center">1 1</td></tr>
+<tr><td>Unnumbered Acknowledge (UA)</td><td>Response</td><td align="center">0 1 1</td><td align="center">F</td><td align="center">0 0</td><td align="center">1 1</td></tr>
+<tr><td>Frame Reject (FRMR)</td><td>Response</td><td align="center">1 0 0</td><td align="center">F</td><td align="center">0 1</td><td align="center">1 1</td></tr>
+<tr><td>Unnumbered Information (UI)</td><td>Either</td><td align="center">0 0 0</td><td align="center">P/F</td><td align="center">0 0</td><td align="center">1 1</td></tr>
+<tr><td>Exchange Identification (XID)</td><td>Either</td><td align="center">1 0 1</td><td align="center">P/F</td><td align="center">1 1</td><td align="center">1 1</td></tr>
+<tr><td>Test (TEST)</td><td>Either</td><td align="center">1 1 1</td><td align="center">P/F</td><td align="center">0 0</td><td align="center">1 1</td></tr>
+</tbody>
+</table>
 
 **Figure 4.4 U Frame Control Fields.**
 
@@ -2524,27 +2442,9 @@ Once objects are in the queue, the DLS provider may manipulate pairs of adjacent
 
 The relationship between objects that may be manipulated in the above fashion are summarized in Figure D.1.
 
-**Figure D.1 Relationships between Queue Model Objects.**
+![Figure D.1 Relationships between Queue Model Objects](media/ax.25.2.3-draft/figd.1.svg)
 
-```
-+---------------------+                       +---------------------+
-|   Data Link Service |                       |   Data Link Service |
-|        User A       |                       |        User B       |
-+---------------------+                       +---------------------+
-          ^                                               ^  
-          |                                               |
-          v                                               v
-    +----------+                                    +----------+
-    |  DLSAP   |                                    |  DLSAP   |
-    +----------+                                    +----------+
-        ^  |                                            ^  |
-        |  |              Queue from A to B             |  |
-        |  |------------------------------------------->|  |
-        |                                                  |
-        |              Queue from B to A                   |
-        |<-------------------------------------------------|
-                                  
-```
+**Figure D.1 Relationships between Queue Model Objects.**
 
 Whether the DLS provider performs actions resulting in deletion or not will depend upon the behavior of the DLC users. In general, if a DLS user does not remove objects from a queue, the DLS provider shall, after some unspecified period of time, perform all the permitted deletions.
 
@@ -2571,51 +2471,6 @@ A primitive issued at one DLC endpoint will, in general, have consequences at th
 A simple connection-oriented transmission of data would be handled by the following primitives at the DLSAPs as shown in Figure D.3. Notice that the MDL primitives do not generate an Indication primitive nor require a Response primitive from the Layer 3 entity in the station B. The MDL entities in the stations A and B work on a peer-to-peer relationship.
 The other primitives work in groups of four with the request from the station A causing an Indication in the station B, and a Response in station B causing a confirm in the station A.
 
-**Figure D.3 Example of a Connection-Oriented Data Exchange.**
+![Figure D.3 Example of a Connection-Oriented Data Exchange](media/ax.25.2.3-draft/figd.3.svg)
 
-```
-    Station A          DLSAP                 DLSAP          Station B
-        |                |                     |                |
-        | DL-CONNECT     |    SABM Command     |                |
-        |   .Request     |-------------------->| DL-CONNECT     |
-        |                |                     |   .Indication  |
-        |                |                     |                |
-        |                |                     |  UA Response   |
-        |                |    UA Response      |<---------------|
-        | DL-CONNECT     |<--------------------|                |
-        |   .Confirm     |                     |                |
-        |                |                     |                |
-    - - + - - - - - - - -+- - - - - - - - - - -+- - - - - - - - + - -
-        |                |                     |                |
-        | MDL-NEGOTIATE  |    XID Command      |                |
-        |   .Request     |-------------------->| MDL-NEGOTIATE  |
-        |                |                     |   .Indication  |
-        |                |                     |                |
-        |                |                     |  XID Response  |
-        |                |    XID Response     |<---------------|
-        | MDL-NEGOTIATE  |<--------------------|                |
-        |   .Confirm     |                     |                |
-        |                |                     |                |
-    - - + - - - - - - - -+- - - - - - - - - - -+- - - - - - - - + - -
-        |                |                     |                |
-        | DL-DATA        |    I Frame(s)       |                |
-        |   .Request     |-------------------->| DL-DATA        |
-        |                |                     |   .Indication  |
-        |                |                     |                |
-        |                |                     |      RR        |
-        |                |    RR Frame         |<---------------|
-        | DL-DATA        |<--------------------|                |
-        |   .Confirm     |                     |                |
-        |                |                     |                |
-    - - + - - - - - - - -+- - - - - - - - - - -+- - - - - - - - + - -
-        |                |                     |                |
-        | DL-DISCONNECT  |    DISC Command     |                |
-        |   .Request     |-------------------->| DL-DISCONNECT  |
-        |                |                     |   .Indication  |
-        |                |                     |                |
-        |                |                     |  DM Response   |
-        |                |    DM Response      |<---------------|
-        | DL-DISCONNECT  |<--------------------|                |
-        |   .Confirm     |                     |                |
-        |                |                     |                |
-```
+**Figure D.3 Example of a Connection-Oriented Data Exchange.**

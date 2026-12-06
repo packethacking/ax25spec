@@ -1,0 +1,45 @@
+# Figure D.3 Example of a Connection-Oriented Data Exchange.
+# Drawn by tools/render/render_sequence.py into doc/media/ax.25.2.3-draft/figd.3.svg.
+lifelines: Station A | DLSAP | DLSAP | Station B
+
+note 0: DL-CONNECT / .Request
+arrow 1 -> 2: SABM Command
+note 2 down 1: DL-CONNECT / .Indication
+row
+arrow 3 -> 2: UA Response
+row
+arrow 2 -> 1: UA Response
+note 0 down 1: DL-CONNECT / .Confirm
+
+separator
+
+note 0: MDL-NEGOTIATE / .Request
+arrow 1 -> 2: XID Command
+note 2 down 1: MDL-NEGOTIATE / .Indication
+row
+arrow 3 -> 2: XID Response
+row
+arrow 2 -> 1: XID Response
+note 0 down 1: MDL-NEGOTIATE / .Confirm
+
+separator
+
+note 0: DL-DATA / .Request
+arrow 1 -> 2: I Frame(s)
+note 2 down 1: DL-DATA / .Indication
+row
+arrow 3 -> 2: RR
+row
+arrow 2 -> 1: RR Frame
+note 0 down 1: DL-DATA / .Confirm
+
+separator
+
+note 0: DL-DISCONNECT / .Request
+arrow 1 -> 2: DISC Command
+note 2 down 1: DL-DISCONNECT / .Indication
+row
+arrow 3 -> 2: DM Response
+row
+arrow 2 -> 1: DM Response
+note 0 down 1: DL-DISCONNECT / .Confirm
