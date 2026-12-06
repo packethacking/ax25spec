@@ -169,6 +169,38 @@ def read_sdl_yaml(path):
                 d[k] = _unquote(v)
                 i += 1
             model["decisions"][d["id"]] = d
+        elif section == "subroutines" and ln.strip().startswith("- name:"):
+            # A subroutine reads as an event of its own: its paths become
+            # transitions that end in a return (next: None).
+            name = _unquote(ln.split(":", 1)[1])
+            base = indent(ln) + 2
+            i += 1
+            while i < len(lines) and indent(lines[i]) >= base:
+                k = lines[i].strip().split(":", 1)[0]
+                i += 1
+                if k == "decisions":
+                    while i < len(lines) and indent(lines[i]) == base + 2:
+                        d = {"id": _unquote(lines[i].split(":", 1)[1])}
+                        i += 1
+                        while i < len(lines) and indent(lines[i]) == base + 4:
+                            dk, dv = lines[i].strip().split(":", 1)
+                            d[dk] = _unquote(dv)
+                            i += 1
+                        model["decisions"][d["id"]] = d
+                elif k == "paths":
+                    while i < len(lines) and indent(lines[i]) == base + 2:
+                        t = {"id": _unquote(lines[i].split(":", 1)[1]), "on": name,
+                             "on_label": subroutine_label(name), "next": None}
+                        i += 1
+                        while i < len(lines) and indent(lines[i]) == base + 4:
+                            pk, pv = lines[i].strip().split(":", 1)
+                            if pk == "path":
+                                t["path"], i = parse_steps(i + 1, base + 6)
+                            else:
+                                t[pk] = _unquote(pv)
+                                i += 1
+                        model["transitions"].append(t)
+            model["kind"] = "subroutines"
         elif section == "transitions" and ln.strip().startswith("- id:"):
             t = {"id": _unquote(ln.split(":", 1)[1])}
             base = indent(ln) + 2
@@ -234,6 +266,22 @@ def display(text):
     return _PRIMITIVE.sub(lambda m: f"{m[1]}-{m[2]}.{m[3]}", text)
 
 
+def subroutine_label(name):
+    """Display name of a subroutine from its identifier, as the figures and
+    the calls to it print it: N_r_Error_Recovery -> "N(r) Error Recovery",
+    Set_Version_2_2 -> "Set Version 2.2". The model should carry this."""
+    name = re.sub(r"(\d)_(\d)", r"\1.\2", name)
+    name = re.sub(r"(?<![A-Za-z])([A-Z])_([a-z])_", r"\1(\2) ", name)
+    return name.replace("_", " ")
+
+
+def figure_title(model):
+    machine = MACHINE_NAMES.get(model["machine"], model["machine"])
+    if model.get("kind") == "subroutines":
+        return f"{machine} Subroutines"
+    return f"{machine} {STATE_NAMES.get(model['state'], (None, model['state']))[1]} State"
+
+
 def head_shape(on):
     """Input symbol per Appendix C1.2: notch left for higher layers and
     timer expiry, notch right for the lower layer, internal reception for
@@ -279,10 +327,14 @@ def build_events(model):
     for t in model["transitions"]:
         on = t["on"]
         if on not in events:
-            h = N("head", [display(t.get("on_label", on))], head_shape(on), key=("h", on))
+            shape = "Subroutine start" if model.get("kind") == "subroutines" else head_shape(on)
+            h = N("head", [display(t.get("on_label", on))], shape, key=("h", on))
             events[on] = h
         cur, label = events[on], None
         for step in t["path"]:
+            if step.get("test") == "tail":
+                cur, label = tail_loop(cur, label, step, decisions)
+                continue
             key = step_node(step, decisions).key
             nxt = next((c for lb, c in cur.kids if lb == label and c.key == key), None)
             if nxt is None:
@@ -292,10 +344,36 @@ def build_events(model):
                 cur.kids.append((label, nxt))
             cur = nxt
             label = step.get("branch") if "decision" in step else ("No" if cur.kind == "loop" else None)
-        term = N("term", [state_label(t["next"])], "State", key=("t", t["next"]))
+        if t["next"] is None:
+            # One return symbol per subroutine: share_events merges these.
+            term = N("ret", [], "", key=("r",))
+        else:
+            term = N("term", [state_label(t["next"])], "State", key=("t", t["next"]))
         term.next_state = t["next"]
         cur.kids.append((label, term))
     return list(events.items())
+
+
+def tail_loop(cur, label, step, decisions):
+    """A loop tested at its end: the body runs, then the test; the
+    `branch` answer goes back to the top of the body. Returns the test
+    node and the label of the way out."""
+    key = ("lt", step["loop_while"], repr(step["body"]))
+    first = next((c for lb, c in cur.kids if lb == label and c.key == key), None)
+    if first is None:
+        nodes = [step_node(s, decisions) for s in step["body"]]
+        for a, b in zip(nodes, nodes[1:]):
+            a.kids.append((None, b))
+        q = decisions[step["loop_while"]]["question"]
+        test = N("loopt", [" ".join(q.split())], "Test or decision", key=("ltd", step["loop_while"]))
+        test.loop_test = step["loop_while"]
+        test.back_to, test.back_label = nodes[0], step["branch"]
+        nodes[-1].kids.append((None, test))
+        first = nodes[0]
+        first.key, first.loop_end = key, test
+        cur.kids.append((label, first))
+    test = first.loop_end
+    return test, ("Yes" if test.back_label == "No" else "No")
 
 
 def loop_body(steps, decisions, loop):
@@ -330,6 +408,7 @@ def group_boxes(heads):
                and len(n.kids) == 1 and not getattr(n, "loop_back", None)):
             c = n.kids[0][1]
             if (c.kind != "box" or c.shape != n.shape or parents.get(c.uid, 0) != 1
+                    or getattr(c, "loop_end", None) is not None
                     or len(n.lines) + len(c.lines) > MAX_GROUP_LINES):
                 break
             n.lines += c.lines
@@ -374,7 +453,7 @@ def inner_share(n):
 def wrap(text, max_w):
     """Greedy word wrap that may also break after a hyphen, as the printed
     figures do ("DL-" / "DISCONNECT")."""
-    # Keep a parenthesised group such as "(P = 0)" on one line.
+    # Keep a parenthesised group such as "(P = 0)" on one line, if it fits.
     toks, depth = [], 0
     for w in text.split(" "):
         if depth > 0 and toks:
@@ -382,6 +461,8 @@ def wrap(text, max_w):
         else:
             toks.append(w)
         depth += w.count("(") - w.count(")")
+    if any(" " in t and rgs.est_width(t, TEXT) > max_w for t in toks):
+        toks = text.split(" ")
     # Pieces: (text, glued to the previous piece). A too-wide word splits
     # after its hyphens and dots, then pieces fill lines greedily.
     pieces = []
@@ -403,7 +484,7 @@ def wrap(text, max_w):
 
 
 def wrapped(n):
-    w = n.w or (DEC_W if n.kind in ("decision", "loop") else BOX_W)
+    w = n.w or (DEC_W if n.kind in ("decision", "loop", "loopt") else BOX_W)
     out = []
     for ln in n.lines:
         out += wrap(ln, w * inner_share(n))
@@ -411,7 +492,9 @@ def wrapped(n):
 
 
 def size(n):
-    if n.kind in ("decision", "loop"):
+    if n.kind == "ret":
+        n.w = n.h = 52.0
+    elif n.kind in ("decision", "loop", "loopt"):
         n.w = DEC_W
         n.h = max(DEC_H, len(wrapped(n)) * LINE * 1.9)
     elif n.kind == "conn_out":
@@ -612,6 +695,8 @@ def layout_piece(p, roots):
             if (n.uid, c.uid, lb) in join_set:
                 continue
             p.edges.append((n, c, lb, primary_route(n, c, idx)))
+        if n.kind == "loopt" and n.back_to.uid in seen:
+            p.edges.append((n, n.back_to, n.back_label, tail_back_route(n, n.back_to)))
         lb_back = getattr(n, "loop_back", None)
         if lb_back is not None and lb_back.uid in seen:
             p.edges.append((n, lb_back, None, loop_back_route(n, lb_back)))
@@ -668,6 +753,13 @@ def join_routes(s, t, side):
     start = [(s.x + s.w, y0)] if side else [(cx(s), s.bottom), (cx(s), y0)]
     for g in sorted((t.lane_l, t.lane_r), key=lambda g: abs(g - cx(s))):
         yield start + [(g, y0), (g, my), (cx(t), my), (cx(t), t.y)]
+
+
+def tail_back_route(test, first):
+    cy = test.y + test.h / 2
+    gx = test.lane_r
+    return [(test.x + test.w, cy), (gx, cy), (gx, first.y - 12),
+            (cx(first), first.y - 12), (cx(first), first.y)]
 
 
 def loop_back_route(last, loop):
@@ -839,7 +931,10 @@ def paginate(events, pieces, roots):
         stubs = sorted((n for n in pc.nodes if n.kind == "conn_out"),
                        key=lambda n: (n.top, n.lane))
         for n in stubs:
-            emit(roots[n.ref.uid])
+            q = roots[n.ref.uid]
+            if id(q) not in seen:
+                q.src = pc
+            emit(q)
 
     for pc in pieces:
         if not pc.cont:
@@ -852,7 +947,7 @@ def paginate(events, pieces, roots):
     def new_page():
         return {"pieces": [], "sky": [(0.0, usable, 0.0)], "ev_right": 0.0, "band": 0.0}
 
-    def fit(pg, w, h, event):
+    def fit(pg, w, h, event, near=None):
         band = pg["band"]
         best = None
         for x in sorted({x0 for x0, _, _ in pg["sky"]} | {pg["ev_right"]}):
@@ -869,7 +964,9 @@ def paginate(events, pieces, roots):
             # A continuation keeps out of the open part of the event row
             # when it can.
             blocks = int(y <= band + 0.01 and x + 0.01 >= pg["ev_right"])
-            score = (0, y, x) if event else (blocks, y, x)
+            # and sits as close to its source as it can.
+            dist = 0.0 if near is None else abs(x - near)
+            score = (0, y, x) if event else (blocks, dist, y, x)
             if best is None or score < best[0]:
                 best = (score, x, y)
         return None if best is None else best[1:]
@@ -900,7 +997,9 @@ def paginate(events, pieces, roots):
     pages, page = [], None
     for pc in seq:
         w, h = pc.width + PIECE_GAP, pc.height
-        spot = fit(page, w, h, not pc.cont) if page else None
+        src = getattr(pc, "src", None)
+        near = src.px if src is not None and page and src in page["pieces"] else None
+        spot = fit(page, w, h, not pc.cont, near) if page else None
         if spot is None and page and not pc.cont and new_band(page, h):
             spot = fit(page, w, h, True)
         if spot is None:
@@ -1039,10 +1138,10 @@ def branch_label(out, pts, lb, sizes):
 def render_page(pal, model, pages, idx, roots):
     page = pages[idx - 1]
     out, sizes = [], []
-    machine = MACHINE_NAMES.get(model["machine"], model["machine"])
-    state_name = STATE_NAMES.get(model["state"], (None, model["state"]))[1]
-    title = f"{machine} {state_name} State"
-    events_page = any(not pc.cont for pc in page)
+    title = figure_title(model)
+    subs = model.get("kind") == "subroutines"
+    # Subroutines have no state symbol or bus: each starts on its own.
+    events_page = any(not pc.cont for pc in page) and not subs
 
     oy0 = HEADER_H if events_page else 70.0
     right = max(pc.px + pc.width for pc in page)
@@ -1052,7 +1151,7 @@ def render_page(pal, model, pages, idx, roots):
         for s, t, lb, pts in pc.edges:
             q = [(a + ox, b + oy) for a, b in pts]
             path(out, q)
-            if s.kind in ("decision", "loop"):
+            if s.kind in ("decision", "loop", "loopt"):
                 branch_label(out, q, lb, sizes)
         for n in pc.nodes:
             if n.kind == "conn_out":
@@ -1195,8 +1294,17 @@ def drawn_paths(events, roots, model):
         if n.kind == "conn_out":
             go(n.ref, acc, on)
             return
-        if n.kind == "term":
+        if n.kind in ("term", "ret"):
             found.append((on, tuple(acc), n.next_state))
+            return
+        if getattr(n, "loop_end", None) is not None:
+            body, b = [], n
+            while b is not n.loop_end:
+                body += b.steps
+                b = b.pkids[0][1]
+            acc = acc + [("l", n.loop_end.loop_test, tuple(body))]
+            for lb, c in n.loop_end.pkids:
+                go(c, acc, on)
             return
         acc = acc + step_of(n)
         if n.kind == "loop":
@@ -1293,13 +1401,11 @@ def update_doc(doc, fig, model, written, out_dir):
     m = re.search(rf"(?:{entry})+", raw)
     if not m:
         raise SystemExit(f"{doc}: no entries for Figure {fig}")
-    machine = MACHINE_NAMES.get(model["machine"], model["machine"])
-    name = STATE_NAMES.get(model["state"], (None, model["state"]))[1]
     rel = Path(*[".."] * len(doc.resolve().parent.relative_to(REPO).parts)) / out_dir.relative_to(REPO)
     label = fig.replace("figc", "C")
     out = []
     for i, page in enumerate(written):
-        cap = f"Figure {label}{page[-5]} {machine} {name} State."
+        cap = f"Figure {label}{page[-5]} {figure_title(model)}."
         alt = cap[:-1]
         if i:
             cap += " (Continued)"
@@ -1318,8 +1424,7 @@ def main():
     args = ap.parse_args()
     ydir = REPO / "spec-sdl" / "v2.2-errata" / "data-link" / "yaml"
     out_dir = args.out or REPO / "spec-sdl" / "v2.2-errata" / "data-link" / "svg" / "pages"
-    stems = args.states or sorted(p.name[:-9] for p in ydir.glob("*.sdl.yaml")
-                                  if not p.name.startswith("subroutines"))
+    stems = args.states or sorted(p.name[:-9] for p in ydir.glob("*.sdl.yaml"))
     pal = Palette()
     rc = 0
     for stem in stems:

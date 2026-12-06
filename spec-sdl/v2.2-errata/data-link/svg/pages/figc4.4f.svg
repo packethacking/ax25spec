@@ -265,20 +265,20 @@
 <circle cx="1146" cy="476" r="16" fill="#FFFFFF" stroke="#000000"/>
 <text x="1146" y="480.2" font-size="12" text-anchor="middle">D</text>
 <path d="M 1146 492 L 1146 546" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 1326 602 L 1326 632" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<g transform="translate(1261 546) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<path d="M 1146 964 L 1146 994" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<g transform="translate(1081 908) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" />
   </g>
 </g>
-<text x="1328" y="568.53" font-size="12" text-anchor="middle">Clear Acknowledge</text>
-<text x="1328" y="583.6" font-size="12" text-anchor="middle">Pending</text>
-<g transform="translate(1270 632) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<text x="1148" y="930.53" font-size="12" text-anchor="middle">Clear Acknowledge</text>
+<text x="1148" y="945.6" font-size="12" text-anchor="middle">Pending</text>
+<g transform="translate(1090 994) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="1328" y="658.06" font-size="12" text-anchor="middle">3 Connected</text>
-<circle cx="1326" cy="476" r="16" fill="#FFFFFF" stroke="#000000"/>
-<text x="1326" y="480.2" font-size="12" text-anchor="middle">E</text>
-<path d="M 1326 492 L 1326 546" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<text x="702" y="30" font-size="30" text-anchor="middle">Data Link Connected State</text>
+<text x="1148" y="1020.06" font-size="12" text-anchor="middle">3 Connected</text>
+<circle cx="1146" cy="838" r="16" fill="#FFFFFF" stroke="#000000"/>
+<text x="1146" y="842.2" font-size="12" text-anchor="middle">E</text>
+<path d="M 1146 854 L 1146 908" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="665" y="30" font-size="30" text-anchor="middle">Data Link Connected State</text>
 </svg>

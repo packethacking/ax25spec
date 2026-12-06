@@ -37,14 +37,14 @@
 <text x="80" y="502.96" font-size="12" text-anchor="middle">2 Awaiting</text>
 <text x="80" y="518.03" font-size="12" text-anchor="middle">Release</text>
 <path d="M 258 186 L 258 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 258 277.22 L 258 307.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 258 292.29 L 258 322.29" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <g transform="translate(193 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <polygon points="0,0 120,0 120,60 0,60 18,30.0" />
   </g>
 </g>
 <text x="260" y="152.53" font-size="12" text-anchor="middle">DL-DATA.</text>
 <text x="260" y="167.6" font-size="12" text-anchor="middle">Request</text>
-<g transform="translate(193 216) scale(3.59 3.04) translate(-29.09 -2.47)" style="stroke-width:0.28"><g>
+<g transform="translate(193 216) scale(3.59 3.78) translate(-29.09 -2.47)" style="stroke-width:0.26"><g>
     <g transform="matrix(-1,0,0,1,73.847429,-6.7661445)">
       <path style="fill:none;stroke:#000000;stroke-width:0.264583;stroke-opacity:1" d="M 8.5877986,9.2383895 H 41.767929 l 2.992717,10.2142755 -3.122834,9.954039 H 8.5877986 Z" />
     </g>
@@ -55,11 +55,11 @@
 <text x="260" y="248.67" font-size="12" text-anchor="middle">Frame Queue</text>
 <text x="260" y="263.74" font-size="12" text-anchor="middle">(note: word</text>
 <text x="260" y="278.82" font-size="12" text-anchor="middle">order?)</text>
-<g transform="translate(202 307.22) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+<g transform="translate(202 322.29) scale(0.95 0.83) translate(-1 -1)" style="stroke-width:1.05"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
 </g>
-<text x="260" y="333.28" font-size="12" text-anchor="middle">3 Connected</text>
+<text x="260" y="348.35" font-size="12" text-anchor="middle">3 Connected</text>
 <path d="M 443 191.22 L 443 221.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <path d="M 443 307.13 L 443 337.13" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 <text x="448" y="320.13" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
