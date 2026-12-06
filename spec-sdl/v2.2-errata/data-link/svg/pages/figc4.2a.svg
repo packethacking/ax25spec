@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="-72.59 -50.59 1443.24 1020.47" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/></marker></defs>
+<rect x="-72.59" y="-50.59" width="1443.24" height="1020.47" fill="#FFFFFF"/>
+<path d="M 75 186 L 75 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 75 272 L 75 302" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 75 358 L 75 388" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<g transform="translate(10 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
+  </g>
+</g>
+<text x="77" y="160.06" font-size="12" text-anchor="middle">DISC</text>
+<g transform="translate(10 216) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="77" y="246.06" font-size="12" text-anchor="middle">F := P</text>
+<g transform="translate(10 302) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 102,0 120,30.0 102,60 0,60" />
+  </g>
+</g>
+<text x="77" y="332.06" font-size="12" text-anchor="middle">DM</text>
+<g transform="translate(10 388) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="77" y="406.53" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="77" y="421.6" font-size="12" text-anchor="middle">Connection</text>
+<path d="M 249 186 L 249 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 249 300 L 249 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="254" y="313" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 319 258 L 399 258 L 399 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="325" y="253" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 249 386 L 249 416" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 249 472 L 249 502" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 249 558 L 249 588" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<g transform="translate(184 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
+  </g>
+</g>
+<text x="251" y="160.06" font-size="12" text-anchor="middle">DM</text>
+<g transform="translate(179 216) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
+  </g>
+</g>
+<text x="251" y="260.06" font-size="12" text-anchor="middle">F == 1?</text>
+<g transform="translate(184 330) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="251" y="352.53" font-size="12" text-anchor="middle">Discard Frame</text>
+<text x="251" y="367.6" font-size="12" text-anchor="middle">Queue</text>
+<g transform="translate(184 416) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
+  </g>
+</g>
+<text x="251" y="438.53" font-size="12" text-anchor="middle">DL-DISCONNECT</text>
+<text x="251" y="453.6" font-size="12" text-anchor="middle">Indication</text>
+<g transform="translate(184 502) scale(1.1 0.97) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="251" y="532.06" font-size="12" text-anchor="middle">Stop T1</text>
+<g transform="translate(184 588) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="251" y="614.06" font-size="12" text-anchor="middle">0 Disconnected</text>
+<g transform="translate(334 330) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="401" y="348.53" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="401" y="363.6" font-size="12" text-anchor="middle">Connection</text>
+<path d="M 573 186 L 573 216" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 573 300 L 573 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="578" y="313" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 643 258 L 1023 258 L 1023 330" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="649" y="253" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 573 414 L 573 444" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="578" y="427" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 643 372 L 873 372 L 873 444" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="649" y="367" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 573 528 L 573 558" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="578" y="541" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">No</text>
+<path d="M 643 486 L 723 486 L 723 558" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="649" y="481" font-size="12" text-anchor="start" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Yes</text>
+<path d="M 573 634.29 L 573 664.29" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 1023 391.22 L 1023 421.22" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<g transform="translate(508 130) scale(1.08 0.93) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="0,0 120,0 102,30.0 120,60 0,60" />
+  </g>
+</g>
+<text x="575" y="160.06" font-size="12" text-anchor="middle">UA</text>
+<g transform="translate(503 216) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
+  </g>
+</g>
+<text x="575" y="260.06" font-size="12" text-anchor="middle">F == 1?</text>
+<g transform="translate(503 330) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
+  </g>
+</g>
+<text x="575" y="366.53" font-size="12" text-anchor="middle">Layer 3</text>
+<text x="575" y="381.6" font-size="12" text-anchor="middle">Initiated?</text>
+<polygon points="838,444 908,444 908,478.72 873,500 838,478.72" fill="#FFFFFF" stroke="#000000"/>
+<text x="873" y="460" font-size="12" text-anchor="middle">Page 2</text>
+<text x="873" y="475.07" font-size="12" text-anchor="middle">A</text>
+<g transform="translate(503 444) scale(1.17 1.4) translate(0 0)" style="stroke-width:0.71"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="60.0,0 120,30.0 60.0,60 0,30.0" />
+  </g>
+</g>
+<text x="575" y="480.53" font-size="12" text-anchor="middle">V(s) ==</text>
+<text x="575" y="495.6" font-size="12" text-anchor="middle">V(a)?</text>
+<polygon points="688,558 758,558 758,592.72 723,614 688,592.72" fill="#FFFFFF" stroke="#000000"/>
+<text x="723" y="574" font-size="12" text-anchor="middle">Page 2</text>
+<text x="723" y="589.07" font-size="12" text-anchor="middle">B</text>
+<g transform="translate(508 558) scale(1.1 1.32) translate(-1 -1)" style="stroke-width:0.76"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" />
+  </g>
+</g>
+<text x="575" y="575.6" font-size="12" text-anchor="middle">SRT := Initial</text>
+<text x="575" y="590.67" font-size="12" text-anchor="middle">Default</text>
+<text x="575" y="605.74" font-size="12" text-anchor="middle">T1V := 2 * SRT</text>
+<text x="575" y="620.82" font-size="12" text-anchor="middle">Start T1</text>
+<polygon points="538,664.29 608,664.29 608,699.01 573,720.29 538,699.01" fill="#FFFFFF" stroke="#000000"/>
+<text x="573" y="680.29" font-size="12" text-anchor="middle">Page 2</text>
+<text x="573" y="695.36" font-size="12" text-anchor="middle">A</text>
+<g transform="translate(958 330) scale(1.08 1.02) translate(0 0)" style="stroke-width:0.92"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <polygon points="18,0 120,0 120,60 18,60 0,30.0" />
+  </g>
+</g>
+<text x="1025" y="347.6" font-size="12" text-anchor="middle">DL-ERROR</text>
+<text x="1025" y="362.67" font-size="12" text-anchor="middle">Indication</text>
+<text x="1025" y="377.74" font-size="12" text-anchor="middle">(D)</text>
+<g transform="translate(958 421.22) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="1025" y="439.74" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="1025" y="454.82" font-size="12" text-anchor="middle">Connection</text>
+<g transform="translate(10 24) scale(1.1 0.83) translate(-1 -1)" style="stroke-width:0.91"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
+    <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
+  </g>
+</g>
+<text x="77" y="42.53" font-size="12" text-anchor="middle">1 Awaiting</text>
+<text x="77" y="57.6" font-size="12" text-anchor="middle">Connection</text>
+<path d="M 75 72 L 75 102" fill="none" stroke="#000000" stroke-width="1"/>
+<path d="M 75 102 L 75 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 249 102 L 249 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 573 102 L 573 130" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 75 102 L 1118 102 L 1118 48 L 1142 48" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<polygon points="1142,13 1176.72,13 1198,48 1176.72,83 1142,83" fill="#FFFFFF" stroke="#000000"/>
+<text x="1164.4" y="48" font-size="12" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 1164.4 48)">Page 2</text>
+<text x="599" y="58.5" font-size="30" text-anchor="middle">Data Link Awaiting Connection State</text>
+</svg>

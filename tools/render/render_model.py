@@ -1,0 +1,1086 @@
+#!/usr/bin/env python3
+"""Render print pages of an SDL state from its transcription (*.sdl.yaml).
+
+Prototype of an ax25sdl render backend. The transcription is the model the
+code generators use: per event, every path from the event to the next state,
+each step typed (processing, signal up/down, subroutine, internal signal,
+decision branch, loop). This draws that model as printed SDL pages, with its
+own layout; yEd coordinates play no part.
+
+Per state:
+  1. Each event's paths are folded into a decision tree (shared prefixes),
+     identical tails are shared (joins), and runs of processing steps are
+     grouped into one box.
+  2. Each event is laid out as a column: the bigger branch of a decision
+     goes straight down, the other to the right; every line is horizontal
+     or vertical. A join that cannot be routed cleanly, or a column taller
+     than a page, is cut: the cut-off part becomes a continuation with an
+     off-page connector pair.
+  3. Columns are packed onto A4 landscape pages at a fixed scale, so text
+     is never below MIN_FONT_PT on paper. Event pages carry the state
+     symbol, title, bus and "Page N" connectors; continuations go on their
+     own pages, as figc4.5d does in the 1998 spec.
+  4. check() re-reads every path from the drawn pages and compares them
+     with the transcription, so a drawing that loses or invents a path
+     fails.
+
+Python stdlib only; deterministic.
+
+Usage (from the repo root):
+  python3 tools/render/render_model.py              # all data-link states
+  python3 tools/render/render_model.py timer_recovery
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import render_graphml_svg as rgs  # noqa: E402
+from render_graphml_svg import esc, fnum  # noqa: E402
+
+REPO = Path(__file__).resolve().parents[2]
+PALETTE = REPO / "spec-sdl" / "ax25-sdl-all-shapes.graphml"
+
+# Paper and scale. Text is 12 units; MIN_FONT_PT fixes units per mm.
+PAGE_W_MM, PAGE_H_MM, PAGE_MARGIN_MM = 297.0, 210.0, 10.0
+MIN_FONT_PT = 7.0
+PT_MM = 25.4 / 72.0
+TEXT = 12.0
+MM_PER_UNIT = MIN_FONT_PT * PT_MM / TEXT
+AREA_W = (PAGE_W_MM - 2 * PAGE_MARGIN_MM) / MM_PER_UNIT
+AREA_H = (PAGE_H_MM - 2 * PAGE_MARGIN_MM) / MM_PER_UNIT
+
+# Layout, in units.
+PITCH = 150.0  # lane width
+BOX_W, BOX_H = 130.0, 56.0
+DEC_W, DEC_H = 140.0, 84.0
+GAP_Y = 30.0
+CONN_W, CONN_H = 70.0, 56.0
+HEADER_H = 130.0  # title, state symbol and bus above the event heads
+PIECE_GAP = 24.0
+MAX_GROUP_LINES = 5
+TITLE_SIZE = 30.0
+LINE = TEXT * rgs.LINE_PITCH
+
+# Data Link state numbers and names, as the figures print them. The model
+# should carry these; until it does they live here.
+STATE_NAMES = {
+    "Disconnected": (0, "Disconnected"),
+    "AwaitingConnection": (1, "Awaiting Connection"),
+    "AwaitingRelease": (2, "Awaiting Release"),
+    "Connected": (3, "Connected"),
+    "TimerRecovery": (4, "Timer Recovery"),
+    "AwaitingV22Connection": (5, "Awaiting v2.2 Connection"),
+}
+MACHINE_NAMES = {"data_link": "Data Link"}
+
+
+# ── transcription reader ─────────────────────────────────────────────────
+
+
+def _unquote(s):
+    s = s.strip()
+    if len(s) >= 2 and s[0] == s[-1] == '"':
+        return s[1:-1].replace('\\"', '"').replace("\\\\", "\\")
+    if len(s) >= 2 and s[0] == s[-1] == "'":
+        return s[1:-1].replace("''", "'")
+    return s
+
+
+def _flow_map(s):
+    """Parse a one-line YAML flow mapping: { a: x, b: "y, z" }."""
+    s = s.strip()[1:-1]
+    out, key, buf, q = {}, None, "", None
+    for ch in s + ",":
+        if q:
+            buf += ch
+            if ch == q:
+                q = None
+        elif ch in "\"'":
+            q = ch
+            buf += ch
+        elif ch == ":" and key is None:
+            key, buf = buf.strip(), ""
+        elif ch == ",":
+            if key is not None:
+                out[key] = _unquote(buf)
+            key, buf = None, ""
+        else:
+            buf += ch
+    return out
+
+
+def read_sdl_yaml(path):
+    """Read the generated *.sdl.yaml subset: top-level scalars, the
+    decisions list and the transitions list with nested loop bodies."""
+    lines = [ln for ln in path.read_text().splitlines()
+             if ln.strip() and not ln.lstrip().startswith("#")]
+    model = {"decisions": {}, "transitions": []}
+    i = 0
+
+    def indent(ln):
+        return len(ln) - len(ln.lstrip(" "))
+
+    def parse_steps(i, base):
+        steps = []
+        while i < len(lines) and indent(lines[i]) == base and lines[i].lstrip().startswith("- "):
+            body = lines[i].strip()[2:]
+            if body.startswith("{"):
+                steps.append(_flow_map(body))
+                i += 1
+            elif body.startswith("loop_while:"):
+                step = {"loop_while": _unquote(body.split(":", 1)[1])}
+                i += 1
+                while i < len(lines) and indent(lines[i]) == base + 2:
+                    k, v = lines[i].strip().split(":", 1)
+                    if k == "body":
+                        step["body"], i = parse_steps(i + 1, base + 4)
+                    else:
+                        step[k] = _unquote(v)
+                        i += 1
+                steps.append(step)
+            else:
+                raise ValueError(f"{path}: unexpected step: {body}")
+        return steps, i
+
+    section = None
+    while i < len(lines):
+        ln = lines[i]
+        if indent(ln) == 0:
+            k, v = ln.split(":", 1)
+            section = k
+            if v.strip():
+                model[k] = _unquote(v)
+            i += 1
+            continue
+        if section == "decisions" and ln.strip().startswith("- id:"):
+            d = {"id": _unquote(ln.split(":", 1)[1])}
+            i += 1
+            while i < len(lines) and indent(lines[i]) == indent(ln) + 2:
+                k, v = lines[i].strip().split(":", 1)
+                d[k] = _unquote(v)
+                i += 1
+            model["decisions"][d["id"]] = d
+        elif section == "transitions" and ln.strip().startswith("- id:"):
+            t = {"id": _unquote(ln.split(":", 1)[1])}
+            base = indent(ln) + 2
+            i += 1
+            while i < len(lines) and indent(lines[i]) == base:
+                k, v = lines[i].strip().split(":", 1)
+                if k == "path":
+                    t["path"], i = parse_steps(i + 1, base + 2)
+                else:
+                    t[k] = _unquote(v)
+                    i += 1
+            model["transitions"].append(t)
+        else:
+            i += 1
+    return model
+
+
+# ── flow graph ───────────────────────────────────────────────────────────
+
+
+class N:
+    """A drawn symbol. kind: head, box, decision, loop, term, conn_out."""
+
+    _seq = 0
+
+    def __init__(self, kind, lines, shape, key=None):
+        N._seq += 1
+        self.uid = N._seq
+        self.kind, self.lines, self.shape = kind, list(lines), shape
+        self.key = key  # step identity, for folding paths
+        self.steps = []  # model steps this symbol stands for
+        self.kids = []  # [(branch label or None, N)]
+        self.body = None  # loop: first body node
+        self.ref = None  # conn_out: the continuation it points to
+        # layout
+        self.w = self.h = 0.0
+        self.top = 0.0
+        self.lane = 0
+        self.x = self.y = 0.0
+
+    @property
+    def bottom(self):
+        return self.top + self.h
+
+
+ACTION_SHAPE = {
+    "processing": "Processing description",
+    "signal_lower": "Signal generation to lower layer",
+    "signal_upper": "Signal generation to upper layer",
+    "subroutine": "Subroutine call",
+    "internal_out": "Internal Signal Generation",
+}
+
+
+def head_shape(on):
+    if on.startswith("DL_") or on.endswith("from_upper_layer"):
+        return "Signal reception from upper layer"
+    if on.startswith("T") and on.endswith("_expiry") or on == "I_frame_pops_off_queue":
+        return "Internal Signal Reception"
+    return "Signal reception from lower layer"
+
+
+def state_label(state):
+    num, name = STATE_NAMES.get(state, (None, re.sub(r"(?<!^)(?=[A-Z])", " ", state)))
+    return f"{num} {name}" if num is not None else name
+
+
+def step_node(step, decisions):
+    if "action" in step:
+        n = N("box", [step["action"]], ACTION_SHAPE[step["kind"]],
+              key=("a", step["action"], step["kind"]))
+        n.steps = [("a", step["action"], step["kind"])]
+        return n
+    if "decision" in step:
+        q = decisions[step["decision"]]["question"]
+        n = N("decision", [" ".join(q.split())], "Test or decision", key=("d", step["decision"]))
+        return n
+    if "loop_while" in step:
+        q = decisions[step["loop_while"]]["question"]
+        n = N("loop", [" ".join(q.split())], "Test or decision",
+              key=("l", step["loop_while"], repr(step["body"])))
+        n.loop_test = step["loop_while"]
+        return n
+    raise ValueError(step)
+
+
+def build_events(model):
+    """Fold each event's paths into a tree. Returns [(on, head)] in model order."""
+    decisions = model["decisions"]
+    events = {}
+    for t in model["transitions"]:
+        on = t["on"]
+        if on not in events:
+            h = N("head", [t.get("on_label", on)], head_shape(on), key=("h", on))
+            events[on] = h
+        cur, label = events[on], None
+        for step in t["path"]:
+            key = step_node(step, decisions).key
+            nxt = next((c for lb, c in cur.kids if lb == label and c.key == key), None)
+            if nxt is None:
+                nxt = step_node(step, decisions)
+                if nxt.kind == "loop":
+                    nxt.body = loop_body(step["body"], decisions, nxt)
+                cur.kids.append((label, nxt))
+            cur = nxt
+            label = step.get("branch") if "decision" in step else ("No" if cur.kind == "loop" else None)
+        term = N("term", [state_label(t["next"])], "State", key=("t", t["next"]))
+        term.next_state = t["next"]
+        cur.kids.append((label, term))
+    return list(events.items())
+
+
+def loop_body(steps, decisions, loop):
+    first = prev = None
+    for s in steps:
+        n = step_node(s, decisions)
+        if n.kind != "box":
+            raise ValueError("only actions supported in loop bodies")
+        if prev is None:
+            first = n
+        else:
+            prev.kids.append((None, n))
+        prev = n
+    prev.loop_back = loop
+    return first
+
+
+def share_tails(head):
+    """Merge identical subtrees into one (joins). Terminals stay separate,
+    as the printed figures repeat them."""
+    canon = {}
+    memo = {}
+
+    def key(n):
+        if n.uid in memo:
+            return memo[n.uid]
+        n.kids = [(lb, visit(c)) for lb, c in n.kids]
+        k = (n.kind, n.shape, tuple(n.lines), n.key,
+             tuple((lb, key(c)) for lb, c in n.kids))
+        memo[n.uid] = k
+        return k
+
+    def visit(n):
+        k = key(n)
+        if n.kind == "term":
+            return n
+        return canon.setdefault(k, n)
+
+    key(head)
+    return head
+
+
+def group_boxes(head):
+    """Merge chains of processing boxes into one multi-line box."""
+    parents = {}
+    for n in walk(head):
+        for _, c in n.kids:
+            parents[c.uid] = parents.get(c.uid, 0) + 1
+    for n in walk(head):
+        while (n.kind == "box" and n.shape == ACTION_SHAPE["processing"]
+               and len(n.kids) == 1 and not getattr(n, "loop_back", None)):
+            c = n.kids[0][1]
+            if (c.kind != "box" or c.shape != n.shape or parents.get(c.uid, 0) != 1
+                    or len(n.lines) + len(c.lines) > MAX_GROUP_LINES):
+                break
+            n.lines += c.lines
+            n.steps += c.steps
+            n.kids = c.kids
+            if getattr(c, "loop_back", None):
+                n.loop_back = c.loop_back
+    return head
+
+
+def walk(head):
+    seen, order, stack = set(), [], [head]
+    while stack:
+        n = stack.pop()
+        if n.uid in seen:
+            continue
+        seen.add(n.uid)
+        order.append(n)
+        nxt = [c for _, c in n.kids]
+        if n.body is not None:
+            nxt.append(n.body)
+        stack.extend(reversed(nxt))
+    return order
+
+
+# ── sizes and text ───────────────────────────────────────────────────────
+
+
+# Share of a symbol's width that text may use: diamonds and the notched
+# signal symbols lose their points.
+INNER = {
+    "Test or decision": 0.62,
+    "Processing description": 0.9,
+    "Subroutine call": 0.76,
+    "State": 0.82,
+}
+
+
+def inner_share(n):
+    return INNER.get(n.shape, 0.72)
+
+
+def wrap(text, max_w):
+    """Greedy word wrap that may also break after a hyphen, as the printed
+    figures do ("DL-" / "DISCONNECT")."""
+    # Keep a parenthesised group such as "(P = 0)" on one line.
+    toks, depth = [], 0
+    for w in text.split(" "):
+        if depth > 0 and toks:
+            toks[-1] += " " + w
+        else:
+            toks.append(w)
+        depth += w.count("(") - w.count(")")
+    words = []
+    for w in toks:
+        while rgs.est_width(w, TEXT) > max_w and "-" in w[:-1]:
+            cut = w.index("-") + 1
+            words.append(w[:cut])
+            w = w[cut:]
+        words.append(w)
+    lines, cur = [], ""
+    for w in words:
+        joiner = "" if cur.endswith("-") else " "
+        cand = w if not cur else cur + joiner + w
+        if cur and rgs.est_width(cand, TEXT) > max_w:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = cand
+    return lines + ([cur] if cur else [])
+
+
+def wrapped(n):
+    w = n.w or (DEC_W if n.kind in ("decision", "loop") else BOX_W)
+    out = []
+    for ln in n.lines:
+        out += wrap(ln, w * inner_share(n))
+    return out
+
+
+def size(n):
+    if n.kind in ("decision", "loop"):
+        n.w = DEC_W
+        n.h = max(DEC_H, len(wrapped(n)) * LINE * 1.9)
+    elif n.kind == "conn_out":
+        n.w, n.h = CONN_W, CONN_H
+    elif n.kind == "term":
+        n.w, n.h = BOX_W, 48.0
+    else:
+        n.w = BOX_W
+        n.h = max(BOX_H, len(wrapped(n)) * LINE + 16)
+
+
+# ── piece layout ─────────────────────────────────────────────────────────
+
+
+class Piece:
+    """An event column, or a continuation cut off one."""
+
+    def __init__(self, root, event):
+        self.root, self.event = root, event
+        self.cont = root.kind != "head"
+        self.nodes = []
+        self.edges = []  # (src, dst, label, route points)
+        self.lanes = 1
+        self.height = 0.0
+        self.letter = None
+        self.page = None
+
+
+def order_kids(n, size_of):
+    """Down branch first: the bigger subtree goes straight down."""
+    if n.kind == "loop":
+        return [("Yes", n.body)] + list(n.kids)
+    if n.kind != "decision" or len(n.kids) < 2:
+        return list(n.kids)
+    return sorted(n.kids, key=lambda kv: (-size_of(kv[1]), kv[0] != "No"))
+
+
+def layout_piece(p, roots):
+    """Lay out one piece. `roots` holds every piece root; an edge into one
+    other than p.root becomes an off-page connector. Returns the nodes that
+    must be cut into continuations (unroutable joins), or []."""
+    top0 = CONN_H + GAP_Y if p.cont else 0.0
+    # Collect this piece's nodes; replace edges into other pieces.
+    nodes, seen, stack = [], set(), [p.root]
+    out_of = {}
+    while stack:
+        n = stack.pop()
+        if n.uid in seen:
+            continue
+        seen.add(n.uid)
+        nodes.append(n)
+        kids = []
+        for lb, c in n.kids:
+            if c is not p.root and c.uid in roots:
+                stub = out_of.get((n.uid, lb))
+                if stub is None:
+                    stub = N("conn_out", [], None)
+                    stub.ref = c
+                    out_of[(n.uid, lb)] = stub
+                kids.append((lb, stub))
+            else:
+                kids.append((lb, c))
+        n.pkids = kids
+        nxt = [c for _, c in kids] + ([n.body] if n.body is not None else [])
+        stack.extend(reversed(nxt))
+    for n in nodes:
+        if not hasattr(n, "pkids") or n.kind == "conn_out":
+            n.pkids = []
+        size(n)
+
+    # Subtree sizes for branch order.
+    memo = {}
+
+    def sz(n):
+        if n.uid not in memo:
+            memo[n.uid] = 1
+            memo[n.uid] = 1 + sum(sz(c) for _, c in n.pkids) + (sz(n.body) if n.body else 0)
+        return memo[n.uid]
+
+    # y: below every parent (loop-back edges excluded).
+    parents = {n.uid: [] for n in nodes}
+    for n in nodes:
+        for _, c in order_kids_p(n, sz):
+            parents[c.uid].append(n)
+    indeg = {n.uid: len(parents[n.uid]) for n in nodes}
+    for n in nodes:
+        n.top = 0.0
+    ready = [p.root]
+    p.root.top = top0
+    while ready:
+        n = ready.pop(0)
+        for _, c in order_kids_p(n, sz):
+            c.top = max(c.top, n.bottom + GAP_Y)
+            indeg[c.uid] -= 1
+            if indeg[c.uid] == 0:
+                ready.append(c)
+
+    # x: lanes, by footprint packing. Entries are (lane, y0, y1).
+    claimed = set()
+    joins = []
+
+    def free(entries, add):
+        for la, a0, a1 in add:
+            for lb, b0, b1 in entries:
+                if la == lb and a0 < b1 + 6 and b0 < a1 + 6:
+                    return False
+        return True
+
+    def fp(n):
+        claimed.add(n.uid)
+        n.rel = 0
+        entries = [(0, n.top, n.bottom)]
+        members = [n]
+        for idx, (lb, c) in enumerate(order_kids_p(n, sz)):
+            if c.uid in claimed:
+                joins.append((n, c, lb))
+                continue
+            sub_entries, sub_members = fp(c)
+            if idx == 0:
+                k = 0
+                edge = [(0, n.bottom, c.top)]
+            else:
+                cy = n.top + n.h / 2
+                k = 1
+                while True:
+                    edge = [(j, cy - 2, cy + 2) for j in range(1, k)] + [(k, cy - 2, c.top)]
+                    shifted = [(la + k, a0, a1) for la, a0, a1 in sub_entries]
+                    if free(entries, shifted + edge):
+                        break
+                    k += 1
+            for m in sub_members:
+                m.rel += k
+            entries += [(la + k, a0, a1) for la, a0, a1 in sub_entries] + edge
+            members += sub_members
+        return entries, members
+
+    entries, members = fp(p.root)
+    lo = min(m.rel for m in members)
+    for m in nodes:
+        m.lane = m.rel - lo
+        m.x = m.lane * PITCH + (PITCH - m.w) / 2
+        m.y = m.top
+    p.nodes = nodes
+    p.lanes = max(m.lane for m in nodes) + 1
+    p.height = max(m.bottom for m in nodes)
+
+    # Edges.
+    p.edges = []
+    rects = [(m.x, m.y, m.w, m.h, m) for m in nodes]
+
+    def clear(pts, skip):
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            sx0, sx1 = sorted((x0, x1))
+            sy0, sy1 = sorted((y0, y1))
+            for rx, ry, rw, rh, m in rects:
+                if m in skip:
+                    continue
+                if sx0 < rx + rw + 3 and rx - 3 < sx1 and sy0 < ry + rh + 3 and ry - 3 < sy1:
+                    return False
+        return True
+
+    cut = []
+    join_set = {(s.uid, c.uid, lb) for s, c, lb in joins}
+    for n in nodes:
+        kids = order_kids_p(n, sz)
+        for idx, (lb, c) in enumerate(kids):
+            if (n.uid, c.uid, lb) in join_set:
+                continue
+            p.edges.append((n, c, lb, primary_route(n, c, idx)))
+        lb_back = getattr(n, "loop_back", None)
+        if lb_back is not None and lb_back.uid in seen:
+            p.edges.append((n, lb_back, None, loop_back_route(n, lb_back)))
+    for s, t, lb in joins:
+        side = (s.kind in ("decision", "loop") and lb is not None
+                and order_kids_p(s, sz)[0][1] is not t)
+        for pts in join_routes(s, t, side):
+            if clear(pts, {s, t}):
+                p.edges.append((s, t, lb, pts))
+                break
+        else:
+            cut.append(t)
+    return cut
+
+
+def order_kids_p(n, sz):
+    kids = list(n.pkids)
+    if n.kind == "loop":
+        body = [("Yes", n.body)] if n.body is not None else []
+        return body + kids
+    if n.kind != "decision" or len(kids) < 2:
+        return kids
+    return sorted(kids, key=lambda kv: (-sz(kv[1]), kv[0] != "No"))
+
+
+def cx(n):
+    return n.x + n.w / 2
+
+
+def primary_route(n, c, idx):
+    if idx == 0:
+        return [(cx(n), n.bottom), (cx(n), c.y)]
+    cy = n.y + n.h / 2
+    return [(n.x + n.w, cy), (cx(c), cy), (cx(c), c.y)]
+
+
+def join_routes(s, t, side):
+    """Candidate routes for a join, best first. A side exit runs straight
+    across and drops onto the target, merging with its incoming line; else
+    it drops in the gutter. A bottom exit drops to a merge line just above
+    the target."""
+    my = t.y - 14
+    if side:
+        cy = s.y + s.h / 2
+        if cx(t) > s.x + s.w:
+            yield [(s.x + s.w, cy), (cx(t), cy), (cx(t), t.y)]
+        gx = s.lane * PITCH + PITCH - 4
+        yield [(s.x + s.w, cy), (gx, cy), (gx, my), (cx(t), my), (cx(t), t.y)]
+    else:
+        yield [(cx(s), s.bottom), (cx(s), my), (cx(t), my), (cx(t), t.y)]
+
+
+def loop_back_route(last, loop):
+    gx = loop.lane * PITCH + 6
+    return [(cx(last), last.bottom), (cx(last), last.bottom + 12), (gx, last.bottom + 12),
+            (gx, loop.y - 12), (cx(loop), loop.y - 12), (cx(loop), loop.y)]
+
+
+# ── state pagination ─────────────────────────────────────────────────────
+
+
+def build_state(model):
+    events = build_events(model)
+    for _, h in events:
+        share_tails(h)
+        group_boxes(h)
+    roots = {}  # uid -> Piece
+    pieces = []
+    for on, h in events:
+        pc = Piece(h, on)
+        roots[h.uid] = pc
+        pieces.append(pc)
+    limit = AREA_H - HEADER_H - 25
+    changed = True
+    while changed:
+        changed = False
+        owner = {}
+        for pc in list(pieces):
+            cut = layout_piece(pc, roots)
+            if not cut and pc.height > limit:
+                edge = limit - CONN_H - GAP_Y
+                cut = []
+                for n in pc.nodes:
+                    for _, c in n.pkids:
+                        if c.kind == "conn_out" or c.bottom <= edge or n.bottom > edge:
+                            continue
+                        # Never strand a lone terminal: cut above its parent.
+                        if c.kind == "term" and n is not pc.root and n.kind != "head":
+                            c = n
+                        if c not in cut:
+                            cut.append(c)
+                if not cut:
+                    raise RuntimeError(f"{pc.event}: cannot cut to fit a page")
+            # A node reached from two pieces must start a piece of its own.
+            for n in pc.nodes:
+                if n.kind == "conn_out" or n is pc.root:
+                    continue
+                if owner.setdefault(n.uid, pc) is not pc:
+                    cut.append(n)
+            for c in cut:
+                if c.uid not in roots:
+                    np_ = Piece(c, pc.event)
+                    roots[c.uid] = np_
+                    pieces.append(np_)
+                    changed = True
+    return events, pieces, roots
+
+
+def paginate(events, pieces, roots):
+    """Pack pieces left to right onto pages, each event column followed by
+    its continuations in reading order, so a continuation sits beside its
+    source whenever it fits."""
+    def width(pc):
+        return pc.lanes * PITCH
+
+    seq, seen = [], set()
+
+    def emit(pc):
+        if id(pc) in seen:
+            return
+        seen.add(id(pc))
+        seq.append(pc)
+        stubs = sorted((n for n in pc.nodes if n.kind == "conn_out"),
+                       key=lambda n: (n.top, n.lane))
+        for n in stubs:
+            emit(roots[n.ref.uid])
+
+    for pc in pieces:
+        if not pc.cont:
+            emit(pc)
+
+    # Room left after the margins and the bus's off-page connector.
+    usable = AREA_W - 2 * PIECE_GAP - CONN_H - 50
+    pages, page, used = [], [], 0.0
+    for pc in seq:
+        w = width(pc)
+        if page and used + PIECE_GAP + w > usable:
+            pages.append(page)
+            page, used = [], 0.0
+        used += (PIECE_GAP if page else 0.0) + w
+        page.append(pc)
+    if page:
+        pages.append(page)
+    for i, page in enumerate(pages, 1):
+        for pc in page:
+            pc.page = i
+            pc.src_pages = set()
+    for pc in seq:
+        for n in pc.nodes:
+            if n.kind == "conn_out":
+                roots[n.ref.uid].src_pages.add(pc.page)
+    letter = 0
+    for i, page in enumerate(pages, 1):
+        for pc in page:
+            pc.page = i
+            if pc.cont:
+                pc.letter = chr(ord("A") + letter) if letter < 26 else f"A{chr(ord('A') + letter - 26)}"
+                letter += 1
+    return pages
+
+
+# ── drawing ──────────────────────────────────────────────────────────────
+
+
+class Palette:
+    def __init__(self):
+        nodes, _, self.resources = rgs.load(PALETTE)
+        self.refid = {n.labels[0]["text"]: n.refid for n in nodes.values() if n.labels}
+        self.shape = {n.labels[0]["text"]: n.shape for n in nodes.values() if n.labels}
+
+
+def draw_symbol(out, pal, n, ox, oy, sizes):
+    node = rgs.Node()
+    node.id = f"u{n.uid}"
+    node.x, node.y, node.w, node.h = n.x + ox, n.y + oy, n.w, n.h
+    node.refid = pal.refid.get(n.shape)
+    node.shape = pal.shape.get(n.shape)
+    lines = wrapped(n)
+    inner = n.w * inner_share(n)
+    th = len(lines) * LINE
+    node.labels = [{
+        "text": "\n".join(lines),
+        "x": (n.w - inner) / 2,
+        "y": (n.h - th) / 2 - TEXT * 0.2,
+        "w": inner + 4,
+        "size": TEXT,
+    }]
+    sizes += rgs.draw_nodes(out, {node.id: node}, pal.resources)
+
+
+CIRCLE_R = 16.0
+
+
+def circle(out, cxv, top, label, sizes):
+    """In-page connector: a small circle with the continuation's letter."""
+    cy = top + CIRCLE_R
+    out.append(
+        f'<circle cx="{fnum(cxv)}" cy="{fnum(cy)}" r="{fnum(CIRCLE_R)}" '
+        'fill="#FFFFFF" stroke="#000000"/>'
+    )
+    out.append(
+        f'<text x="{fnum(cxv)}" y="{fnum(cy + TEXT * 0.35)}" font-size="{fnum(TEXT)}" '
+        f'text-anchor="middle">{esc(label)}</text>'
+    )
+    sizes.append(TEXT)
+
+
+def connector(out, cxv, top, lines, sizes, down=True):
+    w, h = CONN_W, CONN_H
+    x0, x1, yb = cxv - w / 2, cxv + w / 2, top + h * 0.62
+    out.append(
+        f'<polygon points="{fnum(x0)},{fnum(top)} {fnum(x1)},{fnum(top)} '
+        f'{fnum(x1)},{fnum(yb)} {fnum(cxv)},{fnum(top + h)} {fnum(x0)},{fnum(yb)}" '
+        'fill="#FFFFFF" stroke="#000000"/>'
+    )
+    for i, t in enumerate(lines):
+        out.append(
+            f'<text x="{fnum(cxv)}" y="{fnum(top + 16 + i * LINE)}" font-size="{fnum(TEXT)}" '
+            f'text-anchor="middle">{esc(t)}</text>'
+        )
+        sizes.append(TEXT)
+
+
+def connector_right(out, left, cy, label, sizes):
+    w, h = CONN_H, CONN_W
+    xb = left + w * 0.62
+    y0, y1 = cy - h / 2, cy + h / 2
+    out.append(
+        f'<polygon points="{fnum(left)},{fnum(y0)} {fnum(xb)},{fnum(y0)} '
+        f'{fnum(left + w)},{fnum(cy)} {fnum(xb)},{fnum(y1)} {fnum(left)},{fnum(y1)}" '
+        'fill="#FFFFFF" stroke="#000000"/>'
+    )
+    tx = left + w * 0.4
+    out.append(
+        f'<text x="{fnum(tx)}" y="{fnum(cy)}" font-size="{fnum(TEXT)}" text-anchor="middle" '
+        f'dominant-baseline="central" transform="rotate(-90 {fnum(tx)} {fnum(cy)})">'
+        f"{esc(label)}</text>"
+    )
+    sizes.append(TEXT)
+
+
+def path(out, pts, arrow=True):
+    d = "M " + " L ".join(f"{fnum(x)} {fnum(y)}" for x, y in pts)
+    out.append(
+        f'<path d="{d}" fill="none" stroke="#000000" stroke-width="1"'
+        + (' marker-end="url(#arrow)"' if arrow else "") + "/>"
+    )
+
+
+def branch_label(out, pts, lb, sizes):
+    if not lb:
+        return
+    (x0, y0), (x1, y1) = pts[0], pts[1]
+    if abs(y1 - y0) > abs(x1 - x0):  # leaves downwards
+        x, y, anchor = x0 + 5, y0 + 13, "start"
+    else:
+        x, y, anchor = x0 + 6, y0 - 5, "start"
+    out.append(
+        f'<text x="{fnum(x)}" y="{fnum(y)}" font-size="{fnum(TEXT)}" text-anchor="{anchor}" '
+        f'stroke="#FFFFFF" stroke-width="3" paint-order="stroke">{esc(lb)}</text>'
+    )
+    sizes.append(TEXT)
+
+
+def render_page(pal, model, pages, idx, roots):
+    page = pages[idx - 1]
+    out, sizes = [], []
+    machine = MACHINE_NAMES.get(model["machine"], model["machine"])
+    state_name = STATE_NAMES.get(model["state"], (None, model["state"]))[1]
+    title = f"{machine} {state_name} State"
+    events_page = any(not pc.cont for pc in page)
+
+    # Place pieces.
+    x = 0.0
+    oy = HEADER_H if events_page else 70.0
+    offs = {}
+    for pc in page:
+        offs[id(pc)] = x
+        x += pc.lanes * PITCH + PIECE_GAP
+    right = x - PIECE_GAP
+
+    for pc in page:
+        ox = offs[id(pc)]
+        for s, t, lb, pts in pc.edges:
+            q = [(a + ox, b + oy) for a, b in pts]
+            path(out, q)
+            if s.kind in ("decision", "loop"):
+                branch_label(out, q, lb, sizes)
+        for n in pc.nodes:
+            if n.kind == "conn_out":
+                tgt = roots[n.ref.uid]
+                if tgt.page == idx:
+                    circle(out, cx(n) + ox, n.y + oy, tgt.letter, sizes)
+                else:
+                    connector(out, cx(n) + ox, n.y + oy, [f"Page {tgt.page}", tgt.letter], sizes)
+            else:
+                draw_symbol(out, pal, n, ox, oy, sizes)
+        if pc.cont:
+            r = pc.root
+            if pc.src_pages == {idx}:
+                circle(out, cx(r) + ox, oy, pc.letter, sizes)
+                path(out, [(cx(r) + ox, oy + 2 * CIRCLE_R), (cx(r) + ox, r.y + oy)])
+            else:
+                connector(out, cx(r) + ox, oy, [f"Page {idx}", pc.letter], sizes)
+                path(out, [(cx(r) + ox, oy + CONN_H), (cx(r) + ox, r.y + oy)])
+
+    head_top = oy - 46.0
+    if events_page:
+        bus_y = oy - 28.0
+        heads = [cx(pc.root) + offs[id(pc)] for pc in page if not pc.cont]
+        first = heads[0]
+
+        def has_events(i):
+            return any(not pc.cont for pc in pages[i - 1])
+
+        prev_ev = next((i for i in range(idx - 1, 0, -1) if has_events(i)), None)
+        next_ev = next((i for i in range(idx + 1, len(pages) + 1) if has_events(i)), None)
+        sym_y = bus_y - 30 - 48
+        if prev_ev is None:
+            st = N("term", [state_label(model["state"])], "State")
+            st.w, st.h = BOX_W, 48.0
+            st.x, st.y = first - BOX_W / 2, sym_y
+            draw_symbol(out, pal, st, 0, 0, sizes)
+            path(out, [(first, sym_y + 48), (first, bus_y)], arrow=False)
+            sym_cy = sym_y + 24
+        else:
+            connector(out, first, sym_y - 8, [f"Page {idx}"], sizes)
+            path(out, [(first, sym_y - 8 + CONN_H), (first, bus_y)], arrow=False)
+            sym_cy = sym_y + 20
+        for hx in heads:
+            path(out, [(hx, bus_y), (hx, oy)])
+        left_x = min(offs[id(pc)] for pc in page)
+        if next_ev is not None:
+            end = right + 20
+            path(out, [(first, bus_y), (end, bus_y), (end, sym_cy), (end + 24, sym_cy)])
+            connector_right(out, end + 24, sym_cy, f"Page {next_ev}", sizes)
+            right = end + 24 + CONN_H
+        else:
+            path(out, [(first, bus_y), (heads[-1], bus_y)], arrow=False)
+        head_top = sym_cy - TITLE_SIZE
+        tw = rgs.est_width(title, TITLE_SIZE)
+        if first - CONN_W / 2 - left_x > tw + 40:
+            # Continuations on the left leave room above them.
+            title_x = left_x + tw / 2
+        else:
+            title_x = max((left_x + right) / 2, first + BOX_W / 2 + 30 + tw / 2)
+        title_y = sym_cy + TITLE_SIZE * 0.35
+    else:
+        title_x = max(right / 2, rgs.est_width(title, TITLE_SIZE) / 2)
+        title_y = 30.0
+        head_top = 0.0
+    out.append(
+        f'<text x="{fnum(title_x)}" y="{fnum(title_y)}" font-size="{fnum(TITLE_SIZE)}" '
+        f'text-anchor="middle">{esc(title)}</text>'
+    )
+    sizes.append(TITLE_SIZE)
+    right = max(right, title_x + rgs.est_width(title, TITLE_SIZE) / 2)
+
+    bottom = max(pc.height for pc in page) + oy
+    min_x, min_y = -PIECE_GAP, head_top - 20
+    w = max(right + PIECE_GAP - min_x, 1.0)
+    h = bottom + 20 - min_y
+    # Fixed scale: every page at MM_PER_UNIT, top-left aligned in the margin.
+    vb_w, vb_h = PAGE_W_MM / MM_PER_UNIT, PAGE_H_MM / MM_PER_UNIT
+    vb_x = min_x - (PAGE_MARGIN_MM / MM_PER_UNIT)
+    vb_y = min_y - (PAGE_MARGIN_MM / MM_PER_UNIT)
+    overflow = w > AREA_W + 1 or h > AREA_H + 1
+    svg = [
+        f'<svg xmlns="{rgs.SVGNS}" width="{fnum(PAGE_W_MM)}mm" height="{fnum(PAGE_H_MM)}mm" '
+        f'viewBox="{fnum(vb_x)} {fnum(vb_y)} {fnum(vb_w)} {fnum(vb_h)}" '
+        f'font-family="{rgs.FONT_FAMILY}">',
+        rgs.ARROW_DEFS,
+        f'<rect x="{fnum(vb_x)}" y="{fnum(vb_y)}" width="{fnum(vb_w)}" '
+        f'height="{fnum(vb_h)}" fill="#FFFFFF"/>',
+    ] + out + ["</svg>"]
+    return "\n".join(svg) + "\n", min(sizes), overflow, (w, h)
+
+
+# ── checks ───────────────────────────────────────────────────────────────
+
+
+def model_paths(model):
+    """The transcription's paths, as comparable tuples."""
+    def steps(path):
+        out = []
+        for s in path:
+            if "action" in s:
+                out.append(("a", s["action"], s["kind"]))
+            elif "decision" in s:
+                out.append(("d", s["decision"], s["branch"]))
+            else:
+                out.append(("l", s["loop_while"], tuple(steps(s["body"]))))
+        return out
+    return sorted((t["on"], tuple(steps(t["path"])), t["next"]) for t in model["transitions"])
+
+
+def drawn_paths(events, roots, model):
+    """Every path through the drawn symbols, following connectors."""
+    found = []
+
+    def step_of(n):
+        if n.kind == "box":
+            return list(n.steps)
+        return []
+
+    def go(n, acc, on):
+        if n.kind == "conn_out":
+            go(n.ref, acc, on)
+            return
+        if n.kind == "term":
+            found.append((on, tuple(acc), n.next_state))
+            return
+        acc = acc + step_of(n)
+        if n.kind == "loop":
+            body, b = [], n.body
+            while b is not None:
+                body += b.steps
+                b = b.kids[0][1] if b.kids else None
+            acc = acc + [("l", n.loop_test, tuple(body))]
+            for lb, c in n.pkids:
+                go(c, acc, on)
+            return
+        for lb, c in n.pkids:
+            if n.kind == "decision":
+                go(c, acc + [("d", n.key[1], lb)], on)
+            else:
+                go(c, acc, on)
+
+    for on, h in events:
+        go(h, [], on)
+    return sorted(found)
+
+
+def check(model, events, pieces, roots, pages, results):
+    errors, notes = [], []
+    want, got = model_paths(model), drawn_paths(events, roots, model)
+    if want != got:
+        missing = [p for p in want if p not in got]
+        extra = [p for p in got if p not in want]
+        errors.append(f"drawn paths differ from the transcription: "
+                      f"{len(missing)} missing, {len(extra)} extra")
+    for i, page in enumerate(pages, 1):
+        svg, min_size, overflow, (w, h) = results[i - 1]
+        pt = min_size * MM_PER_UNIT / PT_MM
+        if pt < MIN_FONT_PT - 1e-6:
+            errors.append(f"page {i}: text {pt:.1f} pt")
+        if overflow:
+            errors.append(f"page {i}: content {w:.0f}x{h:.0f} exceeds the page")
+        for pc in page:
+            boxes = [(n.x, n.y, n.w, n.h) for n in pc.nodes]
+            for a in range(len(boxes)):
+                for b in range(a + 1, len(boxes)):
+                    if rgs.rects_intersect(boxes[a], boxes[b]):
+                        errors.append(f"page {i}: symbols overlap in {pc.event}")
+    for pc in pieces:
+        if pc.cont:
+            notes.append(f"{pc.event}: continued on page {pc.page} ({pc.letter}) "
+                         f"from '{' '.join(pc.root.lines)[:40]}'")
+    return errors, notes
+
+
+# ── driver ───────────────────────────────────────────────────────────────
+
+
+def render_state(yaml_path, out_dir, pal):
+    model = read_sdl_yaml(yaml_path)
+    events, pieces, roots = build_state(model)
+    pages = paginate(events, pieces, roots)
+    results = [render_page(pal, model, pages, i, roots) for i in range(1, len(pages) + 1)]
+    errors, notes = check(model, events, pieces, roots, pages, results)
+    fig = re.search(r"figure:\s*(\S+)", yaml_path.read_text())
+    fig = fig.group(1) if fig else yaml_path.stem
+    written = []
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for i, (svg, *_rest) in enumerate(results):
+        name = f"{fig}{chr(ord('a') + i)}.svg"
+        (out_dir / name).write_text(svg)
+        written.append(name)
+    return written, errors, notes
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("states", nargs="*", help="yaml stems, e.g. timer_recovery")
+    ap.add_argument("-o", "--out", type=Path, help="output directory")
+    args = ap.parse_args()
+    ydir = REPO / "spec-sdl" / "v2.2-errata" / "data-link" / "yaml"
+    out_dir = args.out or REPO / "spec-sdl" / "v2.2-errata" / "data-link" / "svg" / "pages"
+    stems = args.states or sorted(p.name[:-9] for p in ydir.glob("*.sdl.yaml")
+                                  if not p.name.startswith("subroutines"))
+    pal = Palette()
+    rc = 0
+    for stem in stems:
+        written, errors, notes = render_state(ydir / f"{stem}.sdl.yaml", out_dir, pal)
+        print(f"{stem}: {len(written)} pages ({written[0]}..{written[-1]})")
+        for n in notes:
+            print(f"  note: {n}")
+        for e in errors:
+            print(f"  error: {e}", file=sys.stderr)
+            rc = 1
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())
