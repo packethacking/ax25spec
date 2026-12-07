@@ -80,6 +80,14 @@
 # for the two new guard:No discard transitions; the pre-#40
 # ..._no_no_no_no entry (the REJ arm) described a different path.
 
+#
+# 2026-12-07: CORRECTION APPLIED (#47): the stored-I-frame drain loop in the
+# three in-sequence I-received arms (t22_i_received_yes_yes_yes_no_yes_yes,
+# ..._no_yes_no_no and ..._no_yes_no_yes) now reads "V(r) := V(r) + 1", as
+# the same loop on figc4.4 does; the figure drew "V(r) := V(r) - 1". Label
+# change on one processing box only: no node, edge or decision added or
+# removed, so no transition id moved.
+
 pinned_refs:
   linbpq:
     repo: https://github.com/M0LTE/linbpq
@@ -919,6 +927,19 @@ transitions:
       note: "OWN_RX_BUSY: ax25_std_enquiry_response only if pf, then break — no V(r) advance"
   t22_i_received_yes_yes_yes_no_yes_yes:
     notes: >-
+      ERRATUM (#47): the drain loop body advances V(r) ("V(r) := V(r) + 1"),
+      as the figc4.4 loop does; the figure drew "V(r) := V(r) - 1", which
+      undoes the pre-loop increment, leaves V(r) on a delivered sequence
+      number after the first drained frame, and lets the peer's next
+      retransmission be delivered upward a second time. Evidence: ax25sdl
+      explorer calibration row d47-k2 (k=2, A sends 1 frame, B sends 3, SREJ,
+      drops: A delivers b1 twice; CalibrationTests
+      Defect47_At_K2_Fires_With_Every_Invariant_On); direwolf
+      i_frame_continued advances vr after each drained frame and never
+      decrements; linbpq PROC_I_FRAME replays RXFRAMES[] forward; 6.4.2.1
+      (the receiver "increments its receive state variable") and 6.4.4.2
+      (retained frames delivered "in sequence number order").
+
       I frame, N(R) ok, own NOT busy, N(s)==V(r) (in sequence), P=1: deliver
       (V(r)++, clear reject exception, decrement sreject exception, DL-DATA
       indication), drain any stored in-sequence frames, then F:=1/N(r):=V(r)/RR/
@@ -954,6 +975,9 @@ transitions:
       note: "in-sequence delivery then replays stored RXFRAMES[] (resequencing); P-bit → SEND_RR_RESP"
   t22_i_received_yes_yes_yes_no_yes_no_no:
     notes: >-
+      ERRATUM (#47): drain loop body advances V(r) ("V(r) := V(r) + 1", was
+      "- 1"); see t22_i_received_yes_yes_yes_no_yes_yes for the evidence.
+
       In-sequence I frame, own not busy, P=0, no ack pending: deliver + drain
       stored, then set ack pending + LM-SEIZE request (arrange a deferred ack).
       AGREEMENT on the deferred-ack intent. DIVERGENCE on mechanism: direwolf
@@ -983,6 +1007,9 @@ transitions:
       note: "ns==vr, !pf, !ACK_PENDING: set ACK_PENDING + ax25_start_t2timer (T2 = deferred-ack analogue of LM-SEIZE)"
   t22_i_received_yes_yes_yes_no_yes_no_yes:
     notes: >-
+      ERRATUM (#47): drain loop body advances V(r) ("V(r) := V(r) + 1", was
+      "- 1"); see t22_i_received_yes_yes_yes_no_yes_yes for the evidence.
+
       In-sequence I frame, own not busy, P=0, ack ALREADY pending: deliver +
       drain stored, then nothing more (the pending ack will batch). direwolf/
       linux take the no-op tail; rax25 returns after setting/leaving ack pending.
