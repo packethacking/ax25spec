@@ -584,9 +584,9 @@ transitions:
   t14_frmr_received:
     notes: 'FRMR while negotiating v2.2 — peer is v2.0 (or pre-2.2 in v2.0
 
-      mode), so re-initialise timers, run the Establish Data Link
+      mode), so re-initialise timers, force v2.0, run the Establish Data Link
 
-      subroutine, force v2.0, and fall to AwaitingConnection (state 1).
+      subroutine, and fall to AwaitingConnection (state 1).
 
 
       Only direwolf implements this — with its own erratum at 5047

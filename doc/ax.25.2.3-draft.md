@@ -2883,7 +2883,7 @@ Known disagreements between the text and the figures are recorded in the [issue 
 | UA \[lower\] | F == 1? No | DL-ERROR.Indication (D) \[upper\] | 5 Awaiting V2.2 Connection (unchanged) |
 | Timer T1 Expiry \[lower\] | RC == N2? Yes | Discard Frame Queue<br>DL-ERROR.Indication (G) \[upper\]<br>DL-DISCONNECT.Indication \[upper\] | 0 Disconnected |
 | Timer T1 Expiry \[lower\] | RC == N2? No | RC := RC + 1<br>SABME (P = 1) \[lower\]<br>Select T1 Value \[subroutine\]<br>Start T1 | 5 Awaiting V2.2 Connection (unchanged) |
-| FRMR \[lower\] |  | SRT := Initial Default<br>T1V := 2 \* SRT<br>Establish Data Link \[subroutine\]<br>Set Layer 3 Initiated<br>Set Version 2.0 | 1 Awaiting Connection |
+| FRMR \[lower\] |  | SRT := Initial Default<br>T1V := 2 \* SRT<br>Set Version 2.0<br>Establish Data Link \[subroutine\]<br>Set Layer 3 Initiated | 1 Awaiting Connection |
 | SABME \[lower\] |  | F := P<br>UA \[lower\] | 5 Awaiting V2.2 Connection (unchanged) |
 | SABM \[lower\] |  | F := P<br>UA \[lower\]<br>Set Version 2.0 | 1 Awaiting Connection |
 | DISC \[lower\] |  | F := P<br>DM \[lower\] | 5 Awaiting V2.2 Connection (unchanged) |
