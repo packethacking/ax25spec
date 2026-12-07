@@ -28,7 +28,7 @@
 #   t23_dl_unit_data_request              → t04_dl_unit_data_request
 #   t25_dl_flow_off_when_already_busy     → t05_dl_flow_off_request_yes
 #   t24_dl_flow_off_when_not_busy         → t05_dl_flow_off_request_no
-#     (2026-09-10, #43: the action stack moved from the _yes to the _no arm;
+#     (2026-12-07, #43: the action stack moved from the _yes to the _no arm;
 #     the two rows above still name the right ids, their content swapped.)
 #   t28_dl_flow_on_when_not_busy          → t06_dl_flow_on_request_no
 #   t27_dl_flow_on_when_busy_and_t1_running    → t06_dl_flow_on_request_yes_yes
@@ -358,12 +358,11 @@ transitions:
       traces/dl-flow-off-sets-busy.trace.yaml (expected_failure on #43;
       expects own_receiver_busy true and an RNR response carrying V(r));
       packet.net quirk Ax25Spec43DlFlowOffEntersBusy (default on; inverts
-      the own_receiver_busy guard for DL_FLOW_OFF_request only). No
-      implementation corroboration exists: neither direwolf
-      (src/ax25_link.c: "dl_flow_off - not implemented", "we currently
-      don't have a way to set own_receiver_busy") nor linbpq exposes the
-      primitive, so the fix rests on the prose, the figure contradicting
-      its own primitive and the DL-FLOW-ON symmetry.
+      the own_receiver_busy guard for DL_FLOW_OFF_request only). The July
+      1998 edition (PDF page 104, Figure C4.5 there) draws the action
+      stack on the No arm, so this restores the original drawing. No
+      implementation exercises it: neither direwolf (src/ax25_link.c:
+      "dl_flow_off - not implemented") nor linbpq exposes the primitive.
     references:
     - source: spec_prose
       cite: §6.4.10
@@ -398,7 +397,7 @@ transitions:
       Defect43_Note_The_Busy_Arms_Emit_RNR_And_RR_Without_N_r_Staging: the
       interpreter treats an emission without a staged N(r) as a machine
       error, so the arm had to be made executable in the same change that
-      makes it reachable. Every implementation sends N(r) = V(r) here.
+      makes it reachable. 4.2.2.5 requires N(R) = V(R) before any S frame.
     references: []
   t06_dl_flow_on_request_yes_no:
     notes: >-
@@ -410,7 +409,7 @@ transitions:
       Defect43_Note_The_Busy_Arms_Emit_RNR_And_RR_Without_N_r_Staging: the
       interpreter treats an emission without a staged N(r) as a machine
       error, so the arm had to be made executable in the same change that
-      makes it reachable. Every implementation sends N(r) = V(r) here.
+      makes it reachable. 4.2.2.5 requires N(R) = V(R) before any S frame.
     references:
     - source: linbpq
       path: L2Code.c

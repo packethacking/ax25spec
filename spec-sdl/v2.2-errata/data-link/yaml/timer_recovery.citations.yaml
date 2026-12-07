@@ -258,12 +258,11 @@ transitions:
       traces/dl-flow-off-sets-busy.trace.yaml (expected_failure on #43;
       expects own_receiver_busy true and an RNR response carrying V(r));
       packet.net quirk Ax25Spec43DlFlowOffEntersBusy (default on; inverts
-      the own_receiver_busy guard for DL_FLOW_OFF_request only). No
-      implementation corroboration exists: neither direwolf
-      (src/ax25_link.c: "dl_flow_off - not implemented", "we currently
-      don't have a way to set own_receiver_busy") nor linbpq exposes the
-      primitive, so the fix rests on the prose, the figure contradicting
-      its own primitive and the DL-FLOW-ON symmetry. figc4.5 copy of the figc4.4
+      the own_receiver_busy guard for DL_FLOW_OFF_request only). The July
+      1998 edition (PDF page 104, Figure C4.5 there) draws the action
+      stack on the No arm, so this restores the original drawing. No
+      implementation exercises it: neither direwolf (src/ax25_link.c:
+      "dl_flow_off - not implemented") nor linbpq exposes the primitive. figc4.5 copy of the figc4.4
       column, with RNR Response (F = 0); same swap, same staging box.
 
       DL-FLOW-OFF when not already busy: set own-receiver-busy, send RNR(F=0),
@@ -306,7 +305,7 @@ transitions:
       Defect43_Note_The_Busy_Arms_Emit_RNR_And_RR_Without_N_r_Staging: the
       interpreter treats an emission without a staged N(r) as a machine
       error, so the arm had to be made executable in the same change that
-      makes it reachable. Every implementation sends N(r) = V(r) here.
+      makes it reachable. 4.2.2.5 requires N(R) = V(R) before any S frame.
 
       DL-FLOW-ON when busy and T1 not running: clear own-receiver-busy, RR(P=0),
       clear ack pending, Stop T3 / Start T1. Same divergence as t05 — busy is
@@ -334,7 +333,7 @@ transitions:
       Defect43_Note_The_Busy_Arms_Emit_RNR_And_RR_Without_N_r_Staging: the
       interpreter treats an emission without a staged N(r) as a machine
       error, so the arm had to be made executable in the same change that
-      makes it reachable. Every implementation sends N(r) = V(r) here.
+      makes it reachable. 4.2.2.5 requires N(R) = V(R) before any S frame.
     references: []
   t07_dl_connect_request:
     notes: >-
