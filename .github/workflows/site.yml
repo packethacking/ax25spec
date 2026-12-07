@@ -24,6 +24,8 @@ jobs:
   build:
     name: build the draft site and PDF
     runs-on: ubuntu-latest
+    outputs:
+      pdf_url: ${{ steps.pdf.outputs.artifact-url }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -34,6 +36,14 @@ jobs:
           sudo apt-get install -y -q pandoc fonts-liberation fonts-ibm-plex
       - name: build
         run: python3 tools/publish/build_site.py --pdf --out build/site
+      - name: upload the PR preview PDF
+        if: github.event_name == 'pull_request'
+        id: pdf
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/site/ax.25.2.3-draft.pdf
+          archive: false
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: draft-site
@@ -42,6 +52,17 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: build/site
+
+  preview:
+    name: link the draft PDF on the PR
+    if: github.event_name == 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: draft-pdf-pr-${{ github.event.pull_request.number }}
+      url: ${{ needs.build.outputs.pdf_url }}
+    steps:
+      - run: echo "The PR deployment links to the draft PDF."
 
   deploy:
     name: publish to GitHub Pages
