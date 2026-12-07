@@ -937,7 +937,7 @@ transitions:
       Defect47_At_K2_Fires_With_Every_Invariant_On); direwolf
       i_frame_continued advances vr after each drained frame and never
       decrements; linbpq PROC_I_FRAME replays RXFRAMES[] forward; 6.4.2.1
-      (the receiver "increments its receive state variable") and 6.4.4.2
+      (the receiver increments its receive state variable) and 4.4.4
       (retained frames delivered "in sequence number order").
 
       I frame, N(R) ok, own NOT busy, N(s)==V(r) (in sequence), P=1: deliver
