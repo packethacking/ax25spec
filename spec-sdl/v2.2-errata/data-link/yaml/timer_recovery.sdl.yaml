@@ -247,9 +247,6 @@ transitions:
     on_kind: signal_upper
     path:
       - { decision: dl_flow_off_own_receiver_busy, branch: Yes }
-      - { action: Set Own Receiver Busy, kind: processing }
-      - { action: RNR Response (F = 0), kind: signal_lower }
-      - { action: Clear Acknowledge Pending, kind: processing }
     next: TimerRecovery
     next_label: 4 Timer Recovery
 
@@ -259,6 +256,10 @@ transitions:
     on_kind: signal_upper
     path:
       - { decision: dl_flow_off_own_receiver_busy, branch: No }
+      - { action: Set Own Receiver Busy, kind: processing }
+      - { action: "N(r) := V(r)", kind: processing }
+      - { action: RNR Response (F = 0), kind: signal_lower }
+      - { action: Clear Acknowledge Pending, kind: processing }
     next: TimerRecovery
     next_label: 4 Timer Recovery
 
@@ -269,6 +270,7 @@ transitions:
     path:
       - { decision: dl_flow_on_own_receiver_busy, branch: Yes }
       - { action: Clear Own Receiver Busy, kind: processing }
+      - { action: "N(r) := V(r)", kind: processing }
       - { action: RR Command (P = 0), kind: signal_lower }
       - { action: Clear Acknowledge Pending, kind: processing }
       - { decision: dl_flow_on_t1_running, branch: Yes }
@@ -282,6 +284,7 @@ transitions:
     path:
       - { decision: dl_flow_on_own_receiver_busy, branch: Yes }
       - { action: Clear Own Receiver Busy, kind: processing }
+      - { action: "N(r) := V(r)", kind: processing }
       - { action: RR Command (P = 0), kind: signal_lower }
       - { action: Clear Acknowledge Pending, kind: processing }
       - { decision: dl_flow_on_t1_running, branch: No }
