@@ -977,7 +977,9 @@ The encoding of each PI/PL/PV applicable to AX.25 is detailed in Figure 4.5. Som
 | | | | Unbalanced-ARM-Secondary \* | E | 4 | 0 |
 | | | | Half Duplex | E | 5 | 0/1 |
 | | | | Full Duplex | E | 6 | 0/1 |
-| | | | Reserved \* |   | 7-15 | 0 |
+| | | | Reserved \* | E | 7 | 0 |
+| | | | Byte order helper | E | 8 | 0 |
+| | | | Reserved \* |   | 9-15 | 0 |
 | HDLC Optional Functions | 3 | 3 | 1 Reserved \* | E | 0 | 0 |
 | | | | 2 REJ command/response | E | 1 | 0/1 |
 | | | | 3A SREJ command/response | E | 2 | 0/1 |
@@ -1014,10 +1016,17 @@ Note: that Type E is a bit field and Type B is a numeric field of N octets.
 
 Parameter field elements marked \* are defined in ISO 8885. They are shown for compatibility purposes only and are not needed to negotiate the features of this version of AX.25.
 
+Reserved values should be set per Figure 4.5, but not interpreted by the
+implementation.
+
 The Classes of Procedures parameter field (PI=2) serves to negotiate half- or full duplex:
 - Bit 0 is always a 1.
 - Bits 1 through 4 and 7 through 15 are always a 0.
 - Either Bit 5 (half-duplex) or bit 6 (full duplex), but not both, must be set.
+- Bit 8 MUST be set to 0 in order to help implementations resolve a byte order
+  ambiguity caused by previous versions of the spec. The byte order from Classes
+  of Procedures can also be used to correctly interpret the byte order of HDLC
+  Optional Functions.
 
 If this parameter field is not present, the current values are retained. The default is half-duplex.
 
