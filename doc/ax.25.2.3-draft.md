@@ -2699,10 +2699,10 @@ Known disagreements between the text and the figures are recorded in the [issue 
 | I Frame Pops Off I Frame Queue \[internal\] | Peer Receiver Busy? No<br>V(s) == V(a) + k? No<br>T1 Running? Yes | N(s) := V(s)<br>N(r) := V(r)<br>p := 0<br>I Command \[lower\]<br>V(s) := V(s) + 1<br>Clear Acknowledge Pending | 3 Connected (unchanged) |
 | I Frame Pops Off I Frame Queue \[internal\] | Peer Receiver Busy? No<br>V(s) == V(a) + k? No<br>T1 Running? No | N(s) := V(s)<br>N(r) := V(r)<br>p := 0<br>I Command \[lower\]<br>V(s) := V(s) + 1<br>Clear Acknowledge Pending<br>Stop T3<br>Start T1 | 3 Connected (unchanged) |
 | DL-UNIT-DATA.Request \[upper\] |  | UI Command \[lower\] | 3 Connected (unchanged) |
-| DL-FLOW-OFF.Request \[upper\] | Own Receiver Busy? Yes | Set Own Receiver Busy<br>RNR Response \[lower\]<br>Clear Acknowledge Pending | 3 Connected (unchanged) |
-| DL-FLOW-OFF.Request \[upper\] | Own Receiver Busy? No |  | 3 Connected (unchanged) |
-| DL-FLOW-ON.Request \[upper\] | Own Receiver Busy? Yes<br>T1 Running? Yes | Clear Own Receiver Busy<br>RR Command \[lower\]<br>Clear Acknowledge Pending | 3 Connected (unchanged) |
-| DL-FLOW-ON.Request \[upper\] | Own Receiver Busy? Yes<br>T1 Running? No | Clear Own Receiver Busy<br>RR Command \[lower\]<br>Clear Acknowledge Pending<br>Stop T3<br>Start T1 | 3 Connected (unchanged) |
+| DL-FLOW-OFF.Request \[upper\] | Own Receiver Busy? Yes |  | 3 Connected (unchanged) |
+| DL-FLOW-OFF.Request \[upper\] | Own Receiver Busy? No | Set Own Receiver Busy<br>N(r) := V(r)<br>RNR Response \[lower\]<br>Clear Acknowledge Pending | 3 Connected (unchanged) |
+| DL-FLOW-ON.Request \[upper\] | Own Receiver Busy? Yes<br>T1 Running? Yes | Clear Own Receiver Busy<br>N(r) := V(r)<br>RR Command \[lower\]<br>Clear Acknowledge Pending | 3 Connected (unchanged) |
+| DL-FLOW-ON.Request \[upper\] | Own Receiver Busy? Yes<br>T1 Running? No | Clear Own Receiver Busy<br>N(r) := V(r)<br>RR Command \[lower\]<br>Clear Acknowledge Pending<br>Stop T3<br>Start T1 | 3 Connected (unchanged) |
 | DL-FLOW-ON.Request \[upper\] | Own Receiver Busy? No |  | 3 Connected (unchanged) |
 | DL-CONNECT.Request \[upper\] | Version 2.2? Yes | Discard I Frame Queue<br>Establish Data Link \[subroutine\]<br>Set Layer 3 Initiated | 5 Awaiting V2.2 Connection |
 | DL-CONNECT.Request \[upper\] | Version 2.2? No | Discard I Frame Queue<br>Establish Data Link \[subroutine\]<br>Set Layer 3 Initiated | 1 Awaiting Connection |
@@ -2772,10 +2772,10 @@ Known disagreements between the text and the figures are recorded in the [issue 
 | I Frame Pops Off I Frame Queue \[internal\] | Peer Receiver Busy? No<br>V(s)==V(a)+k? No<br>T1 Running? Yes | N(s) := V(s)<br>N(R) := V(r)<br>P := 0<br>I Command \[lower\]<br>V(s) := V(s) + 1<br>Clear Acknowledge Pending | 4 Timer Recovery (unchanged) |
 | I Frame Pops Off I Frame Queue \[internal\] | Peer Receiver Busy? No<br>V(s)==V(a)+k? No<br>T1 Running? No | N(s) := V(s)<br>N(R) := V(r)<br>P := 0<br>I Command \[lower\]<br>V(s) := V(s) + 1<br>Clear Acknowledge Pending<br>Stop T3<br>Start T1 | 4 Timer Recovery (unchanged) |
 | DL-UNIT-DATA.Request \[upper\] |  | UI Command \[lower\] | 4 Timer Recovery (unchanged) |
-| DL-FLOW-OFF.Request \[upper\] | Own Receiver Busy? Yes | Set Own Receiver Busy<br>RNR Response (F = 0) \[lower\]<br>Clear Acknowledge Pending | 4 Timer Recovery (unchanged) |
-| DL-FLOW-OFF.Request \[upper\] | Own Receiver Busy? No |  | 4 Timer Recovery (unchanged) |
-| DL-FLOW-ON.Request \[upper\] | Own Receiver Busy? Yes<br>T1 Running? Yes | Clear Own Receiver Busy<br>RR Command (P = 0) \[lower\]<br>Clear Acknowledge Pending | 4 Timer Recovery (unchanged) |
-| DL-FLOW-ON.Request \[upper\] | Own Receiver Busy? Yes<br>T1 Running? No | Clear Own Receiver Busy<br>RR Command (P = 0) \[lower\]<br>Clear Acknowledge Pending<br>Stop T3<br>Start T1 | 4 Timer Recovery (unchanged) |
+| DL-FLOW-OFF.Request \[upper\] | Own Receiver Busy? Yes |  | 4 Timer Recovery (unchanged) |
+| DL-FLOW-OFF.Request \[upper\] | Own Receiver Busy? No | Set Own Receiver Busy<br>N(r) := V(r)<br>RNR Response (F = 0) \[lower\]<br>Clear Acknowledge Pending | 4 Timer Recovery (unchanged) |
+| DL-FLOW-ON.Request \[upper\] | Own Receiver Busy? Yes<br>T1 Running? Yes | Clear Own Receiver Busy<br>N(r) := V(r)<br>RR Command (P = 0) \[lower\]<br>Clear Acknowledge Pending | 4 Timer Recovery (unchanged) |
+| DL-FLOW-ON.Request \[upper\] | Own Receiver Busy? Yes<br>T1 Running? No | Clear Own Receiver Busy<br>N(r) := V(r)<br>RR Command (P = 0) \[lower\]<br>Clear Acknowledge Pending<br>Stop T3<br>Start T1 | 4 Timer Recovery (unchanged) |
 | DL-FLOW-ON.Request \[upper\] | Own Receiver Busy? No |  | 4 Timer Recovery (unchanged) |
 | DL-CONNECT.Request \[upper\] |  | Discard I Frame Queue<br>Establish Data Link \[subroutine\]<br>Set Layer 3 Initiated | 4 Timer Recovery (unchanged) |
 | Control Field Error \[lower\] |  | DL-ERROR.Indication (L) \[upper\]<br>Discard I Frame Queue<br>Establish Data Link \[subroutine\]<br>Set Layer 3 Initiated | 4 Timer Recovery (unchanged) |
