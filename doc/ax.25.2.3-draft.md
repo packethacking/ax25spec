@@ -2233,9 +2233,33 @@ etc.) to the Data-link State Machine.
 
 ## C5.3 Internal Operation of the Machine
 
-The Management Data link State Machine handles the negotiation/notification of operational parameters. It uses a single command/response exchange to negotiate the final values of negotiable parameters.
+The Management Data link State Machine handles the negotiation/notification of
+operational parameters. It uses a single command/response exchange to negotiate
+the final values of negotiable parameters. An implementation must respond to XID
+at any time, but if a new set of settings is received, it's implementation
+defined what happens to already established connections.
 
-The station initiating the AX.25 connection will send an XID command after it receives the UA frame. If the other station is using a version of AX.25 earlier than 2.2, it will respond with an FRMR of the XID command, and the default version 2.0 parameters will be used. If the other station is using version 2.2 or better, it will respond with an XID response.
+The station initiating the AX.25 connection MAY send an XID command after it
+receives the UA frame. If the other station is using a version of AX.25 earlier
+than 2.2, it will respond with an FRMR of the XID command, and the default
+version 2.0 parameters will be used. If the other station is using version 2.2
+or better, it will respond with an XID response per normal command-response from
+4.3.3.7. If no XID command response is sent, or if either XID command or
+response does not arrive, then default parameters are used.
+
+An implementation SHOULD cache for a reasonable time the results of an incoming
+XID, for use in establishing a subsequent connection.
+
+An implementation MAY allocate stateful resources in response to an XID command
+or response, for use in establishing a connection. If it does so, it MUST
+respond to that XID in a way which is consistent with the resources allocated,
+and MUST be capable of releasing those resources with no further interactions
+with the peer if a connection is not established. It's implementation defined
+what happens if a connection is established after the resources have freed
+before the connection is established.
+
+During connection establishment, an implementation MAY send XID either before,
+or after SABM(E), both, or neither.
 
 Below is a summary of primitives, states, queues, flags, errors, and timers used in the management data link state machines:
 
