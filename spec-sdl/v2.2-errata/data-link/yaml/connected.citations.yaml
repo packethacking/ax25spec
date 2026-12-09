@@ -1114,7 +1114,7 @@ transitions:
       note: same as no_yes
   t26_i_received_no:
     notes: 'I frame received as a response rather than a command — protocol
-      error. DL-ERROR(O), discard, stay.
+      error. DL-ERROR(S), discard, stay.
       '
     references:
     - source: linbpq

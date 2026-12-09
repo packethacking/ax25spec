@@ -83,4 +83,4 @@ stateDiagram-v2
     Connected --> AwaitingConnection: t26_i_received_yes_yes_no_no<br/>on: I_received<br/>[command and info_field_length_le_N1_and_content_is_octet_aligned and not va_le_nr_le_vs and not version_2_2]<br/>/ →() N(r) Error Recovery
     Connected --> AwaitingV22Connection: t26_i_received_yes_no_yes<br/>on: I_received<br/>[command and not info_field_length_le_N1_and_content_is_octet_aligned and version_2_2]<br/>/ ↑ DL-ERROR Indication (O)<br/>/ →() Establish_Data_Link<br/>/ · Clear Layer 3 Initiated
     Connected --> AwaitingConnection: t26_i_received_yes_no_no<br/>on: I_received<br/>[command and not info_field_length_le_N1_and_content_is_octet_aligned and not version_2_2]<br/>/ ↑ DL-ERROR Indication (O)<br/>/ →() Establish_Data_Link<br/>/ · Clear Layer 3 Initiated
-    Connected --> Connected: t26_i_received_no<br/>on: I_received<br/>[not command]<br/>/ ↑ DL-ERROR Indication (O)<br/>/ · Discard I Frame
+    Connected --> Connected: t26_i_received_no<br/>on: I_received<br/>[not command]<br/>/ ↑ DL-ERROR Indication (S)<br/>/ · Discard I Frame

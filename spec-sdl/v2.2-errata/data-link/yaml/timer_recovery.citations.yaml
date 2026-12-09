@@ -862,11 +862,8 @@ transitions:
       note: "(vs==va false, _) => DlError::I"
   t22_i_received_no:
     notes: >-
-      I frame received as a RESPONSE (Command? = No) in TimerRecovery: protocol
-      error — DL-ERROR(O), discard I frame, stay. DIVERGENCE: rax25's author
-      rejects the spec here — emits DlError::S not O ("not even remotely correct,
-      since O means packet too big") for a non-command I frame, and notes the
-      TimerRecovery (page 96) version has the same unlabelled-yes/no nonsense.
+      An I-frame response in TimerRecovery raises DL-ERROR(S). Discard the
+      frame and enter Connected. rax25 also emits DlError::S for this case.
       direwolf/linux funnel I frames through one handler without this command/
       response error check.
     references:
