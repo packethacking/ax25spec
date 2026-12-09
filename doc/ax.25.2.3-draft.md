@@ -2758,7 +2758,7 @@ Known disagreements between the text and the figures are recorded in the [issue 
 | I \[lower\] | Command? Yes<br>Info Field Length \<= N1 and Content is Octet Aligned? Yes<br>V(a) \<= N(r) \<= V(s)? No<br>Version 2.2? No | N(r) Error Recovery \[subroutine\] | 1 Awaiting Connection |
 | I \[lower\] | Command? Yes<br>Info Field Length \<= N1 and Content is Octet Aligned? No<br>Version 2.2? Yes | DL-ERROR.Indication (O) \[upper\]<br>Establish Data Link \[subroutine\]<br>Clear Layer 3 Initiated | 5 Awaiting V2.2 Connection |
 | I \[lower\] | Command? Yes<br>Info Field Length \<= N1 and Content is Octet Aligned? No<br>Version 2.2? No | DL-ERROR.Indication (O) \[upper\]<br>Establish Data Link \[subroutine\]<br>Clear Layer 3 Initiated | 1 Awaiting Connection |
-| I \[lower\] | Command? No | DL-ERROR.Indication (O) \[upper\]<br>Discard I Frame | 3 Connected (unchanged) |
+| I \[lower\] | Command? No | DL-ERROR.Indication (S) \[upper\]<br>Discard I Frame | 3 Connected (unchanged) |
 
 ### State 4 Timer Recovery (Figure C4.5)
 
@@ -2831,7 +2831,7 @@ Known disagreements between the text and the figures are recorded in the [issue 
 | I Frame \[lower\] | Command? Yes<br>Info Field Length \<= N1 \& Content Is Octet Aligned? Yes<br>V(a) \<= N(r) \<= V(s) Yes<br>Own Receive Busy? No<br>N(s) == V(r)? No<br>V(r) \< N(s) \< V(r) + k? No<br>P == 1? No | Check I Frames Acknowledged \[subroutine\]<br>Discard Contents of I Frame | 4 Timer Recovery (unchanged) |
 | I Frame \[lower\] | Command? Yes<br>Info Field Length \<= N1 \& Content Is Octet Aligned? Yes<br>V(a) \<= N(r) \<= V(s) No | N(r) Recovery \[subroutine\] | 1 Awaiting Connection |
 | I Frame \[lower\] | Command? Yes<br>Info Field Length \<= N1 \& Content Is Octet Aligned? No | DL-ERROR.Indication (O) \[upper\]<br>Establish Data Link \[subroutine\]<br>Clear Layer 3 Initiated | 1 Awaiting Connection |
-| I Frame \[lower\] | Command? No | DL-ERROR.Indication (O) \[upper\]<br>Discard I Frame | 3 Connected |
+| I Frame \[lower\] | Command? No | DL-ERROR.Indication (S) \[upper\]<br>Discard I Frame | 3 Connected |
 | REJ \[lower\] | Response \& F == 1? Yes<br>V(a) \<= N(r) \<= V(s) Yes<br>V(s) == V(a)? Yes | Clear Peer Busy<br>Stop T1<br>Select T1 Value \[subroutine\]<br>V(a) := N(r)<br>Start T3<br>RC := 0 | 3 Connected |
 | REJ \[lower\] | Response \& F == 1? Yes<br>V(a) \<= N(r) \<= V(s) Yes<br>V(s) == V(a)? No | Clear Peer Busy<br>Stop T1<br>Select T1 Value \[subroutine\]<br>V(a) := N(r)<br>Invoke Retransmission \[subroutine\]<br>Stop T3<br>Start T1<br>Clear Acknowledge Pending | 4 Timer Recovery (unchanged) |
 | REJ \[lower\] | Response \& F == 1? Yes<br>V(a) \<= N(r) \<= V(s) No<br>Version 2.2? Yes | Clear Peer Busy<br>Stop T1<br>Select T1 Value \[subroutine\]<br>N(r) Recovery \[subroutine\] | 5 Awaiting V2.2 Connection |

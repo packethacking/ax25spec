@@ -1141,7 +1141,7 @@ transitions:
     on_kind: signal_lower
     path:
       - { decision: i_command, branch: No }
-      - { action: DL-ERROR Indication (O), kind: signal_upper }
+      - { action: DL-ERROR Indication (S), kind: signal_upper }
       - { action: Discard I Frame, kind: processing }
     next: Connected
     next_label: 3 Connected
