@@ -71,7 +71,7 @@ transitions:
     on_label: HW-AOS Indication
     on_kind: signal_lower
     path:
-      - { action: Acuisition, kind: subroutine }
+      - { action: Acquisition, kind: subroutine }
     next: Receiving
     next_label: 1 Receiving
 

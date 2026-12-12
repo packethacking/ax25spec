@@ -164,7 +164,7 @@
     <line x1="110" y1="1.0" x2="110" y2="59.0" />
   </g>
 </g>
-<text x="1260" y="301.45" font-size="12" text-anchor="middle">Acuisition</text>
+<text x="1260" y="301.45" font-size="12" text-anchor="middle">Acquisition</text>
 <g transform="translate(1200 390) scale(1.02 1.03) translate(-1 -1)" style="stroke-width:0.97"><g fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt">
     <rect x="1.0" y="1.0" width="118" height="58" rx="30.0" ry="30.0" />
   </g>
